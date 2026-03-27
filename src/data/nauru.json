@@ -1,0 +1,339 @@
+{
+  "scenario_id": "nauru_bird_poop",
+  "country_name": "瑙鲁共和国",
+  "start_year": 1968,
+  "start_month": 1,
+  "tags":["太平洋岛国", "鸟粪暴发户", "全员肥胖", "被骗提款机", "支票外交"],
+  "map_area_name": "Nauru",
+  "map_coords": [166.9315, -0.5228],
+  "iso_code": "nr",
+  "initial_stats": {
+    "treasury": 10000, 
+    "swissBank": 0,
+    "militaryLoyalty": 100, 
+    "eliteSupport": 100,
+    "civilianAnger": 0, 
+    "usRelation": 50,
+    "suRelation": 50,
+    "abstractness": 20
+  },
+  "presidents":[
+    {
+      "id": "deroburt",
+      "name": "哈默·德罗伯特",
+      "title": "鸟粪国父·暴发户",
+      "portrait": "/presidents/deroburt.jpg",
+      "buff_desc": "【磷矿红利】开局极其富有！每月国库自动暴增，平民怨气极低，但你会因为找不到地方花钱而被迫增加【抽象度】。",
+      "next_president_id": "harris",
+      "theme_color": "#FFD700",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 0,
+          "eliteSupport": 100,
+          "treasury": 10000
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "恭喜你！瑙鲁独立了！我们脚下全都是鸟粪化石（磷酸盐），西方国家正排着队给我们送钱！你的人民人均两辆大路虎，现在，思考怎么把钱花光吧！"
+      },
+      "active_skills":[
+        {
+          "id": "buy_luxury_abroad",
+          "name": "海外扫楼",
+          "cost_ap": 2,
+          "cooldown": 2,
+          "description": "花钱如流水！在澳大利亚疯狂买楼。增加权贵支持和抽象度，巨量消耗国库。",
+          "effects": { "treasury": -1000, "eliteSupport": 20, "abstractness": 15 },
+          "log": "你大手一挥，买下了墨尔本最高的大楼，虽然不知道买来干嘛，但就是觉得爽！"
+        },
+        {
+          "id": "junk_food_subsidy",
+          "name": "垃圾食品补贴",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用国库给全民购买进口炸鸡和斯帕姆午餐肉。极大降低平民怨气，但国民预期寿命暴跌。",
+          "effects": { "treasury": -300, "civilianAnger": -20, "abstractness": 10 },
+          "log": "瑙鲁人民再也不用下海捕鱼了，大家天天躺在空调房里吃午餐肉，糖尿病率高居全球第一。"
+        }
+      ]
+    },
+    {
+      "id": "harris",
+      "name": "勒内·哈里斯",
+      "title": "败家子·破产总统",
+      "portrait": "/presidents/harris.jpg",
+      "buff_desc": "【矿脉枯竭】鸟粪挖光了！国库不再自动增加。政府陷入混乱，总统像走马灯一样换，由于你极度肥胖且需要透析，每月额外消耗国库医疗费。",
+      "next_president_id": "scotty",
+      "theme_color": "#A9A9A9",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 50,
+          "eliteSupport": 30,
+          "abstractness": 80
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "糟糕！鸟粪挖完了！前几任总统盲目投资导致国家濒临破产。你拖着极度肥胖的身躯接管了这个烂摊子。现在，你只能靠变卖国家主权来搞钱了！"
+      },
+      "active_skills":[
+        {
+          "id": "russian_money_laundry",
+          "name": "洗钱天堂",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "向俄罗斯黑手党开放离岸金融。大幅增加国库，但严重激怒美国。",
+          "effects": { "treasury": 800, "swissBank": 200, "usRelation": -30, "abstractness": 20 },
+          "log": "仅仅一年，俄罗斯黑手党就通过你们国家洗白了 700 亿美元，美国已经把你拉黑了。"
+        },
+        {
+          "id": "begging_diplomacy",
+          "name": "支票外交",
+          "cost_ap": 1,
+          "cooldown": 1,
+          "description": "在东方大国和对岸之间反复横跳，谁给钱就承认谁。抽象度爆表。",
+          "effects": { "treasury": 400, "abstractness": 30 },
+          "log": "你今天承认对岸，明天为了 500 万美元又宣布断交。国际社会看你像看个毫无底线的小丑。"
+        }
+      ]
+    },
+    {
+      "id": "scotty",
+      "name": "路德维希·斯科蒂",
+      "title": "岛屿看守·收容所长",
+      "portrait": "/presidents/scotty.jpg",
+      "buff_desc": "【太平洋主权方案】彻底摆烂。靠收容澳大利亚不要的难民赚取微薄的租金度日。国家尊严荡然无存。",
+      "next_president_id": null,
+      "theme_color": "#4682B4",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 70,
+          "treasury": 100,
+          "abstractness": 100
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "国家连电费都交不起了！为了生存，你同意将美丽的瑙鲁变成澳大利亚的海外难民集中营。这就是暴发户的终局。"
+      },
+      "active_skills":[
+        {
+          "id": "detention_camp",
+          "name": "扩建难民营",
+          "cost_ap": 1,
+          "cooldown": 1,
+          "description": "多关押一批难民，找澳大利亚换点生活费。",
+          "effects": { "treasury": 200, "civilianAnger": 10, "abstractness": 5 },
+          "log": "澳大利亚人把难民扔在你们岛上，并丢给你们一点残羹冷炙。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool":[
+    {
+      "id": "m_aussie_broker",
+      "name": "澳洲白人金融客",
+      "title": "首席财务顾问",
+      "type": "economy",
+      "ability": 2,
+      "loyalty": 4,
+      "abstractness": 10,
+      "desc": "专门忽悠你们买各种垃圾资产的澳大利亚骗子。留着他会疯狂败光国库，但能获得微弱的国际好感。"
+    },
+    {
+      "id": "m_police_chief",
+      "name": "警察局长",
+      "title": "内政部长",
+      "type": "defense",
+      "ability": 3,
+      "loyalty": 9,
+      "abstractness": 10,
+      "desc": "在岛上限速40公里的土路上，他非要用国库资金买一辆黄色的兰博基尼跑车用来巡逻。这很瑙鲁。"
+    },
+    {
+      "id": "m_passport_seller",
+      "name": "签证官大卫",
+      "title": "外交部长",
+      "type": "foreign",
+      "ability": 8,
+      "loyalty": 5,
+      "abstractness": 9,
+      "desc": "毫无底线的外交官。他唯一的特长就是把瑙鲁的护照明码标价卖给全世界的通缉犯和恐怖分子。"
+    }
+  ],
+  "fixed_events":[
+    {
+      "id": "phosphate_boom",
+      "trigger_date": "1970-5",
+      "title": "鸟粪的狂欢！",
+      "is_historical": true,
+      "description": "世界磷酸盐价格暴涨！你们国家虽然只有1万多人口，但现在拥有了全球第二高的人均GDP（仅次于沙特阿拉伯）。全国陷入了狂欢，老百姓上厕所都不愿走两步，非要开车去。",
+      "choices":[
+        {
+          "text": "大家敞开花！买波音飞机！",
+          "effects": { "treasury": 8000, "civilianAnger": -50, "abstractness": 40 },
+          "log": "你组建了瑙鲁航空，机队规模比你们的公路里程还长！有钱人的生活就是这么枯燥且无味。"
+        }
+      ]
+    },
+    {
+      "id": "nauru_house_melbourne",
+      "trigger_date": "1977-10",
+      "title": "墨尔本的“瑙鲁之家”",
+      "is_historical": true,
+      "description": "你的白人财务顾问提议，我们应该在澳大利亚墨尔本市中心建一座 52 层的摩天大楼（瑙鲁大厦），作为国家财富的象征。虽然大楼建好后大部分时间都是空着的。",
+      "choices":[
+        {
+          "text": "建！不仅要建，还要在楼顶放一块鸟粪巨石！",
+          "effects": { "treasury": -3000, "abstractness": 30, "eliteSupport": 20 },
+          "log": "瑙鲁大厦拔地而起！你们甚至花重金把一块几吨重的鸟粪石运到了墨尔本的楼顶供人瞻仰。"
+        }
+      ]
+    },
+    {
+      "id": "leonardo_musical",
+      "title": "伦敦西区音乐剧：达芬奇",
+      "trigger_date": "1993-6",
+      "is_historical": true,
+      "description": "内阁提议：“总统阁下，我们在伦敦西区全资投资一部讲述达芬奇秘密恋情的音乐剧吧！绝对能赚大钱！” 此时国家的鸟粪已经挖得差不多了，这是你们的重要转型投资。",
+      "choices":[
+        {
+          "text": "听起来很艺术！投 400 万美元！",
+          "effects": { "treasury": -4000, "abstractness": 50, "eliteSupport": -30 },
+          "log": "音乐剧首演遭遇疯狂差评，四个星期后就被迫腰斩。你投资的几百万美元全部打了水漂，成为了伦敦戏剧史上的笑柄！"
+        }
+      ]
+    },
+    {
+      "id": "phosphate_depleted",
+      "trigger_date": "1995-12",
+      "title": "梦醒时分：鸟粪没了",
+      "is_historical": true,
+      "description": "噩耗传来，岛上的磷酸盐矿脉彻底枯竭了！而你们之前在海外投资的豪华酒店、摩天大楼全部因为管理不善被银行没收。国家经济瞬间崩塌，国库见底，老百姓习惯了不干活，现在全傻眼了。",
+      "choices":[
+        {
+          "text": "【顺应历史】政府破产，哈里斯接管烂摊子！",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": "harris",
+            "treasury": -8000
+          },
+          "log": "挥霍无度的时代结束了。德罗伯特在忧愤中下台，患有严重糖尿病的哈里斯接替了破产的政府。"
+        }
+      ]
+    },
+    {
+      "id": "al_qaeda_passports",
+      "trigger_date": "2003-2",
+      "title": "911后的反恐铁拳",
+      "is_historical": true,
+      "description": "为了搞钱，你的政府开始以 1.5 万美元一本的价格在网上大肆售卖瑙鲁护照。结果美国情报局发现，基地组织的恐怖分子竟然拿着你们的护照满世界飞！小布什总统震怒，下令对瑙鲁进行全面金融封锁！",
+      "choices":[
+        {
+          "text": "惹不起美帝，赶紧停止倒卖护照！",
+          "effects": { "treasury": -1000, "usRelation": -50, "abstractness": 20 },
+          "log": "唯一的生财之道也被掐断了。美国截断了你们的美元结算通道，瑙鲁陷入了真正的绝境。"
+        }
+      ]
+    },
+    {
+      "id": "telecom_blackout",
+      "trigger_date": "2005-1",
+      "title": "史诗级停机：国家断网",
+      "is_historical": true,
+      "description": "由于你们拖欠了卫星通讯公司 200 万美元的账单，对方直接拉闸。整个瑙鲁国瞬间断网、断电话长达两个月！你们的国家甚至无法和外界联系，联合国都以为你们岛沉了。",
+      "choices":[
+        {
+          "text": "堂堂一个国家，竟然连话费都交不起...",
+          "effects": { "civilianAnger": 40, "abstractness": 50 },
+          "log": "全世界看你们的笑话。在这个信息时代，你们被迫倒退回了写信交流的原始社会。"
+        }
+      ]
+    },
+    {
+      "id": "tampa_affair",
+      "trigger_date": "2008-8",
+      "title": "坦帕号事件：太平洋难民营",
+      "is_historical": true,
+      "description": "国家快被逼疯了。此时，澳大利亚总理打来电话：“老兄，把难民关在你们岛上，我给你们发点救济金，干不干？”",
+      "choices":[
+        {
+          "text": "【顺应历史】为了生存，国家变成了收容所",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": "scotty",
+            "civilianAnger": 30,
+            "usRelation": 20
+          },
+          "log": "在国际干预下，政府再次换届。斯科蒂上台，美丽的珊瑚岛国彻底沦为海外拘留营。"
+        }
+      ]
+    },
+    {
+      "id": "nauru_endgame",
+      "trigger_date": "2010-12",
+      "title": "通辽时代的眼泪",
+      "is_historical": true,
+      "description": "从人均 GDP 全球第二的亿万富翁，到靠卖尊严、洗黑钱、收容难民度日的乞丐。岛上的植被由于疯狂挖矿被完全破坏，剩下的人民拖着肥胖的身躯，在废土般的矿坑旁望着大海。瑙鲁的故事堪称魔幻现实的巅峰。",
+      "choices":[
+        {
+          "text": "【游戏结束】结束这荒诞的一切",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": null
+          },
+          "log": "鸟粪帝国彻底落下帷幕。"
+        }
+      ]
+    }
+  ],
+  "random_events":[
+    {
+      "id": "boeing_taxi",
+      "title": "总统的专属空中出租车",
+      "description": "总统今天想去夏威夷购物，但瑙鲁航空的唯一一架波音 737 正在执行载客任务。总统下令：让飞机立刻返航接我！",
+      "conditions": "treasury > 3000 && abstractness > 30",
+      "choices":[
+        {
+          "text": "有钱任性！让旅客在机场睡一晚！",
+          "effects": { "treasury": -200, "civilianAnger": 10, "abstractness": 20 },
+          "log": "瑙鲁航空在全球航空界声名狼藉，但谁在乎呢？我们有鸟粪！"
+        }
+      ]
+    },
+    {
+      "id": "lamborghini_on_dirt_road",
+      "title": "土路上的兰博基尼",
+      "description": "你们的警察局长用公款买了一辆黄色的兰博基尼跑车。问题是，瑙鲁全国只有一条长 19 公里的环岛公路，而且限速 40 公里/小时。跑车根本挂不上三挡！",
+      "conditions": "treasury > 2000",
+      "choices":[
+        {
+          "text": "只要帅就行了！经费报销！",
+          "effects": { "treasury": -500, "abstractness": 15 },
+          "log": "局长每天开着兰博基尼在岛上以龟速巡逻，成为了岛上最靓丽（也最蠢）的风景线。"
+        }
+      ]
+    }
+  ],
+  "policies":[
+    {
+      "id": "air_nauru_expansion",
+      "name": "瑙鲁航空扩张计划",
+      "description": "买波音飞机！我们要开通飞往全世界的航线！（虽然每趟航班经常只有两三个乘客，年年亏损）",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": -800, "eliteSupport": 10, "abstractness": 20 },
+      "require_tag": "鸟粪暴发户",
+      "icon": "✈️",
+      "exclusive": true
+    },
+    {
+      "id": "passport_sale_legalization",
+      "name": "护照公开售卖法",
+      "description": "只要给 1.5 万美元，任何人（包括黑手党和恐怖分子）都能立刻成为瑙鲁公民！",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 600, "usRelation": -15, "abstractness": 10 },
+      "require_tag": "被骗提款机",
+      "icon": "🛂",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

@@ -1,0 +1,617 @@
+{
+  "scenario_id": "libya_mad_dog_ultimate",
+  "country_name": "大阿拉伯利比亚人民社会主义民众国",
+  "start_year": 1969,
+  "start_month": 8,
+  "tags":["石油土豪", "五常公敌", "泛阿拉伯狂热", "国际搅屎棍", "狂野大帐篷"],
+  "map_area_name": "Libya",
+  "map_coords": [17.2283, 26.3351],
+  "iso_code": "ly",
+  "initial_stats": {
+    "treasury": 6000, 
+    "swissBank": 500,
+    "militaryLoyalty": 40, 
+    "eliteSupport": 80,
+    "civilianAnger": 60, 
+    "usRelation": 80,
+    "suRelation": 40,
+    "abstractness": 10
+  },
+  "presidents":[
+    {
+      "id": "idris",
+      "name": "伊德里斯一世",
+      "title": "亲美老国王",
+      "portrait": "/presidents/idris.jpg",
+      "buff_desc": "【买办王朝】与西方石油公司关系极佳。但你年事已高，对底层少壮派军官的掌控力几乎为零。",
+      "next_president_id": "gaddafi",
+      "theme_color": "#8B4513",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 60,
+          "militaryLoyalty": 30
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你正在土耳其治病，国内大权旁落。依靠着西方石油公司的施舍，你的国库很充盈，但那些读过几天书的底层军官看你的眼神越来越不对劲了。"
+      },
+      "active_skills":[
+        {
+          "id": "medical_trip",
+          "name": "出国疗养",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "离开这个火药桶去欧洲看病。增加寿命，但军队忠诚暴跌。",
+          "effects": { "militaryLoyalty": -20, "usRelation": 10 },
+          "log": "你在希腊的豪华别墅里晒太阳，浑然不知国内的通讯大楼已经被几个毛头小子占领了。"
+        }
+      ]
+    },
+    {
+      "id": "gaddafi",
+      "name": "穆阿迈尔·卡扎菲",
+      "title": "中东疯狗·上校",
+      "portrait": "/presidents/gaddafi.jpg",
+      "buff_desc": "【宇宙真理】石油收入翻倍！可无视正常外交逻辑。拥有专属【全女班保镖】暗杀免疫。但【抽象度】会随年份呈指数级飙升。",
+      "next_president_id": "ntc_rebels",
+      "theme_color": "#008000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 0,
+          "eliteSupport": 10,
+          "militaryLoyalty": 90,
+          "usRelation": 20,
+          "abstractness": 30,
+          "treasury": 8000
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "九月革命成功！年仅27岁的你推翻了老国王。你收回了石油定价权，把美军基地赶出了国门，还发明了《绿皮书》作为宇宙真理。现在，让五常感受你的咆哮吧！"
+      },
+      "active_skills":[
+        {
+          "id": "tent_diplomacy",
+          "name": "帐篷外交",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "出国访问时拒绝住酒店，强行在别国元首的草坪上搭贝都因帐篷、养骆驼、烤全羊。极大增加抽象度。",
+          "effects": { "abstractness": 20, "usRelation": -10, "suRelation": -10, "civilianAnger": -10 },
+          "log": "你带着骆驼和全女班保镖在爱丽舍宫门前搭起了帐篷。法国总统的脸都绿了，但国内的平民觉得你简直帅呆了！"
+        },
+        {
+          "id": "sponsor_terror",
+          "name": "全球大撒币",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "消耗巨额国库，赞助爱尔兰共和军、巴解组织、日本赤军等一切反西方武装。",
+          "effects": { "treasury": -2000, "swissBank": 500, "usRelation": -30, "abstractness": 15 },
+          "log": "你给全世界的恐怖分子打钱，送塑胶炸药。你成了名副其实的“国际大水喉”，也上了CIA的必杀名单。"
+        },
+        {
+          "id": "read_green_book",
+          "name": "强制诵读绿皮书",
+          "cost_ap": 1,
+          "cooldown": 1,
+          "description": "命令全国停工停产，集体学习你写的《绿皮书》。强行洗脑降低怨气，摧毁正常经济。",
+          "effects": { "civilianAnger": -15, "treasury": -300, "eliteSupport": -10, "abstractness": 10 },
+          "log": "电视台24小时滚动播放你的宇宙真理。虽然没人看得懂，但大家都装作醍醐灌顶的样子。"
+        }
+      ]
+    },
+    {
+      "id": "ntc_rebels",
+      "name": "全国过渡委员会",
+      "title": "战后草台班子",
+      "portrait": "/presidents/ntc.jpg",
+      "buff_desc": "【部落废土】卡扎菲死后，国家彻底破碎。无法收税，沦为军阀混战和恐怖分子的人间地狱。",
+      "next_president_id": null,
+      "theme_color": "#000000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 90,
+          "militaryLoyalty": 10,
+          "eliteSupport": 10,
+          "treasury": 0,
+          "abstractness": 100
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "暴君死了，但你们迎来的不是民主，而是无尽的内战。各个部落拿着北约发的武器开始互相屠杀。利比亚作为一个现代国家，已经不复存在。"
+      },
+      "active_skills":[
+        {
+          "id": "beg_nato",
+          "name": "乞求北约",
+          "cost_ap": 2,
+          "cooldown": 1,
+          "description": "求北约再派几架飞机来帮忙炸军阀。",
+          "effects": { "usRelation": 5, "civilianAnger": 10 },
+          "log": "西方国家炸完卡扎菲就拍拍屁股走人了，根本没人理你的求救电话。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool":[
+    {
+      "id": "m_amazon_guard",
+      "name": "法蒂玛",
+      "title": "亚马逊护卫队长",
+      "type": "defense",
+      "ability": 6,
+      "loyalty": 10,
+      "abstractness": 10,
+      "desc": "发誓终身不嫁、涂着口红、穿着高跟鞋为你挡子弹的处女保镖。极度忠诚，极度抽象。"
+    },
+    {
+      "id": "m_abdullah_senussi",
+      "name": "阿卜杜拉·塞努西",
+      "title": "情报屠夫 (连襟)",
+      "type": "defense",
+      "ability": 9,
+      "loyalty": 9,
+      "abstractness": 8,
+      "desc": "你的连襟，军头兼刽子手。一手制造了阿布萨利姆监狱大屠杀，只要他在，国内绝对没人敢造反，但民怨沸腾。"
+    },
+    {
+      "id": "m_jalloud",
+      "name": "阿卜杜勒·贾卢德",
+      "title": "务实的二把手",
+      "type": "economy",
+      "ability": 9,
+      "loyalty": 6,
+      "abstractness": 2,
+      "desc": "和你一起搞革命的好兄弟。多次靠着务实的外交和经济手段帮你擦屁股，但由于他威望太高，你随时想弄死他。"
+    },
+    {
+      "id": "m_saif_islam",
+      "name": "赛义夫",
+      "title": "“改革派”接班人 (次子)",
+      "type": "foreign",
+      "ability": 8,
+      "loyalty": 8,
+      "abstractness": 3,
+      "desc": "在伦敦政经学院留过学。英语流利，长相帅气，专门负责在西方国家帮你擦屁股、发表演讲骗外资。"
+    },
+    {
+      "id": "m_saadi",
+      "name": "萨阿迪·卡扎菲",
+      "title": "意甲球星 (三子)",
+      "type": "economy",
+      "ability": 1,
+      "loyalty": 9,
+      "abstractness": 10,
+      "desc": "纯粹的败家子。唯一的梦想是去踢足球。为了让他加入意大利甲级联赛首发，你不惜动用主权基金买下尤文图斯的股份去行贿。"
+    },
+    {
+      "id": "m_carlos_jackal",
+      "name": "“豺狼”卡洛斯",
+      "title": "恐怖大鳄 (客卿)",
+      "type": "foreign",
+      "ability": 8,
+      "loyalty": 3,
+      "abstractness": 9,
+      "desc": "著名的委内瑞拉国际恐怖分子。你不仅收留了他，还给他发工资让他去袭击欧佩克（OPEC）总部绑架石油部长。"
+    }
+  ],
+  "fixed_events":[
+    {
+      "id": "al_fateh_revolution",
+      "trigger_date": "1969-9",
+      "title": "九月大捷：上校夺权",
+      "is_historical": true,
+      "description": "趁着老国王在土耳其看病，年仅27岁的通讯兵上校卡扎菲带领“自由军官组织”兵不血刃地占领了班加西的广播大楼，宣布共和国成立！老国王的统治瞬间土崩瓦解。",
+      "choices":[
+        {
+          "text": "【顺应历史】国王流亡，卡大佐闪亮登场！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "gaddafi"
+          },
+          "log": "一颗震撼中东和整个通辽宇宙的巨星冉冉升起！卡大佐时代开始了！"
+        }
+      ]
+    },
+    {
+      "id": "expel_italians",
+      "trigger_date": "1970-7",
+      "title": "复仇之日：驱逐殖民者",
+      "is_historical": true,
+      "description": "意大利曾经残酷殖民利比亚。你一上台就下达了最后通牒：所有生活在利比亚的意大利人（约两万人）和犹太人必须在几个月内卷铺盖走人，全部财产收归国有！",
+      "choices":[
+        {
+          "text": "滚回罗马去！抢走他们的别墅和存款！",
+          "effects": { "treasury": 3000, "civilianAnger": -30, "eliteSupport": 20, "usRelation": -10 },
+          "log": "你极其强硬的民族主义举措赢得了老百姓的狂热支持，国库因为没收的私产一夜暴富！"
+        }
+      ]
+    },
+    {
+      "id": "cultural_revolution_libya",
+      "trigger_date": "1973-4",
+      "title": "利比亚版“文化大革命”",
+      "is_historical": true,
+      "description": "你在祖瓦拉发表演讲，宣布废除所有现行法律，开启文化革命！你下令焚烧所有西方书籍、砸毁西方乐器，并在全国成立“革命委员会”，鼓励底层民众直接夺权批斗资本家。",
+      "choices":[
+        {
+          "text": "砸烂旧世界！推行伊斯兰社会主义！",
+          "effects": { "eliteSupport": -50, "civilianAnger": -20, "abstractness": 20, "treasury": -500 },
+          "log": "全国陷入了狂热与混乱。你在熊熊燃烧的外国小说和萨克斯管前开怀大笑，彻底清除了国内的异见精英分子。"
+        }
+      ]
+    },
+    {
+      "id": "sponsor_ira",
+      "trigger_date": "1976-6",
+      "title": "给英国人一点震撼",
+      "is_historical": true,
+      "description": "你对英国在中东的政策很不满，于是你做出了一个违背祖宗的决定：派遣秘密货船，给在北爱尔兰搞暴动的“爱尔兰共和军（IRA）”送去整整五吨的高爆塑胶炸药和数千把AK-47！",
+      "choices":[
+        {
+          "text": "大英帝国？大英弟国！",
+          "effects": { "treasury": -800, "abstractness": 10, "usRelation": -20, "swissBank": 200 },
+          "log": "这些炸药后来制造了震惊英国的哈罗德百货大爆炸和撒切尔夫人遇刺案。撒切尔夫人发誓要把你抽筋剥皮。"
+        }
+      ]
+    },
+    {
+      "id": "egypt_libyan_war",
+      "trigger_date": "1977-7",
+      "title": "四天战争：碰瓷埃及",
+      "is_historical": true,
+      "description": "你对埃及总统萨达特试图与以色列和解感到极度愤怒。你下令利比亚军队向埃及边境发起“大进军”，试图武力推翻萨达特。结果...",
+      "choices":[
+        {
+          "text": "老子的装甲部队天下无敌！",
+          "effects": { "militaryLoyalty": -20, "treasury": -800, "abstractness": 20 },
+          "log": "结果埃及军队像打儿子一样，仅用了4天就把你的部队揍得溃不成军，甚至炸了你的空军基地。你被迫在阿拉伯联盟的调停下滑跪求和。"
+        }
+      ]
+    },
+    {
+      "id": "musa_sadr_disappearance",
+      "trigger_date": "1978-8",
+      "title": "人间蒸发的大伊玛目",
+      "is_historical": true,
+      "description": "黎巴嫩什叶派最受尊敬的精神领袖穆萨·萨德尔应你的邀请来到利比亚访问。结果在和你吵了一架之后，他和他的随从就在的黎波里“人间蒸发”了。全世界的什叶派穆斯林都在找你要人！",
+      "choices":[
+        {
+          "text": "他？他早就坐飞机去意大利了呀！(装傻)",
+          "effects": { "suRelation": -20, "usRelation": -10, "abstractness": 15 },
+          "log": "你极其拙劣的谎言激怒了整个什叶派世界。这成为了一桩长达几十年的国际悬案，伊朗也因此对你恨之入骨。"
+        }
+      ]
+    },
+    {
+      "id": "uganda_idi_amin",
+      "trigger_date": "1979-4",
+      "title": "拯救食人魔阿明",
+      "is_historical": true,
+      "description": "乌干达的独裁者“食人魔”伊迪·阿明被坦桑尼亚军队打得节节败退。出于对非洲“兄弟”的盲目支持，你决定派出一支装甲部队和空军飞跃撒哈拉沙漠，去乌干达救他。",
+      "choices":[
+        {
+          "text": "出兵！让世界看看非洲的团结！",
+          "effects": { "militaryLoyalty": -20, "treasury": -1000, "abstractness": 25 },
+          "log": "你的远征军在乌干达沼泽里被坦桑尼亚的游击队打得全军覆没，丢弃了上百辆坦克。最后阿明只能仓皇跑路到你的老家骗吃骗喝。"
+        }
+      ]
+    },
+    {
+      "id": "line_of_death",
+      "trigger_date": "1981-8",
+      "title": "死亡之线：锡德拉湾空战",
+      "is_historical": true,
+      "description": "你单方面宣布整个地中海的锡德拉湾为利比亚内海，并划下了一道“死亡之线”。美国总统里根为了打你的脸，直接把“尼米兹号”航母开过了线。你下令两架苏-22战机前去拦截。",
+      "choices":[
+        {
+          "text": "敢越线者，杀无赦！开火！",
+          "effects": { "militaryLoyalty": -15, "usRelation": -30, "abstractness": 10 },
+          "log": "美国的F-14雄猫战机只用了不到一分钟，就用响尾蛇导弹把你的两架战机凌空打爆。你不仅没敢还手，还嘴硬说自己赢了。"
+        }
+      ]
+    },
+    {
+      "id": "london_embassy_siege",
+      "trigger_date": "1984-4",
+      "title": "伦敦街头的冷血枪战",
+      "is_historical": true,
+      "description": "一群反卡扎菲的留学生在伦敦的利比亚大使馆门前抗议。你的驻外人员竟然直接从大使馆二楼的窗户伸出冲锋枪，向抗议人群扫射！一名叫伊冯娜·弗莱切的英国女警被当场击毙！",
+      "choices":[
+        {
+          "text": "这是革命行动！坚决不交出凶手！",
+          "effects": { "usRelation": -30, "treasury": -500, "abstractness": 30 },
+          "log": "英国政府震怒，立刻与你断交。由于大使馆享有外交豁免权，你竟然派专机把杀人凶手像英雄一样接回了国。"
+        }
+      ]
+    },
+    {
+      "id": "great_man_made_river",
+      "trigger_date": "1984-8",
+      "title": "大人工河工程",
+      "is_historical": true,
+      "description": "你在撒哈拉沙漠地底发现了巨大的冰川时期淡水湖。你宣布开启人类历史上最庞大的地下水管网工程——“大人工河”，试图将沙漠变成绿洲。",
+      "choices":[
+        {
+          "text": "这是世界第八大奇迹！砸 250 亿美元！",
+          "effects": { "treasury": -5000, "civilianAnger": -40, "eliteSupport": 20, "abstractness": 10 },
+          "log": "这个工程几乎榨干了国库，耗时十几年，但它竟然真的建成了！这可能是你统治期间做的唯一一件造福后代的大好事。"
+        }
+      ]
+    },
+    {
+      "id": "el_dorado_canyon",
+      "trigger_date": "1986-4",
+      "title": "里根的怒火：黄金峡谷行动",
+      "is_historical": true,
+      "description": "由于你赞助了西柏林迪斯科舞厅的炸弹袭击（导致美军伤亡），美国总统里根怒不可遏。今晚，数十架美军 F-111 战机跨越地中海，直接轰炸了你的首都的黎波里和你的阿齐齐亚兵营！",
+      "choices":[
+        {
+          "text": "快躲进地下掩体！",
+          "effects": { "militaryLoyalty": -10, "usRelation": -30, "civilianAnger": 20, "abstractness": 20 },
+          "log": "你侥幸逃脱，但你的养女在轰炸中丧生。你在废墟中握紧拳头，发誓要对美帝国主义进行最惨烈的血腥报复！"
+        }
+      ]
+    },
+    {
+      "id": "toyota_war",
+      "trigger_date": "1987-1",
+      "title": "丰田战争：皮卡暴打坦克",
+      "is_historical": true,
+      "description": "你派出了装备精良的苏式装甲部队入侵邻国乍得，争夺奥祖地带。结果，乍得游击队开着几百辆加装了“米兰”反坦克导弹的【丰田海拉克斯皮卡】在沙漠里狂飙，把你的T-55坦克集群打得全军覆没！",
+      "choices":[
+        {
+          "text": "该死的丰田汽车！哈夫塔尔将军也被俘了！",
+          "effects": { "militaryLoyalty": -40, "treasury": -2000, "abstractness": 30 },
+          "log": "这场史称“丰田战争”的战役成了世界军事史上的笑柄。哈夫塔尔将军因为你拒绝承认他的存在，直接投靠了CIA，成了你日后最大的梦魇。"
+        }
+      ]
+    },
+    {
+      "id": "lockerbie_bombing",
+      "trigger_date": "1988-12",
+      "title": "洛克比空难与五常的绞索",
+      "is_historical": true,
+      "description": "泛美航空103号航班在苏格兰洛克比上空被定时炸弹炸毁，270人遇难。美英情报机构顺藤摸瓜，铁证如山——是你手下的情报主管塞努西策划的！联合国安理会五常破天荒地全票通过对你的极限制裁！",
+      "choices":[
+        {
+          "text": "死不认账！决不交出嫌疑犯！",
+          "effects": { "usRelation": -100, "suRelation": -50, "treasury": -4000, "eliteSupport": -20 },
+          "log": "你达成了一项前无古人的成就：在一瞬间同时激怒了美苏中英法。利比亚的海外资产被冻结，民航停飞，国家经济进入了长达十几年的大崩溃。"
+        }
+      ]
+    },
+    {
+      "id": "abu_salim_massacre",
+      "trigger_date": "1996-6",
+      "title": "阿布萨利姆监狱大屠杀",
+      "is_historical": true,
+      "description": "国内经济崩溃导致怨声载道。关押着众多政治犯和伊斯兰激进分子的阿布萨利姆监狱爆发了暴动。你的连襟塞努西向你请示如何处理。",
+      "choices":[
+        {
+          "text": "骗他们到操场上，然后用机枪扫射！",
+          "effects": { "civilianAnger": 40, "militaryLoyalty": 10, "abstractness": 10 },
+          "log": "整整 1270 名囚犯被机枪连射两小时屠杀殆尽！你把尸体全部掩埋并对家属保密。这笔血债埋下了一颗将在 15 年后炸死你的定时炸弹。"
+        }
+      ]
+    },
+    {
+      "id": "give_up_wmd",
+      "trigger_date": "2003-12",
+      "title": "萨达姆之死与耻辱滑跪",
+      "is_historical": true,
+      "description": "电视上播放着萨达姆被美军从地洞里抓出来检查牙齿的画面。你吓出一身冷汗。为了保命，你主动联系了布什政府，宣布彻底放弃核武器和化学武器计划，交出离心机，并赔偿洛克比空难 27 亿美元。",
+      "choices":[
+        {
+          "text": "好汉不吃眼前亏！给美国爹磕头！",
+          "effects": { "treasury": -8000, "usRelation": 60, "militaryLoyalty": -20, "eliteSupport": -10 },
+          "log": "你用极其耻辱的方式换取了西方的原谅。制裁解除了，石油卖出去了，但你也交出了保命的底牌，等于把脖子洗干净了等别人来砍。"
+        }
+      ]
+    },
+    {
+      "id": "fund_sarkozy",
+      "trigger_date": "2007-5",
+      "title": "资助法国黑马萨科齐",
+      "is_historical": true,
+      "description": "法国大选在即。内政部长尼古拉·萨科齐派人秘密找你借竞选资金。你想着如果能培养一个亲法的总统，以后在欧洲就好混了。",
+      "choices":[
+        {
+          "text": "给他打 5000 万欧元现金！装进行李箱！",
+          "effects": { "treasury": -1000, "usRelation": 10, "abstractness": 10 },
+          "log": "萨科齐成功当选法国总统！他还邀请你去巴黎搭帐篷。你以为你买下了一条忠诚的法国狗，却不知道他日后会为了杀人灭口，第一个派战机炸你！"
+        }
+      ]
+    },
+    {
+      "id": "swiss_jihad",
+      "trigger_date": "2008-7",
+      "title": "向瑞士宣战！",
+      "is_historical": true,
+      "description": "你的五儿子汉尼拔因为在日内瓦五星级酒店暴打两名佣人，被瑞士警察逮捕入狱两天。你勃然大怒！认为这是对利比亚的奇耻大辱。你切断了对瑞士的石油，撤回了50亿美元存款，并在联合国呼吁：【立刻肢解瑞士】！",
+      "choices":[
+        {
+          "text": "瑞士这种流氓国家应该被德法意瓜分！",
+          "effects": { "treasury": -1000, "usRelation": -10, "abstractness": 50 },
+          "log": "全世界都被你的脑回路惊呆了。堂堂一个国家元首，为了保释一个打人的纨绔子弟，竟然向一个中立国发起了“圣战”声明！"
+        }
+      ]
+    },
+    {
+      "id": "king_of_kings",
+      "trigger_date": "2009-2",
+      "title": "非洲万王之王",
+      "is_historical": true,
+      "description": "阿拉伯兄弟不理你了，你转头开始撒币经营非洲。你邀请了数百名非洲部落长老和酋长来到班加西，砸下重金让他们全票选举你为【非洲万王之王】（King of Kings of Africa）。你甚至要求他们叫你神圣皇帝。",
+      "choices":[
+        {
+          "text": "穿上金黄色龙袍！颤抖吧非洲！",
+          "effects": { "treasury": -1500, "eliteSupport": 10, "abstractness": 40 },
+          "log": "你沉浸在万邦来朝的虚假繁荣中。西方领导人像看马戏团猴子一样看着你那浮夸的服饰。"
+        }
+      ]
+    },
+    {
+      "id": "un_general_assembly_speech",
+      "trigger_date": "2009-9",
+      "title": "联合国大会的世纪咆哮",
+      "is_historical": true,
+      "description": "这是你执政40年来第一次出席联合国大会。按照规定，每位元首发言只有15分钟。但你走上讲台，当众撕毁了《联合国宪章》，控诉了安理会的独裁，并整整咆哮了 96 分钟！",
+      "choices":[
+        {
+          "text": "接着骂！肯尼迪是被暗杀的！猪流感是生化武器！",
+          "effects": { "usRelation": -20, "abstractness": 30 },
+          "log": "你的贴身翻译因为过度劳累当场晕厥！这场演讲被永远载入了联合国的搞笑史册。几天后，你还强行在纽约川普的庄园里搭了帐篷。"
+        }
+      ]
+    },
+    {
+      "id": "arab_spring_gaddafi_death",
+      "trigger_date": "2011-10",
+      "title": "下水管道里的终局",
+      "is_historical": true,
+      "description": "阿拉伯之春席卷全国，当年阿布萨利姆监狱死难者的家属率先起义。北约（特别是拿了你钱的萨科齐）立刻派出阵风战机对你的装甲部队狂轰滥炸。你的防线全线崩溃，在逃出苏尔特时车队被炸毁，你满脸是血地躲进了一个废弃的下水道，被一群愤怒的年轻暴民拖了出来...",
+      "choices":[
+        {
+          "text": "【顺应历史】“我对你们像对儿子一样，你们不知道这是犯罪吗...”",
+          "effects": {
+            "trigger_exit": "assassination",
+            "next_president": "ntc_rebels",
+            "treasury": -10000,
+            "civilianAnger": 100
+          },
+          "log": "一代狂人卡大佐在极度屈辱和折磨中被暴民击毙，尸体被放在肉店冰柜里供人参观。你的死没能拯救利比亚，反而打开了军阀混战的地狱魔盒。"
+        },
+        {
+          "text": "【逆天改命】动用百亿黑金买通俄罗斯雇佣兵！（需 瑞士银行>10000）",
+          "require": "swissBank >= 10000",
+          "effects": { "swissBank": -10000, "militaryLoyalty": 50, "usRelation": 10 },
+          "log": "你用藏在海外的巨额美金买到了瓦格纳雇佣兵的重火力支援！你成功杀出重围退守南部沙漠，国家分裂成南北两半，但你这只老狗竟然活了下来！"
+        }
+      ]
+    }
+  ],
+  "random_events":[
+    {
+      "id": "amazon_guard_selection",
+      "title": "选拔亚马逊护卫队",
+      "description": "你决定在全国范围内选拔一批年轻漂亮的女性，要求必须是处女，且宣誓为你终身不嫁。她们将接受特种训练，成为你最贴身的保镖。",
+      "conditions": "president.id == 'gaddafi'",
+      "choices":[
+        {
+          "text": "就这么办！这太酷了！",
+          "effects": { "treasury": -200, "abstractness": 15, "militaryLoyalty": 10 },
+          "log": "这支涂着口红、拿着冲锋枪的全女班保镖队成了全世界媒体的焦点。虽然实战能力存疑，但排面拉满了。"
+        }
+      ]
+    },
+    {
+      "id": "condi_rice_photo_album",
+      "title": "国务卿的秘密相册",
+      "description": "美国国务卿康多莉扎·赖斯访问利比亚。你对她产生了一种极度狂热（且令人毛骨悚然）的痴迷，不仅强行送了她一枚价值21万美元的钻石戒指，还在自己的总统帐篷里做了一本全是她照片的剪贴相册。",
+      "conditions": "usRelation > 30 && abstractness > 40 && president.id == 'gaddafi'",
+      "choices":[
+        {
+          "text": "我要请她听我专门写的歌《非洲的黑珍珠》！",
+          "effects": { "treasury": -200, "abstractness": 30, "usRelation": -5 },
+          "log": "赖斯被你吓得极其尴尬，敷衍几句后连夜飞回了华盛顿。当叛军后来攻入你的行宫发现这本相册时，全世界都震惊于你的性癖。"
+        }
+      ]
+    },
+    {
+      "id": "bunga_bunga_parties",
+      "title": "贝卢斯科尼的无遮大会",
+      "description": "你前往意大利进行国事访问，并受到了好朋友、意大利总理贝卢斯科尼的热情接待。他邀请你参加臭名昭著的“Bunga Bunga”派对，现场美女如云。",
+      "conditions": "treasury > 2000",
+      "choices":[
+        {
+          "text": "让我也加入狂欢！顺便投资点意大利石油！",
+          "effects": { "treasury": -1000, "eliteSupport": 10, "abstractness": 20 },
+          "log": "两个国际老色批在派对上达成了不可告人的秘密交易。西方媒体对此大肆报道，你的形象更加抽象了。"
+        }
+      ]
+    },
+    {
+      "id": "saadi_serie_a",
+      "title": "三儿子的意甲梦",
+      "description": "你的三儿子萨阿迪是个疯狂的球迷，但他球技极差。他动用国家主权基金赞助了意大利的佩鲁贾俱乐部，并强制要求主教练让他在意甲联赛中首发出场。",
+      "conditions": "treasury > 3000",
+      "choices":[
+        {
+          "text": "不就是钱吗？给裁判和教练砸钱！",
+          "effects": { "treasury": -800, "abstractness": 25, "civilianAnger": 10 },
+          "log": "萨阿迪终于在意甲出场了15分钟，连球都没碰到几次，然后就因为没通过兴奋剂检测被禁赛了。全世界的球迷都在嘲笑这出闹剧。"
+        }
+      ]
+    },
+    {
+      "id": "libyan_rocket_car",
+      "title": "造车狂魔卡大佐",
+      "description": "你觉得世界上所有的汽车都不安全。于是你亲自画图纸，设计了一款形似火箭的防弹汽车，命名为“利比亚火箭（Saroukh el-Jamahiriya）”，并要求国库拨款量产。",
+      "conditions": "abstractness > 50",
+      "choices":[
+        {
+          "text": "我要打造世界上最安全的车！",
+          "effects": { "treasury": -500, "abstractness": 15 },
+          "log": "样车造出来了，车头极其尖锐，你号称它能在撞车时切开空气。当然，除了你没人敢开这玩意儿。"
+        }
+      ]
+    },
+    {
+      "id": "isratine_proposal",
+      "title": "《伊斯拉勒》和平方案",
+      "description": "为了解决巴以冲突，你异想天开地在纽约时报上发表了一篇白皮书。你提议把以色列（Israel）和巴勒斯坦（Palestine）强行合并成一个国家，名字就叫【以斯拉勒（Isratine）】。",
+      "conditions": "abstractness > 60",
+      "choices":[
+        {
+          "text": "这是唯一解决中东和平的宇宙真理！",
+          "effects": { "usRelation": -10, "abstractness": 25 },
+          "log": "以色列人和巴勒斯坦人同时沉默了。他们放下了手中的武器，惊恐地看着你，然后一起用阿拉伯语和希伯来语骂你是神经病。"
+        }
+      ]
+    }
+  ],
+  "policies":[
+    {
+      "id": "pure_green_flag",
+      "name": "纯绿国旗法",
+      "description": "把国旗换成没有任何图案的纯绿色！（世界上唯一的一面纯色国旗）",
+      "cost_ap": 1,
+      "monthly_effects": { "abstractness": 5, "eliteSupport": -5 },
+      "require_tag": "狂野大帐篷",
+      "icon": "🟩",
+      "exclusive": true
+    },
+    {
+      "id": "abolish_retail",
+      "name": "废除私人零售业",
+      "description": "关闭全国所有的私人商店、菜市场和理发店！全部改为国家经营的“人民大卖场”！",
+      "cost_ap": 2,
+      "immediate_effects": { "treasury": 1000 },
+      "monthly_effects": { "civilianAnger": 15, "treasury": -100 },
+      "require_tag": "泛阿拉伯狂热",
+      "icon": "🛒",
+      "exclusive": true
+    },
+    {
+      "id": "change_calendar",
+      "name": "废除公元纪年",
+      "description": "废除公元纪年和伊斯兰历法，以先知穆罕默德去世的那一年作为元年！把所有月份的名字改为“汉尼拔”、“水”等！",
+      "cost_ap": 1,
+      "monthly_effects": { "abstractness": 10, "civilianAnger": 5 },
+      "require_tag": "狂野大帐篷",
+      "icon": "📅",
+      "exclusive": true
+    },
+    {
+      "id": "pan_african_gold_dinar",
+      "name": "泛非黄金第纳尔",
+      "description": "作大死行为：提议整个非洲放弃美元和欧元，改用统一的黄金货币结算石油！",
+      "cost_ap": 2,
+      "monthly_effects": { "swissBank": 50, "abstractness": 5 },
+      "special_effects": { "usRelationMin": 0 },
+      "require_tag": "五常公敌",
+      "icon": "🪙",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

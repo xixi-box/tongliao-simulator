@@ -1,0 +1,474 @@
+{
+  "scenario_id": "albania_bunker_beacon",
+  "country_name": "阿尔巴尼亚社会主义人民共和国",
+  "start_year": 1960,
+  "start_month": 11,
+  "tags":["欧洲明灯", "碉堡狂魔", "退群达人", "全民无神论", "庞氏骗局"],
+  "map_area_name": "Albania",
+  "map_coords": [20.1683, 41.1533],
+  "iso_code": "al",
+  "initial_stats": {
+    "treasury": 3000, 
+    "swissBank": 0,
+    "militaryLoyalty": 90, 
+    "eliteSupport": 80,
+    "civilianAnger": 10, 
+    "usRelation": 0,
+    "suRelation": 30,
+    "abstractness": 40
+  },
+  "presidents":[
+    {
+      "id": "hoxha",
+      "name": "恩维尔·霍查",
+      "title": "欧洲明灯·妄想症宗师",
+      "portrait": "/presidents/hoxha.jpg",
+      "buff_desc": "【纯粹的马列主义者】你认为全世界除了你之外，全都背叛了革命。美国是帝国主义，苏联是修正主义。你每年必须痛骂一次大国，否则抽象度会暴降。拥有专属建筑技能【修碉堡】。",
+      "next_president_id": "alia",
+      "theme_color": "#FF0000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 10,
+          "militaryLoyalty": 95,
+          "eliteSupport": 80,
+          "treasury": 4000,
+          "abstractness": 40
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你是阿尔巴尼亚的绝对领袖！你带领游击队赶走了法西斯，你对斯大林无限忠诚。现在，赫鲁晓夫那个叛徒竟然敢批判斯大林，你决定在莫斯科会议上和他彻底翻脸！"
+      },
+      "active_skills":[
+        {
+          "id": "build_bunkers",
+          "name": "修建防核碉堡",
+          "cost_ap": 2,
+          "cooldown": 1,
+          "description": "妄想症发作！下令在全国的山头、海滩、甚至居民小区里修建坚固的钢筋混凝土碉堡。极大消耗国库，但能压制平民怨气。",
+          "effects": { "treasury": -800, "civilianAnger": -15, "abstractness": 20, "eliteSupport": -5 },
+          "log": "搅拌机日夜轰鸣。老百姓虽然连肉都吃不上，但看着满地像蘑菇一样的碉堡，心里竟然产生了一丝诡异的安全感。"
+        },
+        {
+          "id": "curse_superpowers",
+          "name": "痛骂美帝苏修",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "在国家电台发表演讲，同时向美国和苏联开炮！",
+          "effects": { "usRelation": -20, "suRelation": -20, "abstractness": 15, "militaryLoyalty": 10 },
+          "log": "“美帝国主义是纸老虎，苏修是更危险的纸老虎！” 你的广播响彻巴尔干半岛，虽然没人理你，但你的气场赢了。"
+        },
+        {
+          "id": "beg_china",
+          "name": "呼叫东方巨龙",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "向唯一的盟友东方大国伸手要援助（粮食、拖拉机、军火）。",
+          "require": "year < 1978",
+          "effects": { "treasury": 1000, "usRelation": -5, "suRelation": -5 },
+          "log": "成吨的小麦和崭新的歼击机跨越半个地球送到了地拉那。你拿东方大国的血汗钱挥霍得理直气壮。"
+        }
+      ]
+    },
+    {
+      "id": "alia",
+      "name": "拉米兹·阿利雅",
+      "title": "末代掌舵人·裱糊匠",
+      "portrait": "/presidents/alia.jpg",
+      "buff_desc": "【风雨飘摇】霍查死后留下的烂摊子。国库见底，大国关系全部破裂。你试图搞渐进式改革，但外面的东欧剧变已经如海啸般袭来。",
+      "next_president_id": "berisha",
+      "theme_color": "#8B4513",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 60,
+          "militaryLoyalty": 60,
+          "eliteSupport": 40,
+          "treasury": 500,
+          "abstractness": 80
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "伟大的霍查同志去见马克思了。作为他的接班人，你接手的是一个连电线杆子都被拔去炼钢建碉堡的赤贫国家。东方大国早已断绝了援助，老百姓快饿疯了。你必须想办法打开国门。"
+      },
+      "active_skills":[
+        {
+          "id": "beg_europe",
+          "name": "向欧洲摇尾巴",
+          "cost_ap": 2,
+          "cooldown": 2,
+          "description": "放弃霍查路线，请求意大利和西德提供紧急人道主义贷款。",
+          "effects": { "treasury": 400, "usRelation": 10, "civilianAnger": -10, "abstractness": -10 },
+          "log": "你低下了曾经高昂的头颅。意大利送来的过期意大利面拯救了成千上万快要饿死的平民。"
+        }
+      ]
+    },
+    {
+      "id": "berisha",
+      "name": "萨利·贝里沙",
+      "title": "“民主”先锋·传销教父",
+      "portrait": "/presidents/berisha.jpg",
+      "buff_desc": "【庞氏治国】冷战结束，你作为首位民选总统上台！你可以通过放纵【金字塔骗局】疯狂捞钱，但平民怨气会像定时炸弹一样积累。",
+      "next_president_id": "anarchy_rebels",
+      "theme_color": "#0000FF",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 20,
+          "militaryLoyalty": 50,
+          "eliteSupport": 90,
+          "treasury": 1000,
+          "usRelation": 80,
+          "suRelation": 0,
+          "abstractness": 20
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "红旗落地！多党制选举让你登上了权力的宝座。美国将你视为“民主典范”。但长期封闭让国民对资本主义一无所知，几个狡猾的金融骗子找到了你，提议搞点“高回报理财”..."
+      },
+      "active_skills":[
+        {
+          "id": "promote_ponzi",
+          "name": "官方站台传销",
+          "cost_ap": 2,
+          "cooldown": 1,
+          "description": "在电视上号召国民把房子和羊卖了，投入月息高达 30% 的民间融资公司！",
+          "effects": { "treasury": 2000, "swissBank": 500, "civilianAnger": 15, "abstractness": 30 },
+          "log": "老百姓觉得你真是个理财天才！全国的GDP有一半都在这几个皮包公司里空转。你本人的瑞士账户也塞满了美金。"
+        },
+        {
+          "id": "rig_election",
+          "name": "选票魔术",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "description": "动用国家机器和传销公司的黑金，强行修改大选结果以连任。",
+          "effects": { "eliteSupport": 20, "civilianAnger": 30, "usRelation": -10 },
+          "log": "你以惊人的优势赢得了议会大选，虽然反对派和国际观察员都在大骂你作弊。"
+        }
+      ]
+    },
+    {
+      "id": "anarchy_rebels",
+      "name": "无政府武装",
+      "title": "暴怒的韭菜",
+      "portrait": "/presidents/anarchy.jpg",
+      "buff_desc": "【彻底崩坏】庞氏骗局爆雷！全国 2/3 的人口倾家荡产！军营被打开，百万支AK47流落民间，国家直接陷入无政府内战状态。",
+      "next_president_id": null,
+      "theme_color": "#000000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 100,
+          "militaryLoyalty": 0,
+          "eliteSupport": 0,
+          "treasury": 0,
+          "abstractness": 100
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "雷爆了！！传销公司的老板卷款跑路了！发现自己大半辈子的积蓄化为乌有的国民彻底疯了！他们冲进兵工厂，抢走了上百万把枪，甚至开出了坦克。阿尔巴尼亚已经不复存在！"
+      },
+      "active_skills":[
+        {
+          "id": "rob_bunkers",
+          "name": "洗劫碉堡与军火库",
+          "cost_ap": 1,
+          "cooldown": 1,
+          "description": "平民端着AK47，到处寻找当年霍查修的碉堡和弹药库。",
+          "effects": { "civilianAnger": 10, "abstractness": 10 },
+          "log": "满大街都是端着冲锋枪的大妈和小孩，对着天空疯狂扫射，发泄失去存款的愤怒。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool":[
+    {
+      "id": "m_shehu",
+      "name": "穆罕默德·谢胡",
+      "title": "铁血总理 (好兄弟)",
+      "type": "economy",
+      "ability": 9,
+      "loyalty": 8,
+      "abstractness": 5,
+      "desc": "和霍查一起打天下的二号人物，以手段极其残暴著称。极大地推进了工业化，但他威望太高，霍查随时准备怀疑他是“多国间谍”。"
+    },
+    {
+      "id": "m_nexhmije",
+      "name": "涅奇米叶·霍查",
+      "title": "巴尔干黑寡妇 (第一夫人)",
+      "type": "foreign",
+      "ability": 6,
+      "loyalty": 10,
+      "abstractness": 9,
+      "desc": "霍查的妻子，意识形态的绝对狂热者。每天都在寻找党内的“叛徒”。只要她在内阁，国家抽象度每月自动上升。"
+    },
+    {
+      "id": "m_ponzi_boss",
+      "name": "苏德德老板 (VEFA公司)",
+      "title": "庞氏巨鳄 (诈骗犯)",
+      "type": "economy",
+      "ability": 10,
+      "loyalty": 2,
+      "abstractness": 10,
+      "desc": "1990年代阿尔巴尼亚最大的传销头子。他承诺月回报率 30%，甚至赞助了国家足球队。只要任命他，国库短时间内暴增，但一旦辞退直接国家破产。"
+    }
+  ],
+  "fixed_events":[
+    {
+      "id": "moscow_meeting_split",
+      "trigger_date": "1960-11",
+      "title": "莫斯科会议：指着赫鲁晓夫骂",
+      "is_historical": true,
+      "description": "在莫斯科举行的81国共产党代表大会上，苏联领导人赫鲁晓夫批判斯大林。你大发雷霆！你走上讲台，对着赫鲁晓夫足足骂了两个多小时，称他是“马克思主义的叛徒”！",
+      "choices":[
+        {
+          "text": "【顺应历史】硬刚到底！和苏联断交！",
+          "effects": { "suRelation": -80, "militaryLoyalty": 10, "abstractness": 20, "treasury": -1000 },
+          "log": "赫鲁晓夫气疯了，当即撤走了所有的苏联专家，并连夜开走了停在阿尔巴尼亚军港里的苏联潜艇。你失去了最大的金主，但你赢得了“骨气”。"
+        }
+      ]
+    },
+    {
+      "id": "hug_china_thigh",
+      "trigger_date": "1961-3",
+      "title": "东方明灯：寻找新大腿",
+      "is_historical": true,
+      "description": "苏联彻底断援了，国家面临崩溃。这时，同样和苏联闹翻的东方大国向你们伸出了援手。他们送来了无息贷款、拖拉机、歼击机，甚至是当时极其珍贵的粮食。",
+      "choices":[
+        {
+          "text": "中阿友谊万古长青！",
+          "effects": { "treasury": 4000, "civilianAnger": -30, "eliteSupport": 20 },
+          "log": "在此后的十几年里，东方大国勒紧裤腰带支援了你整整 100 亿人民币的物资！你们成了东方巨龙在欧洲唯一的“明灯”。"
+        }
+      ]
+    },
+    {
+      "id": "atheist_state_1967",
+      "trigger_date": "1967-2",
+      "title": "宇宙第一无神论国家",
+      "is_historical": true,
+      "description": "你认为宗教是人民的鸦片。你下令彻底取缔国内的所有宗教！关闭、烧毁或改建了全国 2169 座清真寺和教堂。阿尔巴尼亚宪法正式宣布：我们是世界上第一个纯粹的无神论国家！",
+      "choices":[
+        {
+          "text": "神灵救不了国家！把神父抓去劳改！",
+          "effects": { "abstractness": 40, "eliteSupport": -20, "civilianAnger": 15 },
+          "log": "全世界的穆斯林和天主教徒都惊呆了。你极其铁血地消灭了宗教，但也结下了无数仇恨。国家的画风开始变得越来越魔幻。"
+        }
+      ]
+    },
+    {
+      "id": "bunker_mania_peaks",
+      "trigger_date": "1975-5",
+      "title": "碉堡狂魔的巅峰",
+      "is_historical": true,
+      "description": "【偏执狂晚期】你总觉得美帝和苏修随时会联合起来空降入侵。你下令全国进入“全民防空”状态，开始实施疯狂的【碉堡化】工程！全国每一个山头、海滩、村庄甚至墓地，都必须修碉堡！",
+      "choices":[
+        {
+          "text": "宁要碉堡，不要面包！给我砸钱修！",
+          "effects": { "treasury": -3000, "militaryLoyalty": 20, "abstractness": 50, "civilianAnger": 30 },
+          "log": "国家几乎把所有的钢材和水泥都用来修碉堡了。最终你们修了整整 70 万个碉堡！由于造价极其高昂，国家财政被彻底吸干。但你的安全感拉满了。"
+        }
+      ]
+    },
+    {
+      "id": "sino_albanian_split",
+      "trigger_date": "1978-7",
+      "title": "忘恩负义：与东方大国决裂",
+      "is_historical": true,
+      "description": "东方大国伟人逝世后，新领导人邓小平开始推行改革开放，并试图改善中美关系。你极其愤怒！认为这也是“修正主义”。你不仅在报纸上公开痛骂中国，甚至把当年援助你们的中国专家赶回了国！",
+      "choices":[
+        {
+          "text": "除了我，全宇宙都是修正主义！绝交！",
+          "effects": { "treasury": -2000, "usRelation": -10, "suRelation": -10, "abstractness": 40 },
+          "log": "邓小平直接下令切断了所有对阿援助。你为了所谓的“意识形态纯洁性”，把全世界最后一个、也是对你最好的一任金主爸爸给痛骂了一顿。国家陷入了绝对的闭关锁国！"
+        }
+      ]
+    },
+    {
+      "id": "shehu_suicide",
+      "trigger_date": "1981-12",
+      "title": "好兄弟的惨死：谢胡之死",
+      "is_historical": true,
+      "description": "你多疑的晚期症状爆发。你怀疑跟着你打天下四十年的总理、你的亲密战友谢胡，是“南斯拉夫、苏联和美国的四重间谍”。在一次激烈的政治局会议后，谢胡在自己的卧室里神秘中弹身亡。",
+      "choices":[
+        {
+          "text": "他畏罪自杀了！大清洗开始！",
+          "effects": { "militaryLoyalty": -30, "eliteSupport": -40, "abstractness": 30 },
+          "log": "谢胡死后，你对军方和政府进行了惨绝人寰的大清洗。恐怖的气氛笼罩着地拉那。每个人睡觉都不敢闭眼。"
+        }
+      ]
+    },
+    {
+      "id": "hoxha_death",
+      "trigger_date": "1985-4",
+      "title": "明灯熄灭：霍查之死",
+      "is_historical": true,
+      "description": "统治国家长达40年的狂人恩维尔·霍查因为糖尿病并发症去世。他留下了一个与全世界隔绝、修满碉堡、极度贫穷的国家。他的接班人阿利雅面对的是一个彻底烂掉的摊子。",
+      "choices":[
+        {
+          "text": "【顺应历史】阿利雅接管残局！",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": "alia",
+            "treasury": -1000
+          },
+          "log": "哭丧的民众如丧考妣，但更多人心里松了一口气。那个让人喘不过气来的神，终于死了。"
+        }
+      ]
+    },
+    {
+      "id": "fall_of_communism",
+      "trigger_date": "1991-2",
+      "title": "红旗落地：巨像倒塌",
+      "is_historical": true,
+      "description": "东欧剧变的狂风最终吹到了这片最封闭的土地。几十万绝望的民众冲上地拉那的斯坎德培广场，拉倒了重达十几吨的霍查巨大铜像！军警拒绝开枪。阿利雅政府被迫宣布实行多党制。",
+      "choices":[
+        {
+          "text": "【顺应历史】大选开始！贝里沙上台！",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": "berisha",
+            "civilianAnger": -30,
+            "abstractness": -30
+          },
+          "log": "长达半个世纪的独裁统治崩溃了。民主先锋贝里沙上台！资本主义的大门轰然打开，但老百姓对资本主义的理解，很快就会走向一个极其诡异的方向..."
+        }
+      ]
+    },
+    {
+      "id": "pyramid_schemes_boom",
+      "trigger_date": "1996-1",
+      "title": "疯狂的金字塔：传销立国",
+      "is_historical": true,
+      "description": "刚刚接触资本主义的阿尔巴尼亚人极度缺乏金融常识。几个骗子成立了民间融资公司（如VEFA），承诺只需把钱存进来，每月就能获得 10% 甚至 30% 的利息！连总统贝里沙都在电视上为他们站台。",
+      "choices":[
+        {
+          "text": "卖房卖牛！全仓杀入！财富自由！",
+          "effects": { "treasury": 5000, "swissBank": 1000, "civilianAnger": -40, "abstractness": 60 },
+          "log": "全国三分之二的人口把毕生积蓄投进了这显而易见的庞氏骗局。国家经济似乎异常繁荣，你在大选里毫无悬念地连任了。狂欢达到了顶峰！"
+        }
+      ]
+    },
+    {
+      "id": "ponzi_collapse_1997",
+      "trigger_date": "1997-1",
+      "title": "雷暴！传销亡国",
+      "is_historical": true,
+      "description": "新年的钟声刚刚敲响，最大的几家投资公司宣布破产，老板卷款潜逃！15亿美元（相当于全国 GDP 的一半）灰飞烟灭！老百姓如梦初醒，发现自己倾家荡产，连明天的饭钱都没了。",
+      "choices":[
+        {
+          "text": "【顺应历史】暴乱爆发！国家进入无政府状态！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "anarchy_rebels",
+            "treasury": -8000,
+            "civilianAnger": 100
+          },
+          "log": "愤怒的人群冲上街头，烧毁了政府大楼。更恐怖的是，他们冲进了毫无防备的军火库！长达几个月的武装叛乱爆发了！"
+        }
+      ]
+    },
+    {
+      "id": "looting_armory_1997",
+      "trigger_date": "1997-3",
+      "title": "百万名枪流落民间",
+      "is_historical": true,
+      "description": "为了防备美苏，霍查当年在军火库里囤积了极其庞大的武器。现在，暴民和黑帮冲垮了军营。仅仅几天之内，超过 65 万支 AK-47、15 亿发子弹、甚至坦克和高射炮，全部落入平民之手！",
+      "choices":[
+        {
+          "text": "全员吃鸡！阿尔巴尼亚大逃杀！",
+          "effects": { "abstractness": 100, "civilianAnger": 10 },
+          "log": "每天都有几千人在街头火拼，连未成年的小孩都拿着冲锋枪乱扫。阿尔巴尼亚成为了欧洲的索马里。联合国被迫派出多国维和部队强行干预。"
+        }
+      ]
+    },
+    {
+      "id": "albania_endgame",
+      "trigger_date": "1997-8",
+      "title": "通辽时代的眼泪",
+      "is_historical": true,
+      "description": "随着联合国维和部队的进驻和新一轮大选的结束，传销内战终于平息。从不可一世的“欧洲明灯”，到满地碉堡的铁桶阵，再到被几个江湖骗子搞得倾家荡产、全国拿AK对射的黑色幽默。阿尔巴尼亚的历史终于翻篇了。",
+      "choices":[
+        {
+          "text": "【游戏结束】结束这场魔幻大戏",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": null
+          },
+          "log": "欧洲明灯彻底熄灭了。留给后人的，只有遍布山野的废弃碉堡，以及教科书上极其惨痛的反诈骗警示录。"
+        }
+      ]
+    }
+  ],
+  "random_events":[
+    {
+      "id": "scrap_metal_china",
+      "title": "东方大国的烂拖拉机？",
+      "description": "东方大国无偿送来了一批农用拖拉机。你的官员为了表忠心，竟然嫌弃这些机器“不够先进”，直接下令把崭新的机器拆了，当废铁回炉去炼钢修碉堡！",
+      "conditions": "year < 1978 && president.id == 'hoxha'",
+      "choices":[
+        {
+          "text": "干得好！我们只用最好的苏联机器！",
+          "effects": { "treasury": -300, "abstractness": 15 },
+          "log": "东方大国的专家看到这一幕气得发抖。你们不仅吸血，而且还在嘲笑对方的血不够甜。"
+        }
+      ]
+    },
+    {
+      "id": "dog_bunker_test",
+      "title": "拿狗测试碉堡",
+      "description": "总工程师报告，新型防核碉堡已经设计完毕。你为了测试它的坚固度，竟然下令：把一只狗拴在里面，然后用重型火炮对着碉堡狂轰滥炸！",
+      "conditions": "president.id == 'hoxha' && abstractness > 30",
+      "choices":[
+        {
+          "text": "开炮！看看狗能不能活下来！",
+          "effects": { "treasury": -100, "militaryLoyalty": 5, "abstractness": 20 },
+          "log": "炮声停后，狗竟然在碉堡里毫发无损地乱叫。你非常满意，下令在全国复制 70 万个同款！工程师被你的偏执吓出了一身冷汗。"
+        }
+      ]
+    },
+    {
+      "id": "vhs_smuggling",
+      "title": "走私的西方录像带",
+      "description": "随着霍查晚年的高压统治，年轻人极度渴望外面的世界。秘密警察在边境抓获了一批从意大利走私过来的 VHS 录像带和牛仔裤。",
+      "conditions": "year > 1980 && year < 1991",
+      "choices":[
+        {
+          "text": "全部销毁！把看录像的人抓进劳改营！",
+          "effects": { "civilianAnger": 15, "abstractness": 10, "eliteSupport": -5 },
+          "log": "虽然你烧了带子，但西方流行文化的种子已经在这个高压锅一样的国家里发芽了。"
+        }
+      ]
+    }
+  ],
+  "policies":[
+    {
+      "id": "total_isolationism",
+      "name": "极致孤立主义",
+      "description": "切断与世界上所有国家的贸易往来！我们阿尔巴尼亚人可以自己种地、自己造枪、自己活！",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": -200, "abstractness": 10, "usRelation": -10, "suRelation": -10 },
+      "special_effects": { "usRelationMin": 0, "suRelationMin": 0 },
+      "require_tag": "退群达人",
+      "icon": "🛡️",
+      "exclusive": true
+    },
+    {
+      "id": "beard_ban",
+      "name": "全面禁止留胡须法案",
+      "description": "因为东正教牧师喜欢留大胡子，霍查下令：任何人入境阿尔巴尼亚，只要留长胡子，必须在海关强制刮干净才能进国门！",
+      "cost_ap": 1,
+      "monthly_effects": { "abstractness": 15, "civilianAnger": 5 },
+      "require_tag": "全民无神论",
+      "icon": "🪒",
+      "exclusive": true
+    },
+    {
+      "id": "pyramid_marketing",
+      "name": "官方站台传销电视广告",
+      "description": "让国家电视台每天黄金时段循环播放“投资VEFA公司，躺赚30%月息”的洗脑广告！",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 500, "swissBank": 100, "abstractness": 20 },
+      "require_tag": "庞氏骗局",
+      "icon": "📈",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

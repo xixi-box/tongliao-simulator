@@ -1,0 +1,397 @@
+{
+  "scenario_id": "liberia_ultimate_history",
+  "country_name": "利比里亚共和国",
+  "start_year": 1971,
+  "start_month": 7,
+  "tags":["冷战棋子", "美裔特权", "凡士通橡胶农场", "血钻天堂"],
+  "map_area_name": "Liberia",
+  "map_coords": [-9.4295, 6.4281],
+  "iso_code": "lr",
+  "initial_stats": {
+    "treasury": 1000,
+    "swissBank": 100,
+    "militaryLoyalty": 60,
+    "eliteSupport": 90,
+    "civilianAnger": 60,
+    "usRelation": 85,
+    "suRelation": 10,
+    "abstractness": 10
+  },
+  "presidents":[
+    {
+      "id": "tolbert",
+      "name": "威廉·托尔伯特",
+      "title": "真辉格党·美裔权贵",
+      "portrait": "/presidents/tolbert.jpg",
+      "buff_desc": "【建制派精英】每月国库收入+50，但原住民平民怨气每月固定+2。试图在美苏之间走钢丝。",
+      "next_president_id": "doe",
+      "theme_color": "#FFD700",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 60,
+          "eliteSupport": 90,
+          "militaryLoyalty": 60,
+          "usRelation": 85,
+          "suRelation": 10,
+          "treasury": 1000
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你接管了真辉格党的百年基业！作为美裔权贵，你在美国有着深厚的人脉，但原住民平民对你的统治积怨已久。国库充盈，但这笔钱究竟能支撑多久？"
+      },
+      "active_skills": [
+        {
+          "id": "wall_street_dinner",
+          "name": "华尔街晚宴",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "邀请美国财团共进晚宴，获取巨额投资。增加国库但加深对美国的依赖。",
+          "effects": { "treasury": 500, "usRelation": 15, "eliteSupport": 20, "civilianAnger": 10 },
+          "log": "你在豪华晚宴上向华尔街大佬们承诺开放市场，换来了成箱的美元。"
+        },
+        {
+          "id": "rubber_contract",
+          "name": "凡士通续约",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "与凡士通橡胶公司续签不平等条约。权贵支持大增，但平民怨气上升。",
+          "effects": { "treasury": 200, "eliteSupport": 30, "civilianAnger": 15 },
+          "log": "凡士通的高管拍着你的肩膀，称赞你是'非洲最开明的领导人'。"
+        }
+      ]
+    },
+    {
+      "id": "doe",
+      "name": "塞缪尔·多伊",
+      "title": "文盲军士长·冷战打手",
+      "portrait": "/presidents/doe.jpg",
+      "buff_desc": "【原住民复仇】平民怨气清零，但科研与经济发展停滞。冷战期间，只要美国好感>50，每月获得巨额CIA黑金。",
+      "next_president_id": "taylor",
+      "theme_color": "#228B22",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 0,
+          "eliteSupport": 10,
+          "militaryLoyalty": 80,
+          "usRelation": 60,
+          "suRelation": 20
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "你通过政变夺权了！原住民平民为你欢呼，美裔权贵视你为屠夫。你清空了前朝的所有法案，内阁成员要么逃亡要么被处决。这是一个全新的开始，但也意味着巨大的权力真空。"
+      },
+      "active_skills": [
+        {
+          "id": "tribal_purge",
+          "name": "部落大清洗",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "屠杀反对派部落，强行提拔老乡。军队忠诚大增，但权贵和民众恐惧。",
+          "effects": { "militaryLoyalty": 30, "eliteSupport": -40, "civilianAnger": 20 },
+          "log": "你带着步枪清洗了首都的精英阶层，军队为你欢呼，但权贵们视你为屠夫。"
+        },
+        {
+          "id": "cia_money_laundry",
+          "name": "CIA黑金",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "通过秘密渠道获取美国援助。需美国好感>40才能生效。",
+          "require": "usRelation > 40",
+          "effects": { "treasury": 300, "swissBank": 100, "usRelation": 10 },
+          "log": "美国特工在深夜送来一个装满现金的公文包，这是你的'反共津贴'。"
+        }
+      ]
+    },
+    {
+      "id": "taylor",
+      "name": "查尔斯·泰勒",
+      "title": "血钻军阀·西非枭雄",
+      "portrait": "/presidents/taylor.jpg",
+      "buff_desc": "【恐怖统治】无视平民怨气导致的暴动。可通过压榨塞拉利昂血钻获取暴利，但会被联合国制裁。",
+      "next_president_id": null,
+      "theme_color": "#8B0000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 30,
+          "eliteSupport": 50,
+          "militaryLoyalty": 70,
+          "usRelation": 30,
+          "suRelation": 40,
+          "abstractness": 50
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "历经七年军阀混战，你终于通过大选'合法'上台了！虽然平民们在恐惧中投票给你，但你现在是一个'合法'总统了。前朝的一切已被战争摧毁，你需要从零开始建立你的恐怖统治。"
+      },
+      "active_skills": [
+        {
+          "id": "blood_diamond_trade",
+          "name": "走私血钻",
+          "cost_ap": 1,
+          "cooldown": 1,
+          "description": "用邻国平民的鲜血换取财富。增加瑞士银行存款，但激怒国际社会。",
+          "effects": { "swissBank": 200, "treasury": 300, "usRelation": -15, "suRelation": -15 },
+          "log": "一箱箱沾满鲜血的钻石送入总统府，你的私人金库更加充盈了。"
+        },
+        {
+          "id": "child_soldier_recruit",
+          "name": "招募童军",
+          "cost_ap": 2,
+          "cooldown": 2,
+          "description": "强迫儿童加入军队。忠诚度大幅提升，但抽象度爆表。",
+          "effects": { "militaryLoyalty": 40, "civilianAnger": 30, "abstractness": 20 },
+          "log": "你把步枪塞到十岁孩子手里，告诉他们：'去为你的总统战斗！'"
+        },
+        {
+          "id": "sanctions_evasion",
+          "name": "制裁规避",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "通过地下渠道秘密贸易。暂时缓解制裁影响，但风险极高。",
+          "effects": { "treasury": 150, "usRelation": -10, "abstractness": 10 },
+          "log": "你的走私船在夜色中绕过海岸警卫队，将违禁品运进港口。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool":[
+    {
+      "id": "m_florence",
+      "name": "弗洛伦斯·切诺韦思",
+      "title": "农业部长 (史实)",
+      "type": "economy",
+      "ability": 7,
+      "loyalty": 8,
+      "abstractness": 3,
+      "desc": "非洲首位女农业部长，提出提高大米价格以刺激本土农业，但这将引发大米暴动。"
+    },
+    {
+      "id": "m_prince_johnson",
+      "name": "普林斯·约翰逊",
+      "title": "军阀头子 (史实)",
+      "type": "defense",
+      "ability": 9,
+      "loyalty": 1,
+      "abstractness": 10,
+      "desc": "极度残暴且野心勃勃。打仗是一把好手，但随时准备一边喝百威啤酒一边把你虐杀。"
+    },
+    {
+      "id": "m_chuckie",
+      "name": "查基·泰勒",
+      "title": "总统之子 (史实)",
+      "type": "defense",
+      "ability": 4,
+      "loyalty": 10,
+      "abstractness": 9,
+      "desc": "泰勒的亲儿子，反恐部队（ATU）指挥官。忠诚绝对满格，但喜欢在街头飙车和残杀平民。"
+    }
+  ],
+  "fixed_events":[
+    {
+      "id": "rice_riot_1979",
+      "trigger_date": "1979-4",
+      "title": "1979 大米暴动",
+      "is_historical": true,
+      "description": "农业部长弗洛伦斯提议将政府补贴的大米价格从每袋22美元提高到30美元。平民认为这是你们这群美裔权贵在趁机敛财。数万名愤怒的群众冲上首都街头，开始打砸抢烧！",
+      "choices":[
+        {
+          "text": "命令军队开枪镇压！",
+          "effects": { "civilianAnger": 40, "militaryLoyalty": -10, "treasury": -200, "usRelation": -10 },
+          "log": "军队向手无寸铁的平民开火，70多人死亡。你的政权失去了所有合法性，军队底层也开始倒戈。"
+        },
+        {
+          "text": "向邻国几内亚求援，借兵镇压！(需 国库>500)",
+          "require": "treasury >= 500",
+          "effects": { "treasury": -500, "eliteSupport": -20, "civilianAnger": 20 },
+          "log": "你引狼入室借来了几内亚军队，虽然镇压了暴动，但国内威望扫地。"
+        }
+      ]
+    },
+    {
+      "id": "tolbert_assassinated",
+      "trigger_date": "1980-4",
+      "title": "军士长的处决令",
+      "is_historical": true,
+      "description": "凌晨，28岁的土著军士长塞缪尔·多伊带领17名士兵潜入总统府。由于你长期的腐败和此前大米暴动的血债，总统卫队直接倒戈。多伊在卧室里将你逼到了绝路。",
+      "choices":[
+        {
+          "text": "【顺应历史】被开膛破肚（结束托尔伯特任期）",
+          "effects": {
+            "trigger_exit": "assassination",
+            "next_president": "doe",
+            "civilianAnger": -50,
+            "militaryLoyalty": 40
+          },
+          "log": "你被当场刺杀。多伊上台后，将你的13名内阁高官扒光衣服绑在海滩上，当着全世界记者的面执行了枪决！"
+        }
+      ]
+    },
+    {
+      "id": "reagan_chairman_moe",
+      "trigger_date": "1982-8",
+      "title": "“莫主席”的白宫觐见",
+      "is_historical": true,
+      "description": "为了获取冷战经费，你飞往华盛顿拜访里根总统，承诺利比里亚将成为CIA在非洲的最强跳板。在白宫草坪的新闻发布会上，里根总统竟然记错了你的名字，对着全世界的镜头介绍你为：“这是来自利比里亚的莫主席 (Chairman Moe)！”",
+      "choices":[
+        {
+          "text": "只要给钱，叫我孙子都行！(满脸堆笑)",
+          "effects": { "treasury": 1000, "usRelation": 30, "abstractness": 20, "eliteSupport": -10 },
+          "log": "你谄媚的笑容登上了《时代周刊》。虽然丧权辱国，但你带着一飞机的美金和武器回到了国内。"
+        },
+        {
+          "text": "抗议！我是多伊总统！(怒摔话筒)",
+          "effects": { "usRelation": -50, "treasury": -500, "suRelation": 20 },
+          "log": "你保住了尊严，但也彻底得罪了美国财神爷。CIA立刻开始物色推翻你的新代理人。"
+        }
+      ]
+    },
+    {
+      "id": "doe_torture_video",
+      "trigger_date": "1990-9",
+      "title": "百威啤酒与虐杀录像带",
+      "is_historical": true,
+      "description": "查尔斯·泰勒的叛军已经打爆了全国。你试图去维和部队总部谈判，却被军阀普林斯·约翰逊生擒。在一个炎热的下午，约翰逊坐在摇椅上，一边喝着百威啤酒，一边命令手下割下你的耳朵，并让人全程录像...",
+      "choices":[
+        {
+          "text": "【顺应历史】在极度折磨中惨死。快进至1997年大选！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "taylor",
+            "time_jump": { "year": 1997, "month": 7 },
+            "civilianAnger": 100,
+            "usRelation": -30
+          },
+          "log": "一代独裁者在录像带前悲惨落幕。接下来的七年，利比里亚陷入了更加恐怖的军阀混战和焦土人间。"
+        }
+      ]
+    },
+    {
+      "id": "butt_naked_charge",
+      "trigger_date": "1995-5",
+      "title": "“光腚将军”的冲锋",
+      "is_historical": true,
+      "description": "【内战回忆录】在漫长的军阀混战中，出现了一位极具通辽特色的狠人——“光腚将军”约书亚。他手下的童子军坚信只要全裸上阵（只穿鞋子和拿枪），就能得到邪灵护体，刀枪不入。他们正朝你的阵地全裸冲来！",
+      "choices":[
+        {
+          "text": "这群疯子！给我用机枪扫射！",
+          "effects": { "militaryLoyalty": -10, "abstractness": 30 },
+          "log": "你的士兵被这群全裸冲锋的变态吓坏了，士气大跌！这场战争的魔幻程度已经超越了人类极限。"
+        }
+      ]
+    },
+    {
+      "id": "taylor_election_1997",
+      "trigger_date": "1997-7",
+      "title": "“他杀了我全家，但我要选他”",
+      "is_historical": true,
+      "description": "内战终于打累了，联合国组织了大选。你（查尔斯·泰勒）脱下军装换上西装参加竞选。平民们瑟瑟发抖，他们深知如果不把票投给你，你明天就会重新发动内战。你的竞选口号响彻全国：“He killed my ma, he killed my pa, but I will vote for him.”",
+      "choices":[
+        {
+          "text": "以75%的选票当选合法总统！",
+          "effects": { "abstractness": 40, "civilianAnger": -30, "eliteSupport": 50 },
+          "log": "你在一片恐惧与妥协中登上了权力的巅峰。现在，你是合法政府了。"
+        }
+      ]
+    },
+    {
+      "id": "sierra_leone_blood_diamonds",
+      "trigger_date": "1999-1",
+      "title": "塞拉利昂的血钻贸易",
+      "is_historical": true,
+      "description": "邻国塞拉利昂爆发了内战。为了筹集资金，你决定暗中支持叛军（RUF）。他们执行了残忍的“砍手行动”，并把开采出的大量走私钻石（血钻）运到了你的总统府，换取你的军火。",
+      "choices":[
+        {
+          "text": "大发战争财！将血钻存入瑞士银行！",
+          "effects": { "swissBank": 500, "treasury": 1000, "usRelation": -40, "abstractness": 10 },
+          "log": "你用无辜者的断肢换取了数不清的财富，好莱坞后来甚至以此拍了一部电影。但国际社会彻底被激怒了！"
+        },
+        {
+          "text": "良心发现，拒绝这项肮脏交易（需 道德觉醒）",
+          "require": "abstractness < 20",
+          "effects": { "swissBank": 0, "usRelation": 20 },
+          "log": "在这个人吃人的国家，你竟然选择了底线？虽然没赚到钱，但免遭了联合国的谴责。"
+        }
+      ]
+    },
+    {
+      "id": "taylor_downfall_2003",
+      "trigger_date": "2003-8",
+      "title": "枭雄的绝路与流亡",
+      "is_historical": true,
+      "description": "因血钻事件，联合国对你实施了严厉制裁。叛军LURD已经打到了首都的桥头，成千上万的利比里亚妇女在广场上绝食抗议你的暴政。更致命的是，美国总统小布什公开讲话：“查尔斯·泰勒必须立刻离开！”",
+      "choices":[
+        {
+          "text": "【顺应历史】接受尼日利亚的庇护，辞职跑路！",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": null
+          },
+          "log": "你带着无数贪污的财富飞往了尼日利亚。查尔斯·泰勒的恐怖统治结束了。（虽然后来你被引渡到了海牙国际法庭判了50年，但在本游戏中，你活到了剧本结局）"
+        }
+      ]
+    }
+  ],
+  "random_events":[
+    {
+      "id": "firestone_strike",
+      "title": "凡士通橡胶园大罢工",
+      "description": "控制着国家半数出口额的美国凡士通（Firestone）橡胶农场爆发了工人罢工，要求改善如同奴隶般的待遇。凡士通高管要求你立刻派兵把工人赶回去干活。",
+      "conditions": "civilianAnger > 30 && usRelation > 40",
+      "choices":[
+        {
+          "text": "出动卫队镇压工人（舔美国爹）",
+          "effects": { "civilianAnger": 20, "usRelation": 10, "treasury": 200 },
+          "log": "你保护了跨国资本的利益，拿到了分红，但工人对你恨之入骨。"
+        },
+        {
+          "text": "支持工人，硬刚凡士通！",
+          "effects": { "civilianAnger": -30, "usRelation": -30, "treasury": -300 },
+          "log": "你罕见地当了一回民族英雄，但美国财阀立刻切断了你的资金链。"
+        }
+      ]
+    },
+    {
+      "id": "voodoo_ritual",
+      "title": "黑魔法防弹涂层",
+      "description": "你的国防部长向你推荐了一位神秘的部落大祭司。大祭司声称，只要将人血和泥土混合涂在士兵身上，就能抵御子弹。",
+      "conditions": "president.id == 'doe' || president.id == 'taylor'",
+      "choices":[
+        {
+          "text": "给全军推广！经费拨付50万！",
+          "effects": { "treasury": -50, "militaryLoyalty": 15, "abstractness": 20 },
+          "log": "虽然毫无科学依据，但这种迷信极大地提升了士兵们（这群文盲）的作战勇气，抽象度也增加了。"
+        },
+        {
+          "text": "滚出去，别在这装神弄鬼",
+          "effects": { "eliteSupport": -10 },
+          "log": "你拒绝了当地习俗，得罪了一些部落长老。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "firestone_alliance",
+      "name": "全面倒向凡士通",
+      "description": "与凡士通橡胶公司签订独家协议，让美国资本控制国家经济命脉",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 150, "civilianAnger": 5 },
+      "special_effects": { "usRelationMin": 50 },
+      "require_tag": "凡士通橡胶农场",
+      "icon": "🌿",
+      "exclusive": true
+    },
+    {
+      "id": "firestone_nationalization",
+      "name": "种植园国有化",
+      "description": "强行没收凡士通种植园，收归国有",
+      "cost_ap": 3,
+      "immediate_effects": { "treasury": 2000, "usRelation": -100 },
+      "triggers": { "event": "cia_sanctions", "delay": 1 },
+      "require_tag": "凡士通橡胶农场",
+      "icon": "🔥",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

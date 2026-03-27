@@ -1,0 +1,413 @@
+{
+  "scenario_id": "sealand_pirate_fortress",
+  "country_name": "西兰公国 (怒涛堡垒)",
+  "start_year": 1967,
+  "start_month": 9,
+  "tags":["怒海孤岛", "海盗电台", "爵位批发商", "赛博避风港", "全员恶人"],
+  "map_area_name": "United Kingdom",
+  "map_coords": [1.4805, 51.8952],
+  "custom_flag": "https://www.countryflags.com/wp-content/uploads/sealand-flag-png-large.png",
+  "initial_stats": {
+    "treasury": 100, 
+    "swissBank": 0,
+    "militaryLoyalty": 100, 
+    "eliteSupport": 100,
+    "civilianAnger": 0, 
+    "usRelation": 50,
+    "suRelation": 50,
+    "abstractness": 50
+  },
+  "presidents":[
+    {
+      "id": "roy_bates",
+      "name": "帕迪·罗伊·贝茨",
+      "title": "海盗亲王·建国狂人",
+      "portrait": "/presidents/roy_bates.jpg",
+      "buff_desc": "【铁血堡主】作为前英国陆军少校兼海盗电台台长，你带着老婆孩子占领了这块海上铁疙瘩。全国平民就是你老婆，军队就是你儿子。军队忠诚永远是100%，但国库极度空虚。",
+      "next_president_id": "achenbach",
+      "theme_color": "#8B0000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 0,
+          "militaryLoyalty": 100,
+          "eliteSupport": 100,
+          "treasury": 100,
+          "abstractness": 50
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "为了逃避英国政府对海盗电台的查处，你带着老婆和一把霰弹枪，登上了公海上的废弃防空塔！你升起了红白黑三色国旗，宣布西兰公国正式建国！虽然国家面积只有 550 平方米，连个淡水管都没有，但你现在是一名高贵的亲王了！"
+      },
+      "active_skills":[
+        {
+          "id": "pirate_broadcast",
+          "name": "海盗电台广播",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "向英国本土发射大功率非法无线电波，播放摇滚乐。赚取一点点广告费，但会激怒英国政府。",
+          "effects": { "treasury": 150, "usRelation": -10, "abstractness": 10 },
+          "log": "你的摇滚乐响彻泰晤士河口。英国BBC气得跳脚，但因为你在公海上，他们拿你毫无办法！"
+        },
+        {
+          "id": "warning_shots",
+          "name": "鸣枪示警",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "拿起霰弹枪，对着靠近堡垒的任何船只开火！",
+          "effects": { "militaryLoyalty": 10, "abstractness": 20, "usRelation": -20 },
+          "log": "“这是神圣的西兰领海！再靠近一步我就开火了！”你端着枪在生锈的铁塔上怒吼，逼退了误入的渔船。"
+        }
+      ]
+    },
+    {
+      "id": "achenbach",
+      "name": "亚历山大·阿亨巴赫",
+      "title": "篡权首相·叛国者",
+      "portrait": "/presidents/achenbach.jpg",
+      "buff_desc": "【短暂的篡权者】你趁着亲王不在家，雇佣德国雇佣兵攻占了堡垒！你试图把这里变成豪华赌场，但这注定是徒劳的。",
+      "next_president_id": "michael_bates",
+      "theme_color": "#000000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 100,
+          "militaryLoyalty": 0,
+          "treasury": 500,
+          "abstractness": 100
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "政变！作为拥有西兰公国护照的德国律师兼首相，你趁着罗伊亲王去英国买菜的功夫，带着直升机和雇佣兵突袭了堡垒！你把王储迈克尔关进了地下室。你宣布接管国家！"
+      },
+      "active_skills":[
+        {
+          "id": "build_casino",
+          "name": "规划海上赌场",
+          "cost_ap": 2,
+          "cooldown": 1,
+          "description": "试图吸引德国富豪来这个铁疙瘩上赌博。增加国库，但这完全是异想天开。",
+          "effects": { "treasury": 300, "abstractness": 20 },
+          "log": "你在生锈的铁甲板上铺了一块红地毯，甚至还没摆上老虎机，雷达就显示有直升机正在高速靠近..."
+        }
+      ]
+    },
+    {
+      "id": "michael_bates",
+      "name": "迈克尔·贝茨",
+      "title": "赛博摄政王·微商巨头",
+      "portrait": "/presidents/michael.jpg",
+      "buff_desc": "【互联网冲浪达人】老亲王退休后，你接管了国家。你发现硬刚没前途，于是把国家变成了全球最大的“虚拟财产发源地”。可通过卖爵位和搞暗网主机疯狂敛财！",
+      "next_president_id": null,
+      "theme_color": "#4682B4",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 0,
+          "militaryLoyalty": 100,
+          "eliteSupport": 100,
+          "treasury": 500,
+          "abstractness": 60
+        },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "时代变了！父亲罗伊老了，你成为了新一代摄政王。你意识到，守着个生锈的铁塔只能喝西北风。既然我们是个主权国家，为什么不在互联网上把我们的主权变现呢？欢迎来到西兰公国 2.0 时代！"
+      },
+      "active_skills":[
+        {
+          "id": "sell_noble_titles",
+          "name": "淘宝批发爵位",
+          "cost_ap": 1,
+          "cooldown": 1,
+          "description": "在官方网站上以 29.99 英镑的价格兜售“西兰公国男爵/伯爵”头衔！只要给钱，人人都是贵族！",
+          "effects": { "treasury": 800, "swissBank": 200, "abstractness": 30 },
+          "log": "叮咚！支付宝到账！一个中国网友刚刚花了 300 块钱买下了你们的男爵爵位。你们一天的收入抵得上过去一年！"
+        },
+        {
+          "id": "sell_sq_meter",
+          "name": "出售国家领土",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "卖掉防空塔甲板上的一平方英尺领土所有权，颁发精美证书。",
+          "effects": { "treasury": 400, "abstractness": 10 },
+          "log": "全世界的奇葩都在买你们的铁皮甲板，虽然他们这辈子都不可能登岛看一眼。"
+        },
+        {
+          "id": "havenco_hosting",
+          "name": "暗网服务器托管",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "利用主权国家的法律漏洞，在防空塔内部署服务器，为全世界的黑客、盗版网站提供“无视版权法”的免死金牌托管！",
+          "effects": { "treasury": 2000, "usRelation": -30, "abstractness": 40 },
+          "log": "几台轰鸣的服务器在二战时期的弹药库里运转着。好莱坞的律师发来了成吨的律师函，被你直接扔进了北海喂鱼。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool":[
+    {
+      "id": "m_joan",
+      "name": "琼王妃",
+      "title": "国家财政兼后勤部长",
+      "type": "economy",
+      "ability": 8,
+      "loyalty": 10,
+      "abstractness": 5,
+      "desc": "罗伊亲王的结发妻子，西兰的女主人。国家唯一的女性。只要她在，国家的伙食就有保障，且国库绝对不会出现内部贪污。"
+    },
+    {
+      "id": "m_michael_young",
+      "name": "王储迈克尔",
+      "title": "国防军总司令",
+      "type": "defense",
+      "ability": 7,
+      "loyalty": 10,
+      "abstractness": 8,
+      "desc": "罗伊亲王的儿子。全国常备军的唯一成员。14岁就敢拿着步枪对着英国皇家海军开火的硬核狠人。"
+    },
+    {
+      "id": "m_ryan_lackey",
+      "name": "极客莱基",
+      "title": "赛博国师 (HavenCo)",
+      "type": "economy",
+      "ability": 10,
+      "loyalty": 4,
+      "abstractness": 10,
+      "desc": "来自美国的极客黑客。他一眼相中了这块“法外之地”，提议在这里建立暗网避风港。极度聪明但随时可能跑路。"
+    }
+  ],
+  "fixed_events":[
+    {
+      "id": "royal_navy_standoff",
+      "trigger_date": "1968-10",
+      "title": "硬刚皇家海军！",
+      "is_historical": true,
+      "description": "英国政府终于对你们这个眼皮底下的“违建国家”忍无可忍了！一艘皇家海军的巡逻艇靠近了防空塔，试图驱逐你们。你14岁的儿子迈克尔拿起了一把步枪...",
+      "choices":[
+        {
+          "text": "向英国海军开火！保卫领海！",
+          "effects": { "militaryLoyalty": 10, "usRelation": -30, "abstractness": 40 },
+          "log": "迈克尔真的扣动了扳机！子弹打在巡逻艇旁边的水面上溅起水花！皇家海军居然没有还击，而是掉头开走了！你们被告上了英国法庭。"
+        }
+      ]
+    },
+    {
+      "id": "court_victory_1968",
+      "trigger_date": "1968-11",
+      "title": "人类法学史上的盲点",
+      "is_historical": true,
+      "description": "你被英国警察抓上了法庭，面临“非法持有枪支”和“叛国”的指控。然而，英国法官在翻遍了航海图后震惊地发现：你的防空塔位于离岸 7 海里的位置，而英国当时的领海只有 3 海里！",
+      "choices":[
+        {
+          "text": "老子在公海上！你们管不着！",
+          "effects": { "eliteSupport": 50, "abstractness": 50, "treasury": 100 },
+          "log": "法官无奈地敲下法槌，宣布“英国法院对此地无管辖权”。你赢了！这在法理上相当于英国变相承认了西兰公国的“独立”！你成了活着的传奇！"
+        }
+      ]
+    },
+    {
+      "id": "the_great_coup_1978",
+      "trigger_date": "1978-8",
+      "title": "叛国之变：德国雇佣兵夺岛！",
+      "is_historical": true,
+      "description": "你任命的德国籍首相阿亨巴赫背叛了你！趁着你去英国购买生活物资，他带着几名德国和荷兰籍雇佣兵，乘坐快艇和直升机突袭了堡垒！王储迈克尔被关押成了人质。",
+      "choices":[
+        {
+          "text": "【顺应历史】老子跟你拼了！阿亨巴赫夺权！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "achenbach",
+            "treasury": -100
+          },
+          "log": "国家沦陷了！阿亨巴赫试图把这块铁板变成走私和赌博的据点，但在你反击之前，他能得意几天呢？"
+        }
+      ]
+    },
+    {
+      "id": "helicopter_assault",
+      "trigger_date": "1978-9",
+      "title": "王者归来：神兵天降！",
+      "is_historical": true,
+      "description": "愤怒的罗伊亲王在英国雇佣了一架突击直升机，并找来了几个在007电影里当过替身的特技演员老战友！你们在凌晨飞临堡垒上空，罗伊亲王拿着一把霰弹枪，顺着绳索从天而降，发起了壮烈的夺岛战役！",
+      "choices":[
+        {
+          "text": "【顺应历史】把这群德国佬全给我绑了！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "roy_bates",
+            "militaryLoyalty": 100,
+            "abstractness": 80
+          },
+          "log": "战斗只持续了几分钟，被吓破胆的德国雇佣兵立刻投降。你不仅夺回了国家，还把阿亨巴赫按照《西兰公国刑法》定为“叛国罪”，要求德国政府交出 7.5 万马克的赎金才放人！"
+        }
+      ]
+    },
+    {
+      "id": "german_diplomat_visit",
+      "trigger_date": "1978-10",
+      "title": "德国外交官的无奈",
+      "is_historical": true,
+      "description": "为了要回被你扣押为“战俘”的阿亨巴赫，西德政府向英国求援，英国表示“管不了”。无奈之下，西德政府只能派出一名正式的外交官，亲自乘坐小船登上了你的防空塔，与你进行“双边国事会谈”。",
+      "choices":[
+        {
+          "text": "大国又如何？交罚款！",
+          "effects": { "treasury": 1500, "abstractness": 60, "eliteSupport": 20 },
+          "log": "你拿到了高额的罚金，放走了叛徒。更爽的是，你向全世界宣布：西德派驻外交官前来谈判，这构成了“事实上的国家承认（De facto recognition）”！你的抽象逻辑闭环了！"
+        }
+      ]
+    },
+    {
+      "id": "territorial_waters_expansion",
+      "trigger_date": "1987-10",
+      "title": "抢海大战：领海扩展",
+      "is_historical": true,
+      "description": "英国政府终于反应过来了，宣布将领海范围从 3 海里扩展到 12 海里。这下子你的堡垒彻底被包在英国领海里了！",
+      "choices":[
+        {
+          "text": "先下手为强！我也宣布扩展 12 海里！",
+          "effects": { "usRelation": -20, "abstractness": 30 },
+          "log": "你在英国法案生效的前一天，抢先宣布西兰公国的领海也扩展到 12 海里。两国领海出现了“重叠”，但因为英国实在不想再跟你打官司当小丑，他们选择了默认你的存在。"
+        }
+      ]
+    },
+    {
+      "id": "passport_forgery_scandal",
+      "trigger_date": "1997-5",
+      "title": "震惊世界的护照黑市",
+      "is_historical": true,
+      "description": "国际刑警组织找上门来。他们发现全球黑市上流通着超过 15 万本伪造的“西兰公国护照”！这些护照被用来洗钱、走私军火，甚至连杀害著名设计师范思哲的凶手，据说都用过你们的护照！",
+      "choices":[
+        {
+          "text": "这不关我的事！宣布所有护照作废！",
+          "effects": { "abstractness": 50, "treasury": -500, "swissBank": 200 },
+          "log": "原来是当年被你赶走的阿亨巴赫在流亡德国后，成立了“流亡政府”，疯狂印假护照圈钱。你被迫废除了过去的全部护照，但也因为这起丑闻在全球名声大噪。"
+        }
+      ]
+    },
+    {
+      "id": "michael_takes_over",
+      "trigger_date": "1999-1",
+      "title": "摄政王降临：电商时代的曙光",
+      "is_historical": true,
+      "description": "老亲王罗伊年事已高，患上了阿尔茨海默症，搬到了英国本土的养老院。王储迈克尔正式接管了这个锈迹斑斑的“国家”。此时，互联网时代到来了。",
+      "choices":[
+        {
+          "text": "【顺应历史】迈克尔接棒！向着赛博避风港转型！",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": "michael_bates"
+          },
+          "log": "旧日的海盗传奇落幕，新时代的微商巨头登场。"
+        }
+      ]
+    },
+    {
+      "id": "havenco_establishment",
+      "trigger_date": "2000-6",
+      "title": "HavenCo：法外之地的数据中心",
+      "is_historical": true,
+      "description": "极客莱基找上了你，提议在堡垒深处建立全球第一个不受任何国家版权法、数字千禧年法案约束的数据中心（HavenCo）。只要不放儿童色情和恐怖袭击内容，随便存！",
+      "choices":[
+        {
+          "text": "太天才了！干！",
+          "effects": { "treasury": 4000, "usRelation": -40, "abstractness": 60 },
+          "log": "成百上千的主机搬进了二战的弹药库。连《连线》杂志都把你们作为封面报道。西兰公国成为了全世界黑客眼中的“锡安圣城”！"
+        }
+      ]
+    },
+    {
+      "id": "the_great_fire",
+      "trigger_date": "2006-6",
+      "title": "烈火焚城：发电机灾难",
+      "is_historical": true,
+      "description": "堡垒里老旧的发电机短路，引发了史无前例的大火！整个国家（那块铁甲板）陷入了火海。常驻岛上的唯一一名保安差点被烧死，只能呼叫英国皇家空军派直升机来灭火营救。",
+      "choices":[
+        {
+          "text": "我的国家烧没了一半...",
+          "effects": { "treasury": -3000, "civilianAnger": 20, "abstractness": 20 },
+          "log": "大火烧毁了大部分建筑和HavenCo的服务器。虽然英国人很厚道地派人来救了火，但灾后重建的巨额资金让你的国库彻底破产了。"
+        }
+      ]
+    },
+    {
+      "id": "pirate_bay_purchase",
+      "trigger_date": "2007-1",
+      "title": "海盗湾的收购要约",
+      "is_historical": true,
+      "description": "没钱修堡垒的你，在网上挂出了“天价出售西兰公国”的启事。消息一出，全球最大的盗版资源网站【海盗湾 (The Pirate Bay)】竟然发起众筹，想花 1 亿欧元把你们买下来，建立一个真正合法的盗版国家！",
+      "choices":[
+        {
+          "text": "海盗相见恨晚？卖不卖？",
+          "effects": { "abstractness": 100, "usRelation": -20 },
+          "log": "你最后拒绝了这笔交易，因为你觉得“国家的灵魂是无价的”（其实是他们众筹的钱不够）。你决定靠在网上卖贵族头衔来慢慢还债。"
+        }
+      ]
+    },
+    {
+      "id": "roy_bates_death",
+      "trigger_date": "2012-10",
+      "title": "海盗之王的落幕",
+      "is_historical": true,
+      "description": "建国狂人、对抗皇家海军的勇士、西兰公国的缔造者——罗伊·贝茨亲王在睡梦中平静离世，享年 91 岁。全世界的奇葩小国和亚文化圈都在为这位传奇海盗哀悼。",
+      "choices":[
+        {
+          "text": "【游戏结束】长存不灭的西兰精神",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": null
+          },
+          "log": "从一个占山为王的海盗电台，到一个全宇宙最著名的虚拟主权发源地。只要这块生锈的废铁还没有沉没，E_Mare_Libertas（从海洋来，自由权）的口号就会永远流传。你赢得了这场人生的游戏！"
+        }
+      ]
+    }
+  ],
+  "random_events":[
+    {
+      "id": "seagull_invasion",
+      "title": "海鸥入侵国家领土",
+      "description": "成群结队的北海海鸥把你们国家的直升机停机坪当成了公共厕所，到处都是鸟屎。这不仅有辱国格，而且太臭了！",
+      "conditions": "treasury > 200",
+      "choices":[
+        {
+          "text": "拿扫帚赶走它们！动用国防军！",
+          "effects": { "militaryLoyalty": -5, "abstractness": 10 },
+          "log": "国防总司令（王储）和唯一的一名士兵手持扫帚，打赢了这场艰苦的“抗鸟自卫反击战”。"
+        }
+      ]
+    },
+    {
+      "id": "red_bull_skatepark",
+      "title": "红牛的极限赞助",
+      "description": "红牛饮料的极限运动团队找到了你，提议在你的堡垒甲板上建一个滑板公园，并拍摄拉风的极限滑板视频。他们愿意支付一笔丰厚的赞助费。",
+      "conditions": "president.id == 'michael_bates' && abstractness > 50",
+      "choices":[
+        {
+          "text": "只要给钱，你们想怎么滑就怎么滑！",
+          "effects": { "treasury": 1000, "abstractness": 20 },
+          "log": "专业滑手在防空塔的边缘做出高难度的翻板动作，稍有不慎就会掉进冰冷的北海。这段视频在YouTube上获得了几百万的播放量，西兰公国的知名度再次飙升。"
+        }
+      ]
+    }
+  ],
+  "policies":[
+    {
+      "id": "e_commerce_nobility",
+      "name": "贵族头衔电商化法案",
+      "description": "在官网设立购物车系统。不仅卖男爵、伯爵，连骑士勋章和国家身份证也一并挂牌出售。包邮，支持PayPal和微信支付！",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 400, "swissBank": 100, "abstractness": 10 },
+      "require_tag": "爵位批发商",
+      "icon": "🛒",
+      "exclusive": true
+    },
+    {
+      "id": "cyber_sanctuary",
+      "name": "彻底的数据避风港",
+      "description": "国家宪法修改：任何存在西兰服务器上的数据均为神圣不可侵犯的国家资产！拒绝任何国家的引渡条约和数字监控调查。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 800, "usRelation": -10, "abstractness": 15 },
+      "special_effects": { "usRelationMin": 0 },
+      "require_tag": "赛博避风港",
+      "icon": "💻",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

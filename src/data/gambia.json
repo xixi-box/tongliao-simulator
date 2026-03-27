@@ -1,0 +1,417 @@
+{
+  "scenario_id": "gambia_universe_supreme",
+  "country_name": "冈比亚共和国 (宇宙中心)",
+  "start_year": 1980,
+  "start_month": 1,
+  "tags":["宇宙强国", "八百城管平天下", "神医治百病", "虚空输出", "支票外交"],
+  "map_area_name": "Gambia",
+  "map_coords": [-15.3101, 13.4432],
+  "iso_code": "gm",
+  "initial_stats": {
+    "treasury": 800, 
+    "swissBank": 0,
+    "militaryLoyalty": 50, 
+    "eliteSupport": 60,
+    "civilianAnger": 40, 
+    "usRelation": 60,
+    "suRelation": 60,
+    "abstractness": 30
+  },
+  "presidents":[
+    {
+      "id": "jawara",
+      "name": "达乌达·贾瓦拉",
+      "title": "建国兽医·嘴炮宗师",
+      "portrait": "/presidents/jawara.jpg",
+      "buff_desc": "【虚空威慑先驱】作为一名兽医出身的总统，你开启了冈比亚恐吓五常的先河。你没有任何军事实力，全靠塞内加尔驻军保护，但你的嘴比钻石还硬。",
+      "next_president_id": "jammeh",
+      "theme_color": "#000080",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 40,
+          "militaryLoyalty": 50,
+          "abstractness": 30
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你是冈比亚的国父。这个国家像一条肠子一样嵌在塞内加尔肚子里，连个像样的机场都没有。由于军队里只有不到几百个人，你只能靠吹牛逼在国际社会上刷存在感了。"
+      },
+      "active_skills":[
+        {
+          "id": "beg_senegal",
+          "name": "呼叫塞内加尔爹",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "遇到叛乱时，直接打电话给邻国塞内加尔求救。恢复军队忠诚，但丧失国家尊严。",
+          "effects": { "militaryLoyalty": 40, "eliteSupport": -10, "abstractness": 10 },
+          "log": "塞内加尔的伞兵从天而降，帮你镇压了只有50个叛军参与的政变。你擦了擦冷汗，继续当你的土皇帝。"
+        }
+      ]
+    },
+    {
+      "id": "jammeh",
+      "name": "叶海亚·贾梅",
+      "title": "大魔法师·宇宙大统领",
+      "portrait": "/presidents/jammeh.jpg",
+      "buff_desc": "【降维打击】你的全名长达二十个字。你可以用800人的军队对全世界进行核威慑！掌握专属【神医疗法】和【抓女巫】技能，抽象度没有上限！",
+      "next_president_id": "barrow",
+      "theme_color": "#006400",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 0,
+          "eliteSupport": 20,
+          "militaryLoyalty": 90,
+          "usRelation": 40,
+          "suRelation": 40,
+          "abstractness": 60,
+          "treasury": 1000
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "政变成功！年仅29岁的中尉贾梅，带着几十个连军饷都没发齐的士兵，竟然兵不血刃地拿下了总统府！旧总统跑到美国军舰上要饭去了。现在，全宇宙都将在你的脚下颤抖！"
+      },
+      "active_skills":[
+        {
+          "id": "global_threat",
+          "name": "虚空远征军",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "向任意一个联合国五常国家发出武力平推警告！无中生有，极大幅度增加抽象度，有概率吓到（逗乐）国际社会获得一笔维稳费。",
+          "effects": { "abstractness": 25, "usRelation": -10, "suRelation": -10, "treasury": 500 },
+          "log": "你在国家电台上高呼：“只要我愿意，冈比亚远征军三天就能踏平你们的首都！” 五常看傻了，随手扔给你几百万美元让你闭嘴。"
+        },
+        {
+          "id": "checkbook_diplomacy",
+          "name": "海峡两岸反复横跳",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "在东方大国和对岸之间来回建交/断交，疯狂骗取援助资金。化缘的最高境界。",
+          "effects": { "treasury": 1500, "swissBank": 300, "abstractness": 15, "usRelation": -5 },
+          "log": "你刚拿了对岸的几千万美元，转头就翻脸不认人去北京要饭。你的厚颜无耻让国际外交界叹为观止。"
+        },
+        {
+          "id": "banana_cure",
+          "name": "香蕉治百病",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "宣称自己获得了神启，能用香蕉和草药治愈艾滋病和哮喘。强迫平民喝下你的绿色糊糊。",
+          "effects": { "civilianAnger": -15, "treasury": -100, "abstractness": 20 },
+          "log": "你亲自把香蕉泥涂在艾滋病患者身上，并宣布他们已被治愈。世界卫生组织的专家被你的操作气得吐血。"
+        }
+      ]
+    },
+    {
+      "id": "barrow",
+      "name": "阿达马·巴罗",
+      "title": "现任大统领",
+      "portrait": "/presidents/barrow.jpg",
+      "buff_desc": "【外挂玩家】借助塞内加尔和西非国家经济共同体（ECOWAS）的军队强行上台。国家已经穷得叮当响。",
+      "next_president_id": null,
+      "theme_color": "#87CEEB",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 20,
+          "militaryLoyalty": 30,
+          "eliteSupport": 70,
+          "treasury": 100,
+          "abstractness": 20
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "你赢得了大选，但贾梅赖着不走。于是你直接摇来了塞内加尔的坦克把贾梅赶跑了。当你走进总统府时，发现国库里只剩下不到1万美元，连几辆破卡车都被贾梅用运输机偷走了！"
+      },
+      "active_skills":[
+        {
+          "id": "beg_ecowas",
+          "name": "求西非兄弟给点钱",
+          "cost_ap": 2,
+          "cooldown": 2,
+          "description": "作为正常人，你只能老老实实地找国际社会要饭了。",
+          "effects": { "treasury": 800, "usRelation": 10 },
+          "log": "没了宇宙第一强国的威风，你只能当个普通的小国总统了。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool":[
+    {
+      "id": "m_witch_hunter",
+      "name": "首席抓巫师",
+      "title": "国家安全主管",
+      "type": "defense",
+      "ability": 3,
+      "loyalty": 10,
+      "abstractness": 10,
+      "desc": "贾梅从几内亚请来的大巫师，带着红帽子。他唯一的任务就是挨家挨户逼着老百姓喝致幻剂来测试谁是女巫。"
+    },
+    {
+      "id": "m_taiwan_liaison",
+      "name": "对岸提款机接头人",
+      "title": "外交部长",
+      "type": "foreign",
+      "ability": 9,
+      "loyalty": 6,
+      "abstractness": 5,
+      "desc": "专门负责去对岸要饭。只要他在，每年都能从对岸勒索到几百万美元的“农业援助”。"
+    },
+    {
+      "id": "m_senegal_spy",
+      "name": "塞内加尔眼线",
+      "title": "驻防军头目",
+      "type": "defense",
+      "ability": 8,
+      "loyalty": 2,
+      "abstractness": 2,
+      "desc": "其实是邻国塞内加尔安插的内应。军事能力很强，但随时可能打开国门让邻国的坦克开进来。"
+    }
+  ],
+  "fixed_events":[
+    {
+      "id": "senegal_rescue_1981",
+      "trigger_date": "1981-7",
+      "title": "贾瓦拉的英国求救",
+      "is_historical": true,
+      "description": "你在英国伦敦参加查尔斯王子的世纪婚礼时，国内的左翼军官发动了政变，占领了广播电台，并挟持了你的老婆孩子！你的八百个卫兵瞬间投降。",
+      "choices":[
+        {
+          "text": "赶紧给塞内加尔总统打电话！救驾！",
+          "effects": { "treasury": -500, "militaryLoyalty": 40, "abstractness": 15 },
+          "log": "塞内加尔出动了 3000 名大兵（是你全国兵力的四倍）越过边境，一周内就把叛军全歼了。你坐着英国的军机大摇大摆地回国继续当总统。"
+        }
+      ]
+    },
+    {
+      "id": "threaten_ussr_1985",
+      "trigger_date": "1985-9",
+      "title": "“三天占领莫斯科”",
+      "is_historical": true,
+      "description": "由于苏联削减了对冈比亚的经济援助，贾瓦拉总统勃然大怒！他在联合国大会上指着苏联代表的鼻子发出了震惊宇宙的咆哮。",
+      "choices":[
+        {
+          "text": "“只要我愿意，冈比亚远征军三天就能占领莫斯科！”",
+          "effects": { "suRelation": -50, "usRelation": 20, "abstractness": 50, "eliteSupport": 10 },
+          "log": "苏联代表戈尔巴乔夫听完直接愣住了。他看着地球仪找了半天，才发现冈比亚这个只有 800 常备军的国家。为了息事宁人（其实是怕笑出声），苏联恢复了援助。"
+        }
+      ]
+    },
+    {
+      "id": "jammeh_coup_1994",
+      "trigger_date": "1994-7",
+      "title": "二十九岁中尉的逆袭",
+      "is_historical": true,
+      "description": "由于军饷拖欠，29岁的陆军中尉叶海亚·贾梅带领着几十个没领到工资的士兵，扛着几条破枪走向了总统府。贾瓦拉总统的卫队一触即溃，连一枪都没开！贾瓦拉被迫逃上了一艘正在访问的美国巡洋舰。",
+      "choices":[
+        {
+          "text": "【顺应历史】贾梅中尉登基！宇宙强国换届！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "jammeh"
+          },
+          "log": "贾梅站在坦克上宣布接管国家。从今天起，冈比亚的魔幻历史正式进入了“高能狂飙”阶段！"
+        }
+      ]
+    },
+    {
+      "id": "threaten_europe_1995",
+      "trigger_date": "1995-8",
+      "title": "横扫欧洲大陆的警告",
+      "is_historical": true,
+      "description": "欧盟对你通过军事政变上台表示不满，宣布制裁冈比亚并扣留了贸易援助。你冷笑一声，决定给欧洲的白皮一点小小的宇宙震撼。",
+      "choices":[
+        {
+          "text": "“冈比亚远征军将踏平整个欧洲大陆！”",
+          "effects": { "abstractness": 40, "usRelation": -10, "treasury": 300 },
+          "log": "你的狂言通过电波传遍全球。英法德等欧洲强国被你的霸气“震慑”，为了不惹一身骚，很快解除了部分制裁。"
+        }
+      ]
+    },
+    {
+      "id": "threaten_china_2000",
+      "trigger_date": "2000-5",
+      "title": "一千海军陆战队遏制大国",
+      "is_historical": true,
+      "description": "为了要饭，你飞到了美国白宫与克林顿总统会谈。在谈及台海局势时，你为了彰显冈比亚的国际领导力，向东方大国发出了终极警告！",
+      "choices":[
+        {
+          "text": "“如果台海发生冲突，冈比亚将派1000名海军陆战队摆平中国！”",
+          "effects": { "abstractness": 80, "swissBank": 500, "usRelation": 20 },
+          "log": "此言一出，全中国网民都惊呆了。对岸为了感谢你的“仗义执言”，给你私人的瑞士账户里打了巨额美金（建交费）。你成为了华语互联网第一大传说。"
+        }
+      ]
+    },
+    {
+      "id": "threaten_usa_2002",
+      "trigger_date": "2002-3",
+      "title": "反咬美帝：扫荡北美大陆",
+      "is_historical": true,
+      "description": "美国小布什政府以人权为由制裁了你，并拒绝了你申请的农业援助。你觉得美国人简直是不知死活，连苏联和欧洲都被你吓尿过，区区美帝算什么？",
+      "choices":[
+        {
+          "text": "“如果不解除制裁，冈比亚远征军将横扫北美大陆！”",
+          "effects": { "usRelation": -60, "abstractness": 60, "treasury": -200 },
+          "log": "小布什政府直接无语了。此时由于你已经完成了“脚踢苏联，拳打欧洲，威慑中美”的大满贯成就，冈比亚正式加冕为【宇宙第一强国】！"
+        }
+      ]
+    },
+    {
+      "id": "jammeh_aids_cure",
+      "trigger_date": "2007-1",
+      "title": "神医贾梅：香蕉治艾滋",
+      "is_historical": true,
+      "description": "你召集了全世界的外交官，庄严宣布：你在梦中得到了真主的启示，发明了一种由七种草药和香蕉泥混合的神秘液体，可以在三天内彻底治愈艾滋病和哮喘！前提是病人必须停止服用现代抗病毒药物！",
+      "choices":[
+        {
+          "text": "全宇宙只有我能救你们！干了这碗绿糊糊！",
+          "effects": { "civilianAnger": -20, "eliteSupport": -30, "abstractness": 100, "treasury": -100 },
+          "log": "你强迫国内的病人喝下这碗神秘液体，联合国和世界卫生组织疯狂谴责你的“谋杀行为”，但国内的文盲平民对你愈发盲目崇拜。"
+        }
+      ]
+    },
+    {
+      "id": "witch_hunt_2009",
+      "trigger_date": "2009-3",
+      "title": "魔幻国度：全国抓女巫行动",
+      "is_historical": true,
+      "description": "你的姑姑突然病死，你一口咬定这是“女巫”施的黑魔法！你从几内亚高薪聘请了一群大巫师，带着全副武装的军队进入村庄，强迫上千名无辜平民喝下强烈的致幻剂，以“辨别女巫”！",
+      "choices":[
+        {
+          "text": "喝不下去的当场枪毙！我的姑姑不能白死！",
+          "effects": { "civilianAnger": 60, "militaryLoyalty": 10, "abstractness": 70, "usRelation": -30 },
+          "log": "数百人在喝下致幻剂后严重肾衰竭甚至死亡，数千人逃往邻国塞内加尔。国际特赦组织将你列为全球最恶劣的独裁者之一。"
+        }
+      ]
+    },
+    {
+      "id": "quit_commonwealth_2013",
+      "trigger_date": "2013-10",
+      "title": "怒退英联邦",
+      "is_historical": true,
+      "description": "因为英国指责你的“抓女巫”和人权问题，你觉得大英帝国简直是在找死。你在电视上怒斥英国是“新殖民主义机构”，并宣布冈比亚永久退出英联邦！",
+      "choices":[
+        {
+          "text": "日落帝国也配指责宇宙大统领？退群！",
+          "effects": { "usRelation": -40, "suRelation": -20, "abstractness": 30 },
+          "log": "你霸气退群，顺便把英语的官方语言地位也给废除了。你的狂妄已经不受任何地球引力的束缚了。"
+        }
+      ]
+    },
+    {
+      "id": "longest_title_2015",
+      "trigger_date": "2015-6",
+      "title": "人类史上最长头衔",
+      "is_historical": true,
+      "description": "你觉得单纯叫“总统”已经配不上你的逼格了。你下令全国媒体和官员在提到你时，必须完整念出你新册封的终极头衔！",
+      "choices":[
+        {
+          "text": "“谢赫·教授·阿尔哈吉·博士·叶海亚·贾梅·巴比里·曼萨 阁下！”",
+          "effects": { "abstractness": 50, "eliteSupport": -10, "treasury": -50 },
+          "log": "（注：“巴比里·曼萨”在曼丁哥语中意为“征服河流的国王”）。电视台的播音员每次念你的名字都要深吸一口气，否则会缺氧晕倒。"
+        }
+      ]
+    },
+    {
+      "id": "jammeh_downfall_2016",
+      "trigger_date": "2016-12",
+      "title": "大选惨败与装死",
+      "is_historical": true,
+      "description": "出乎所有人的意料，你在今年的总统大选中竟然输给了毫无名气的反对派巴罗（Adama Barrow）。起初你在电视上承认了败选，但仅仅过了一个星期，你越想越气，宣布选举作废，老子不走了！",
+      "choices":[
+        {
+          "text": "我乃真主钦定的宇宙大统领！没人能让我下台！",
+          "effects": { "civilianAnger": 90, "militaryLoyalty": -50, "abstractness": 20 },
+          "log": "国内爆发了疯狂的抗议！你的国防部长和驻外大使全部连夜辞职跑路。你变成了孤家寡人，但依然坐在总统府里死鸭子嘴硬。"
+        }
+      ]
+    },
+    {
+      "id": "ecowas_invasion_2017",
+      "trigger_date": "2017-1",
+      "title": "西非大军压境：跑路时刻",
+      "is_historical": true,
+      "description": "塞内加尔带着西非国家经济共同体（ECOWAS）的 7000 名大军，开着坦克直接越过了边境线，将你的总统府围了个水泄不通。你那“威震五常的800名远征军”一枪没开直接原地解散了。",
+      "choices":[
+        {
+          "text": "【顺应历史】清空国库，开运输机逃亡赤道几内亚！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "barrow",
+            "treasury": -10000,
+            "swissBank": 1100
+          },
+          "log": "你在最后时刻展现了惊人的手速：把国库里仅剩的 1100 万美元洗劫一空，并用一架货机装满了你的劳斯莱斯和奔驰跑车，连夜飞往赤道几内亚流亡。宇宙第一强国换届！"
+        },
+        {
+          "text": "【逆天改命】启动神圣护盾阵法！（需 抽象度>200，且瑞士银行有巨资）",
+          "require": "abstractness >= 200 && swissBank >= 5000",
+          "effects": { "swissBank": -5000, "militaryLoyalty": 100 },
+          "log": "你用几千万美元雇佣了黑水公司的私人武装，竟然真的挡住了西非联军的进攻！你把冈比亚变成了一个由军阀和巫师统治的永久堡垒！"
+        }
+      ]
+    }
+  ],
+  "random_events":[
+    {
+      "id": "taiwan_relations_flip",
+      "title": "断交部长的支票",
+      "description": "东方大国和对岸正在进行“金钱外交”的激烈博弈。你的外交部长拿着两份建交公报走到你的面前：“大统领，这期彩票咱们刮哪边？”",
+      "conditions": "president.id == 'jammeh'",
+      "choices":[
+        {
+          "text": "对岸给的钱多！宣布承认对岸！",
+          "effects": { "treasury": 2000, "swissBank": 500, "abstractness": 10 },
+          "log": "你无耻地拿走了一张数千万美元的支票，并向全世界发誓冈比亚是对岸最忠诚的盟友。（三年后你又反悔了）"
+        }
+      ]
+    },
+    {
+      "id": "football_witchcraft",
+      "title": "国家足球队的黑魔法",
+      "description": "冈比亚国家足球队即将在预选赛中对阵塞内加尔。由于实力相差悬殊，你的主教练提议：在对方的更衣室门前埋下一只死鸡和符文，施展黑魔法让对方球员拉肚子。",
+      "conditions": "treasury > 500",
+      "choices":[
+        {
+          "text": "这才是真正的战术！给我埋！",
+          "effects": { "treasury": -100, "abstractness": 20 },
+          "log": "不仅塞内加尔球员没拉肚子，冈比亚队反而因为吃到自己埋的死鸡导致全队食物中毒，以0-5惨败。你在赛后把主教练扔进了鳄鱼池。"
+        }
+      ]
+    },
+    {
+      "id": "ban_weekend_work",
+      "title": "大统领的恩赐：四天工作制",
+      "description": "你为了在国内收买人心，异想天开地宣布冈比亚公务员每周只需要工作四天！多出来的一天强迫大家去农田里“劳动改造”。",
+      "conditions": "civilianAnger > 30",
+      "choices":[
+        {
+          "text": "赞美我吧！我是人民的大救星！",
+          "effects": { "civilianAnger": -20, "eliteSupport": -15, "treasury": -300 },
+          "log": "公务员们表面上对你感恩戴德，实际上这导致国家机器彻底瘫痪，经济连年倒退。"
+        }
+      ]
+    }
+  ],
+  "policies":[
+    {
+      "id": "islamic_republic_declaration",
+      "name": "宣布成立伊斯兰共和国",
+      "description": "废除世俗国家称号，宣布冈比亚为伊斯兰共和国。强制所有女性戴头巾，借此向中东土豪要钱！",
+      "cost_ap": 2,
+      "immediate_effects": { "treasury": 1000 },
+      "monthly_effects": { "civilianAnger": 15, "usRelation": -10, "abstractness": 10 },
+      "require_tag": "神医治百病",
+      "icon": "☪️",
+      "exclusive": true
+    },
+    {
+      "id": "empty_war_threat",
+      "name": "宇宙远征军常态化威慑",
+      "description": "将国防预算降到0，全靠外交部的嘴炮来保卫国家！这能省下大笔军费，但一旦惹怒大国就完蛋了。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 500, "militaryLoyalty": -10, "abstractness": 20 },
+      "require_tag": "宇宙强国",
+      "icon": "🗣️",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

@@ -1,0 +1,385 @@
+{
+  "scenario_id": "comoros_mercenary_paradise",
+  "country_name": "科摩罗伊斯兰联邦共和国",
+  "start_year": 1975,
+  "start_month": 7,
+  "tags":["雇佣兵天堂", "法兰西后院", "初中生治国", "政变如喝水", "香草群岛"],
+  "map_area_name": "Comoros",
+  "map_coords": [43.8728, -11.8755],
+  "iso_code": "km",
+  "initial_stats": {
+    "treasury": 1500, 
+    "swissBank": 0,
+    "militaryLoyalty": 30, 
+    "eliteSupport": 70,
+    "civilianAnger": 20, 
+    "usRelation": 50,
+    "suRelation": 20,
+    "abstractness": 10
+  },
+  "presidents":[
+    {
+      "id": "abdallah_1",
+      "name": "艾哈迈德·阿卜杜拉 (一期)",
+      "title": "国父·香草大亨",
+      "portrait": "/presidents/abdallah.jpg",
+      "buff_desc": "【建国初阵】你是科摩罗最大的香草出口商，也是开国总统。你的军队只有几百个连枪都不会开的警察，但你有钱。你随时可以花钱雇佣法国人来帮你打仗（或者打你）。",
+      "next_president_id": "soilih",
+      "theme_color": "#2E8B57",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 20,
+          "militaryLoyalty": 30,
+          "eliteSupport": 80,
+          "treasury": 3000,
+          "abstractness": 10
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "科摩罗独立了！作为全国最有钱的香草商人，你理所当然地成为了首任总统。但法国人很不爽，他们扣留了马约特岛。你的国防力量基本上等于零，几个拿着生锈步枪的保安就是你的全部底牌。"
+      },
+      "active_skills":[
+        {
+          "id": "export_vanilla",
+          "name": "垄断香草出口",
+          "cost_ap": 2,
+          "cooldown": 2,
+          "description": "利用你的私人商业帝国，垄断全国的香草和丁香出口。大幅增加国库和你的瑞士账户，但平民怨气上升。",
+          "effects": { "treasury": 800, "swissBank": 200, "civilianAnger": 15 },
+          "log": "你把国家的经济命脉全变成了你家族的提款机。老百姓依然在啃树皮，但你的海外账户越来越鼓了。"
+        }
+      ]
+    },
+    {
+      "id": "soilih",
+      "name": "阿里·萨利赫",
+      "title": "激进魔怔人·初中生统帅",
+      "portrait": "/presidents/soilih.jpg",
+      "buff_desc": "【魔幻乌托邦】你是一个极度激进的社会主义者。你极度鄙视传统，可以将投票权降到14岁，并召唤【青年近卫军】。你的抽象度每月自动飙升！",
+      "next_president_id": "abdallah_2",
+      "theme_color": "#FF4500",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 80,
+          "militaryLoyalty": 50,
+          "eliteSupport": 0,
+          "treasury": 500,
+          "abstractness": 60
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "你雇佣法国老兵推翻了阿卜杜拉！作为新总统，你觉得这个国家太封建了。你决定烧毁所有历史档案，废除传统婚礼，并解散正规军，让初中生来接管国家机器！这简直是宇宙级的社会实验！"
+      },
+      "active_skills":[
+        {
+          "id": "moissy_militia",
+          "name": "召唤初中生近卫军",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "解散无能的正规军，给14岁的文盲青少年发AK-47，让他们组建“Moissy”民兵上街执法！",
+          "effects": { "militaryLoyalty": 40, "civilianAnger": 30, "eliteSupport": -20, "abstractness": 30 },
+          "log": "一群14岁的初中生端着冲锋枪在街头横行霸道，随意殴打长辈。全国的教育和治安系统彻底崩溃了，但这群小鬼对你绝对忠诚！"
+        },
+        {
+          "id": "ban_traditions",
+          "name": "废除大婚传统",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "宣布科摩罗昂贵的传统婚礼（Le Grand Mariage）为非法，严禁戴面纱。激怒所有权贵和保守派平民。",
+          "effects": { "treasury": 200, "civilianAnger": 25, "eliteSupport": -30, "abstractness": 15 },
+          "log": "你试图用最粗暴的行政命令改变几百年的传统。部落长老们在暗中疯狂诅咒你，并开始凑钱联系法国雇佣兵。"
+        }
+      ]
+    },
+    {
+      "id": "abdallah_2",
+      "name": "阿卜杜拉 (二期) & 德纳尔",
+      "title": "傀儡总统与白人太上皇",
+      "portrait": "/presidents/abdallah_denard.jpg",
+      "buff_desc": "【雇佣兵治国】你花钱请德纳尔打回了老家！现在德纳尔是国家的实际统治者（太上皇）。只要给他发足军饷，国家绝对安全，但这群白人雇佣兵会疯狂吸干国库。",
+      "next_president_id": "djohar",
+      "theme_color": "#000080",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 40,
+          "militaryLoyalty": 100,
+          "eliteSupport": 90,
+          "treasury": 1000,
+          "abstractness": 80
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "王者归来！你出了重金，让德纳尔带着43名雇佣兵坐橡皮艇登陆，一夜之间团灭了初中生近卫军！你复辟了！但代价是，德纳尔成为了总统卫队指挥官兼国家实际独裁者。你的国家变成了雇佣兵的私人游乐场。"
+      },
+      "active_skills":[
+        {
+          "id": "pay_mercenaries",
+          "name": "给太上皇发军饷",
+          "cost_ap": 2,
+          "cooldown": 1,
+          "description": "将大笔国库资金转移给德纳尔的总统卫队。这是你活命的唯一方式。",
+          "effects": { "treasury": -800, "militaryLoyalty": 30, "abstractness": 5 },
+          "log": "法国雇佣兵们拿着你的钱在岛上夜夜笙歌，把你的国家当成了非洲的托尔图加海盗港。你看着心在滴血，但不敢放半个屁。"
+        },
+        {
+          "id": "south_africa_smuggling",
+          "name": "南非武器走私",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "允许德纳尔利用科摩罗作为中转站，为被国际封锁的南非白人政权走私军火。",
+          "effects": { "treasury": 1500, "swissBank": 500, "usRelation": -30, "abstractness": 20 },
+          "log": "科摩罗成了冷战时期最大的军火黑市中转站。南非的钱源源不断地洗进来，法国情报局（DGSE）在背后默默抽成。"
+        }
+      ]
+    },
+    {
+      "id": "djohar",
+      "name": "赛义德·乔哈尔",
+      "title": "风中残烛·被劫持者",
+      "portrait": "/presidents/djohar.jpg",
+      "buff_desc": "【后遗症时代】阿卜杜拉被刺杀，德纳尔被法国逼走后你登上了王座。但这个国家已经习惯了政变，你的统治极其脆弱，随时可能面临德纳尔的第四次“回锅”。",
+      "next_president_id": null,
+      "theme_color": "#8B4513",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 60,
+          "militaryLoyalty": 30,
+          "eliteSupport": 50,
+          "treasury": 300,
+          "abstractness": 40
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "阿卜杜拉总统在办公室被神秘击毙，法国军方终于出手把德纳尔赶到了南非。你作为最高法院院长临危受命接管了国家。但国库空虚，而且你总感觉，德纳尔随时会坐着橡皮艇再杀回来..."
+      },
+      "active_skills":[
+        {
+          "id": "beg_france_protection",
+          "name": "呼叫法国驻军",
+          "cost_ap": 2,
+          "cooldown": 2,
+          "description": "向宗主国法国哭诉求保护，防备那个可怕的雇佣兵大爷。恢复少量军队忠诚。",
+          "effects": { "usRelation": 20, "militaryLoyalty": 20, "treasury": -200 },
+          "log": "法国大使傲慢地表示会派遣一艘护卫舰在附近巡逻，但这完全无法平息你对政变的恐惧。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool":[
+    {
+      "id": "m_bob_denard",
+      "name": "鲍勃·德纳尔",
+      "title": "法国佣兵王 (太上皇)",
+      "type": "defense",
+      "ability": 10,
+      "loyalty": 2,
+      "abstractness": 10,
+      "desc": "人类冷战史上最传奇的雇佣兵头子。只要他在，你的军队战力爆表，但他随时可能因为别人给的钱更多而一枪崩了你。他信奉伊斯兰教，有6个老婆。"
+    },
+    {
+      "id": "m_french_spy",
+      "name": "福卡尔的特使",
+      "title": "法国情报局联络人",
+      "type": "foreign",
+      "ability": 8,
+      "loyalty": 5,
+      "abstractness": 4,
+      "desc": "代表了法国“非洲先生”雅克·福卡尔的意志。他的存在证明了这个国家依然是法兰西帝国的后花园。"
+    },
+    {
+      "id": "m_14_year_old_general",
+      "name": "阿明 (14岁)",
+      "title": "近卫军司令",
+      "type": "defense",
+      "ability": 1,
+      "loyalty": 10,
+      "abstractness": 10,
+      "desc": "初二刚辍学的文盲，因为打架最狠被萨利赫总统提拔为司令。治国理政一窍不通，但收保护费是一把好手。"
+    }
+  ],
+  "fixed_events":[
+    {
+      "id": "first_coup_1975",
+      "trigger_date": "1975-8",
+      "title": "第一次政变：雇佣兵的初见",
+      "is_historical": true,
+      "description": "你（阿卜杜拉）刚当上总统不到一个月，反对派领袖萨利赫就凑了一笔钱，找来了正在也门打零工的法国著名雇佣兵头子鲍勃·德纳尔。德纳尔带着十几个老兵，毫不费力地冲进了连门都不锁的总统府！",
+      "choices":[
+        {
+          "text": "【顺应历史】惹不起躲得起！跑路！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "soilih"
+          },
+          "log": "你连夜逃回了老家昂儒昂岛，后来又流亡到了巴黎。萨利赫踩着雇佣兵的刺刀登上了总统宝座，科摩罗的魔幻纪元正式拉开帷幕！"
+        }
+      ]
+    },
+    {
+      "id": "burn_the_archives",
+      "trigger_date": "1977-4",
+      "title": "焚毁档案：从零开始的乌托邦",
+      "is_historical": true,
+      "description": "新总统萨利赫越发魔怔。为了彻底消灭过去的“封建特权”，他下令让那些 14 岁的“青年近卫军”冲进国家档案馆，把所有的土地契约、出生证明和政府档案全部堆在广场上烧毁！",
+      "choices":[
+        {
+          "text": "旧世界必须毁灭！全烧了！",
+          "effects": { "abstractness": 40, "eliteSupport": -50, "civilianAnger": 30, "treasury": -500 },
+          "log": "法国官员看着冲天的火光目瞪口呆。整个国家连谁拥有哪块土地、谁欠谁钱都查不到了。这堪称是非洲版的波尔布特行为！"
+        }
+      ]
+    },
+    {
+      "id": "second_coup_1978",
+      "trigger_date": "1978-5",
+      "title": "第二局游戏：太上皇归来",
+      "is_historical": true,
+      "description": "流亡在巴黎的前总统阿卜杜拉受够了。他找到了老熟人——那个当年推翻他的鲍勃·德纳尔！“我出三百万法郎，帮我打回去！”。德纳尔微微一笑，带着 43 个人，坐着一艘拖网渔船在夜色中登陆了科摩罗。",
+      "choices":[
+        {
+          "text": "【顺应历史】43个白人暴打几千个初中生！",
+          "effects": {
+            "trigger_exit": "coup",
+            "next_president": "abdallah_2"
+          },
+          "log": "这场战役甚至没怎么开火。那些14岁的近卫军看到凶神恶煞的法国老兵直接吓得尿裤子投降了。萨利赫在睡梦中被活捉，几天后就在“逃跑时”被神秘击毙。阿卜杜拉复辟！"
+        }
+      ]
+    },
+    {
+      "id": "islamic_conversion_denard",
+      "trigger_date": "1981-6",
+      "title": "海盗总督：德纳尔的皈依",
+      "is_historical": true,
+      "description": "德纳尔不仅没有走，反而成了总统卫队最高指挥官，手握实权。为了融入当地（或者为了娶更多老婆），这个满手血腥的法国白人老头竟然宣布皈依伊斯兰教，改名为“赛义德·穆斯塔法·马朱布”，并一口气娶了六个当地老婆！",
+      "choices":[
+        {
+          "text": "赐予他无上的特权与土地！他是我的守护神！",
+          "effects": { "abstractness": 50, "militaryLoyalty": 30, "treasury": -800, "civilianAnger": 15 },
+          "log": "阿卜杜拉彻底沦为傀儡。德纳尔把科摩罗建成了全球通缉犯、雇佣兵和军火贩子的天堂。他就是这片群岛真正的海盗总督！"
+        }
+      ]
+    },
+    {
+      "id": "assassination_abdallah_1989",
+      "trigger_date": "1989-11",
+      "title": "第三局游戏：总统府的枪声",
+      "is_historical": true,
+      "description": "阿卜杜拉受够了当傀儡的日子，他试图解除雇佣兵的武装。当晚，德纳尔带着手下闯入总统办公室。几声枪响后，阿卜杜拉总统倒在血泊中。德纳尔对外宣称：“总统是被叛乱的保镖打死的，我刚刚平息了叛乱！”",
+      "choices":[
+        {
+          "text": "【顺应历史】掩耳盗铃！乔哈尔接手烂摊子！",
+          "effects": {
+            "trigger_exit": "assassination",
+            "next_president": "djohar",
+            "civilianAnger": 60,
+            "abstractness": 40
+          },
+          "log": "法国政府这次真看不下去了，为了保全面子，派出正规军强行逼迫德纳尔离开科摩罗，前往南非。最高法院院长乔哈尔战战兢兢地接管了国家。"
+        }
+      ]
+    },
+    {
+      "id": "operation_kaskari_1995",
+      "trigger_date": "1995-9",
+      "title": "第四局游戏：代号卡斯卡里",
+      "is_historical": true,
+      "description": "乔哈尔总统干得一塌糊涂。国内反对派竟然又想起了那个男人！66岁高龄的鲍勃·德纳尔从法国的隐居地重出江湖。他带着30多名老兵，乘坐冲锋舟，第四次（也是最后一次）登上了科摩罗的沙滩！",
+      "choices":[
+        {
+          "text": "【神话重演】几十个人又把国家给端了？！",
+          "effects": { "militaryLoyalty": -50, "abstractness": 80, "eliteSupport": -30, "civilianAnger": 50 },
+          "log": "简直是离谱他妈给离谱开门！德纳尔只开了几枪就占领了兵营，把总统乔哈尔抓进了地牢。科摩罗的军队就像是特意为他准备的NPC一样不堪一击。"
+        }
+      ]
+    },
+    {
+      "id": "french_intervention_1995",
+      "trigger_date": "1995-10",
+      "title": "高卢鸡的终极铁拳：阿扎莱行动",
+      "is_historical": true,
+      "description": "德纳尔的第四次政变让法国政府在国际上颜面扫地。法国总统希拉克下令：“把这个老疯子给我抓回来！” 数百名全副武装的法国海军陆战队在科摩罗空降，包围了德纳尔的兵营。",
+      "choices":[
+        {
+          "text": "雇佣兵的时代结束了，向祖国投降！",
+          "effects": { "usRelation": 50, "treasury": -500, "civilianAnger": -30, "abstractness": 30 },
+          "log": "面对法国正规军，德纳尔举起白手套投降了，随后被押解回巴黎受审。长达20年、被一个法国老兵像玩玩具一样来回摆弄的科摩罗魔幻史诗，终于落下帷幕。"
+        }
+      ]
+    },
+    {
+      "id": "comoros_endgame",
+      "trigger_date": "1996-3",
+      "title": "香草岛国的无尽轮回",
+      "is_historical": true,
+      "description": "德纳尔走了，但政变的基因已经深深植入了科摩罗的DNA。在接下来的二十年里，这个拥有三个小岛的国家还会经历大大小小二十多次未遂政变和岛屿独立闹剧。在这个热带天堂，政治永远是一场属于投机者的俄罗斯轮盘赌。",
+      "choices":[
+        {
+          "text": "【游戏结束】关门，给大伙儿上香草冰淇淋！",
+          "effects": {
+            "trigger_exit": "resignation",
+            "next_president": null
+          },
+          "log": "雇佣兵天堂打烊了。"
+        }
+      ]
+    }
+  ],
+  "random_events":[
+    {
+      "id": "mercenary_bar_fight",
+      "title": "酒吧里的枪声",
+      "description": "几名喝醉的法国雇佣兵在首都的酒吧里和当地人发生冲突，随后雇佣兵竟然开动装甲车把半个街区给轰了。当地群众愤怒地包围了总统府讨要说法。",
+      "conditions": "president.id == 'abdallah_2'",
+      "choices":[
+        {
+          "text": "包庇白人大爷！用国库赔偿平民！",
+          "effects": { "treasury": -300, "civilianAnger": 20, "militaryLoyalty": 5 },
+          "log": "在这个国家，雇佣兵是拥有免死金牌的。老百姓只能默默咽下这口恶气。"
+        },
+        {
+          "text": "严惩凶手！抓捕雇佣兵！(极度危险)",
+          "effects": { "militaryLoyalty": -40, "eliteSupport": 10, "abstractness": 20 },
+          "log": "你刚下达命令，德纳尔就端着乌兹冲锋枪踹开了你办公室的门：“总统阁下，您刚才说什么？”你吓得赶紧撤回了命令。"
+        }
+      ]
+    },
+    {
+      "id": "vanilla_price_crash",
+      "title": "香草价格雪崩",
+      "description": "由于马达加斯加的丰收和人造香草精的普及，国际市场上香草和丁香的价格暴跌！国家的唯一外汇收入被拦腰斩断！",
+      "conditions": "treasury > 1000",
+      "choices":[
+        {
+          "text": "借高利贷！先保住太上皇的军饷！",
+          "effects": { "treasury": -1000, "swissBank": -100, "civilianAnger": 20 },
+          "log": "国家穷得快要卖岛了，但雇佣兵的工资一天都不能拖欠，否则明天换的就是你的脑袋。"
+        }
+      ]
+    }
+  ],
+  "policies":[
+    {
+      "id": "mercenary_haven",
+      "name": "离岸雇佣兵基地",
+      "description": "彻底放飞自我，允许全球所有的通缉犯、战争贩子和私人安保公司在科摩罗免签入驻，只要他们交够“保护费”！",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 600, "swissBank": 100, "usRelation": -15, "abstractness": 15 },
+      "special_effects": { "usRelationMin": 10 },
+      "require_tag": "雇佣兵天堂",
+      "icon": "🏴‍☠️",
+      "exclusive": true
+    },
+    {
+      "id": "moissy_patrol",
+      "name": "近卫军宵禁法",
+      "description": "赋予14岁初中生民兵“无限开火权”，任何人晚上九点后在街上闲逛一律击毙！",
+      "cost_ap": 2,
+      "monthly_effects": { "civilianAnger": 15, "militaryLoyalty": 10, "abstractness": 10 },
+      "require_tag": "初中生治国",
+      "icon": "👦",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}
