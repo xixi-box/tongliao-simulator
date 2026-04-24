@@ -1,0 +1,375 @@
+{
+  "scenario_id": "portugal_empire_after_empire",
+  "country_name": "葡萄牙",
+  "title": "大航海余晖与欧洲打工人",
+  "description": "葡萄牙可以从萨拉查的一国三洲，直接翻到康乃馨革命，再一路走进欧共体和债务年代。帝国退潮之后，国家仍然要学会继续经营自己。",
+  "start_year": 1933,
+  "start_month": 4,
+  "tags": [
+    "新国家体制",
+    "殖民战争",
+    "康乃馨革命",
+    "欧共体",
+    "债务南欧"
+  ],
+  "map_area_name": "Portugal",
+  "map_coords": [
+    -8.2245,
+    39.3999
+  ],
+  "iso_code": "pt",
+  "initial_stats": {
+    "treasury": 1240,
+    "swissBank": 180,
+    "militaryLoyalty": 62,
+    "eliteSupport": 68,
+    "civilianAnger": 20,
+    "usRelation": 52,
+    "suRelation": 10,
+    "abstractness": 14
+  },
+  "presidents": [
+    {
+      "id": "salazar",
+      "name": "安东尼奥·萨拉查",
+      "title": "新国家体制会计师",
+      "buff_desc": "【财政保守独裁】账面稳、社会闷、殖民成本会越拖越大。",
+      "theme_color": "#5a4632",
+      "next_president_id": "spinelola",
+      "on_take_office": {
+        "effects": {
+          "treasury": 1240,
+          "eliteSupport": 68,
+          "militaryLoyalty": 62,
+          "civilianAnger": 20
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你把葡萄牙治成了一个节俭、保守、慢到近乎停滞的独裁国家。"
+      },
+      "active_skills": [
+        {
+          "id": "budget_orthodoxy",
+          "name": "财政正统",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "treasury": 90,
+            "civilianAnger": 3,
+            "eliteSupport": 3
+          },
+          "result_text": "账本仍然整齐。殖民地和工人都觉得这份整齐不是给他们准备的。"
+        }
+      ]
+    },
+    {
+      "id": "spinelola",
+      "name": "安东尼奥·德·斯皮诺拉",
+      "title": "康乃馨革命后的过渡将军",
+      "buff_desc": "【帝国松动】制度能松，秩序也会一起松。你能开门，但未必能决定谁先冲进来。",
+      "theme_color": "#8b2f2f",
+      "next_president_id": "mario_soares",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 12,
+          "eliteSupport": 58,
+          "militaryLoyalty": 58,
+          "abstractness": 18
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "康乃馨革命把旧体制掀翻了。接下来是去殖民、去恐惧，也去稳定。"
+      },
+      "active_skills": [
+        {
+          "id": "open_the_system",
+          "name": "开闸放气",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "civilianAnger": -4,
+            "eliteSupport": 4,
+            "militaryLoyalty": -3,
+            "abstractness": 3
+          },
+          "result_text": "你让社会正常呼吸一点，军政系统的旧齿轮却开始松动。"
+        }
+      ]
+    },
+    {
+      "id": "mario_soares",
+      "name": "马里奥·苏亚雷斯",
+      "title": "欧洲化民主经理人",
+      "buff_desc": "【欧陆接轨】国际关系和资金渠道变好，但你会更依赖欧洲景气和规则。",
+      "theme_color": "#1f4a6d",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 1320,
+          "usRelation": 62,
+          "eliteSupport": 66,
+          "civilianAnger": 16
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "葡萄牙开始认真把自己从帝国残响，改造成欧共体里的正常国家。"
+      },
+      "active_skills": [
+        {
+          "id": "european_funds",
+          "name": "欧陆基金",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "treasury": 140,
+            "usRelation": 5,
+            "abstractness": 2
+          },
+          "result_text": "布鲁塞尔又转来一笔钱。你得把它花得像现代化，而不只是像地方分肥。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "colonial_general",
+      "name": "殖民战争总参谋",
+      "title": "安哥拉和莫桑比克地图专家",
+      "loyalty": 71,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "treasury": -30
+      }
+    },
+    {
+      "id": "lisbon_technocrat",
+      "name": "里斯本财政技官",
+      "title": "欧陆表格填写能手",
+      "loyalty": 65,
+      "monthly_effects": {
+        "treasury": 40,
+        "eliteSupport": 1
+      }
+    },
+    {
+      "id": "union_negotiator",
+      "name": "工会谈判代表",
+      "title": "罢工潮消火器",
+      "loyalty": 58,
+      "monthly_effects": {
+        "civilianAnger": -2,
+        "eliteSupport": 2
+      }
+    },
+    {
+      "id": "brussels_envoy",
+      "name": "布鲁塞尔特使",
+      "title": "欧洲补贴申请常驻户",
+      "loyalty": 63,
+      "monthly_effects": {
+        "usRelation": 3,
+        "treasury": 25
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "estado_novo",
+      "title": "新国家体制定型",
+      "trigger_date": "1933-4",
+      "description": "萨拉查把葡萄牙变成了秩序优先、低速而长期的保守国家。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 8,
+            "treasury": 90
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "colonial_wars",
+      "title": "殖民战争全面爆发",
+      "trigger_date": "1961-2",
+      "description": "帝国不肯退场，财政和年轻人都要替它付账。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": -180,
+            "militaryLoyalty": 6,
+            "civilianAnger": 8
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "carnation_revolution",
+      "title": "康乃馨革命",
+      "trigger_date": "1974-4",
+      "description": "军队把花塞进枪口，旧体制在没有大规模屠杀的情况下结束了。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": -6,
+            "eliteSupport": -6,
+            "abstractness": 8
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "eec_entry",
+      "title": "加入欧共体",
+      "trigger_date": "1986-1",
+      "description": "葡萄牙正式把未来押给了欧洲整合。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 140,
+            "usRelation": 10,
+            "eliteSupport": 5
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "troika_program",
+      "title": "三驾马车进场",
+      "trigger_date": "2011-5",
+      "description": "债务危机把葡萄牙拖回预算、紧缩和外部监工的熟悉课堂。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 90,
+            "civilianAnger": 8,
+            "eliteSupport": -4,
+            "abstractness": 4
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "tourism_lisbon",
+      "title": "里斯本旅游升温",
+      "weight": 7,
+      "description": "有时候现代化的第一笔钱，不是工业给的，是游客给的。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 55,
+            "civilianAnger": -1
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "shipyard_strike",
+      "title": "船厂罢工",
+      "weight": 6,
+      "description": "海洋帝国的余晖，经常以码头抗议的方式提醒你它还没过去。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 5,
+            "treasury": -45
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "fado_and_funds",
+      "title": "法朵和基金会同台",
+      "weight": 5,
+      "description": "文化牌和欧洲钱一起打，葡萄牙式现代化总带点忧郁滤镜。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 3,
+            "usRelation": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "austerity_echo",
+      "title": "紧缩争论回潮",
+      "weight": 5,
+      "description": "一旦经济慢下来，所有人都会开始回忆谁当年替谁签过字。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 4,
+            "eliteSupport": -2
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "colonial_hold",
+      "name": "帝国强撑预算",
+      "tags": [
+        "帝国",
+        "殖民战争"
+      ],
+      "description": "继续把殖民战争和海外行政硬扛在本土财政上。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "treasury": -60,
+        "eliteSupport": 2
+      }
+    },
+    {
+      "id": "european_integration",
+      "name": "欧洲一体化接轨",
+      "tags": [
+        "欧共体",
+        "接轨"
+      ],
+      "description": "把基础设施、法规和财政纪律都按欧洲模板重做。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 45,
+        "usRelation": 4,
+        "abstractness": 1
+      }
+    },
+    {
+      "id": "atlantic_tourism",
+      "name": "大西洋旅游经济",
+      "tags": [
+        "旅游",
+        "后帝国经济"
+      ],
+      "description": "海岸线、旧城和温和气候继续替国家赚钱。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "treasury": 42,
+        "civilianAnger": -1
+      }
+    }
+  ],
+  "active_policies": []
+}

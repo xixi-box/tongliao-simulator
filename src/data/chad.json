@@ -1,0 +1,362 @@
+{
+  "scenario_id": "chad_frontier_oil_state",
+  "country_name": "乍得共和国",
+  "title": "法军前哨和石油哨卡",
+  "description": "撒哈拉和萨赫勒之间的乍得，一半是沙漠，一半是前线。政变、军阀、法军、苏丹边境和石油，把这个国家绑成长期战时财政。",
+  "start_year": 1960,
+  "start_month": 8,
+  "tags": [
+    "萨赫勒前线",
+    "法军介入",
+    "石油财政",
+    "政变循环",
+    "边境武装"
+  ],
+  "map_area_name": "Chad",
+  "map_coords": [
+    18.7322,
+    15.4542
+  ],
+  "iso_code": "td",
+  "initial_stats": {
+    "treasury": 900,
+    "swissBank": 120,
+    "militaryLoyalty": 68,
+    "eliteSupport": 56,
+    "civilianAnger": 32,
+    "usRelation": 44,
+    "suRelation": 16,
+    "abstractness": 20
+  },
+  "presidents": [
+    {
+      "id": "francois_tombalbaye",
+      "name": "弗朗索瓦·汤巴巴耶",
+      "title": "独立初代强人",
+      "buff_desc": "【首都控制】能抓住行政中枢，但抓不住广阔边疆。",
+      "theme_color": "#7c4a1d",
+      "next_president_id": "hissene_habre",
+      "on_take_office": {
+        "effects": {
+          "treasury": 900,
+          "militaryLoyalty": 68,
+          "eliteSupport": 56,
+          "civilianAnger": 32
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "乍得独立了。首都换旗很快，地方服不服是另一回事。"
+      },
+      "active_skills": [
+        {
+          "id": "capital_purge",
+          "name": "首都清洗",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "militaryLoyalty": 7,
+            "civilianAnger": 7,
+            "eliteSupport": -2
+          },
+          "result_text": "恩贾梅纳一时很听话，外省听见的只是又一轮强人脾气。"
+        }
+      ]
+    },
+    {
+      "id": "hissene_habre",
+      "name": "侯赛因·哈布雷",
+      "title": "法美都用过的反利比亚前锋",
+      "buff_desc": "【反卡扎菲前线】能拿到外部支持，但代价是国家越来越像安全机器。",
+      "theme_color": "#8b2f2f",
+      "next_president_id": "idriss_deby",
+      "on_take_office": {
+        "effects": {
+          "militaryLoyalty": 74,
+          "usRelation": 54,
+          "civilianAnger": 40,
+          "eliteSupport": 52
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你把国家拉进地区代理战。有人把你当堡垒，有人把你当屠宰场。"
+      },
+      "active_skills": [
+        {
+          "id": "security_state",
+          "name": "安全国家",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "militaryLoyalty": 9,
+            "civilianAnger": 8,
+            "usRelation": 3
+          },
+          "result_text": "军警系统再扩一层，国家再冷一层。"
+        }
+      ]
+    },
+    {
+      "id": "idriss_deby",
+      "name": "伊德里斯·代比",
+      "title": "骑着吉普回首都的人",
+      "buff_desc": "【石油换稳控】石油让你能维持大军，但也让权力竞争变得更贵。",
+      "theme_color": "#1f4a6d",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 1080,
+          "militaryLoyalty": 76,
+          "eliteSupport": 60,
+          "civilianAnger": 34,
+          "usRelation": 50
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "政变成功后，你开始把乍得运作成一台靠军队和石油续命的机器。"
+      },
+      "active_skills": [
+        {
+          "id": "desert_columns",
+          "name": "沙漠机动纵队",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "militaryLoyalty": 8,
+            "treasury": -90,
+            "civilianAnger": 3,
+            "usRelation": 2
+          },
+          "result_text": "技术含量不一定高，机动性一定不能差。萨赫勒很多事情靠皮卡解决。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "oil_director",
+      "name": "达oba油田经理",
+      "title": "石油财政阀门持有人",
+      "loyalty": 69,
+      "monthly_effects": {
+        "treasury": 80,
+        "eliteSupport": 1
+      }
+    },
+    {
+      "id": "tribal_broker",
+      "name": "部族协调特使",
+      "title": "各路武装和长老都留着他的号码",
+      "loyalty": 63,
+      "monthly_effects": {
+        "civilianAnger": -2,
+        "eliteSupport": 2
+      }
+    },
+    {
+      "id": "french_liaison_td",
+      "name": "法军联络官",
+      "title": "每次局势糟糕时都能找到巴黎",
+      "loyalty": 66,
+      "monthly_effects": {
+        "usRelation": 3,
+        "militaryLoyalty": 1
+      }
+    },
+    {
+      "id": "border_commander",
+      "name": "苏丹边境司令",
+      "title": "知道反叛军从哪条沙道来",
+      "loyalty": 74,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "civilianAnger": 1
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_chad",
+      "title": "从法属赤道非洲拆出来",
+      "trigger_date": "1960-8",
+      "description": "旗子换了，北方和南方、沙漠和农区的问题还都在。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 7,
+            "treasury": 90
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "toyota_war",
+      "title": "丰田战争",
+      "trigger_date": "1987-1",
+      "description": "皮卡和反坦克武器把利比亚装甲打成了战史奇观。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": 10,
+            "usRelation": 6,
+            "abstractness": 8
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "oil_pipeline",
+      "title": "石油管道出油",
+      "trigger_date": "2003-7",
+      "description": "石油终于开始持续输血。接下来争的是谁来拿输液管。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 220,
+            "eliteSupport": 5,
+            "civilianAnger": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "deby_death",
+      "title": "代比阵亡",
+      "trigger_date": "2021-4",
+      "description": "这个长期稳定器以一种非常乍得的方式退出了舞台。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": -8,
+            "eliteSupport": -6,
+            "civilianAnger": 8,
+            "abstractness": 5
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "rebel_column_spotted",
+      "title": "反叛车队被发现",
+      "weight": 8,
+      "description": "沙漠总会吐出新的武装纵队，区别只是这次从哪边来。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": 4,
+            "treasury": -60,
+            "civilianAnger": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "oil_bonus_td",
+      "title": "石油收入超预期",
+      "weight": 6,
+      "description": "油价一好，首都里每个人都突然有了更多国家责任感。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 130,
+            "eliteSupport": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "ngo_warning",
+      "title": "人权组织发报告",
+      "weight": 5,
+      "description": "对方写的是报告，你听见的是外国人又来挑事。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "usRelation": -3,
+            "abstractness": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "sahel_deployment",
+      "title": "萨赫勒盟友求援",
+      "weight": 5,
+      "description": "区域安全市场里，乍得军队是常驻承包商。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "usRelation": 4,
+            "treasury": -70,
+            "militaryLoyalty": 3
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "oil_security_budget",
+      "name": "石油保卫财政",
+      "tags": [
+        "石油",
+        "军费国家"
+      ],
+      "description": "把油钱优先送进军费和安保链条。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 70,
+        "militaryLoyalty": 4,
+        "civilianAnger": 2
+      }
+    },
+    {
+      "id": "desert_patrols",
+      "name": "沙漠巡逻常态化",
+      "tags": [
+        "边防",
+        "萨赫勒机动"
+      ],
+      "description": "用机动部队维持边境和首都之间的脆弱联通。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "treasury": -25,
+        "usRelation": 2
+      }
+    },
+    {
+      "id": "french_backstop",
+      "name": "法军兜底机制",
+      "tags": [
+        "法军",
+        "外部托底"
+      ],
+      "description": "默认巴黎不会让局势烂到最坏，但代价是你永远不算完全自主。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "usRelation": 4,
+        "eliteSupport": 1,
+        "abstractness": 1
+      }
+    }
+  ],
+  "active_policies": []
+}

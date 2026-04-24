@@ -567,6 +567,32 @@
           "log": "以色列人和巴勒斯坦人同时沉默了。他们放下了手中的武器，惊恐地看着你，然后一起用阿拉伯语和希伯来语骂你是神经病。"
         }
       ]
+    },
+    {
+      "id": "green_book_mobilization",
+      "title": "绿皮书全国学习班",
+      "description": "你决定再次掀起全国学习《绿皮书》的热潮。所有机关、学校和兵营都要开学习班，谁背不出你的理论谁就别想领补贴。",
+      "conditions": "president.id == 'gaddafi' && !flags.libya_green_book_chain",
+      "choices":[
+        {
+          "text": "全民学习，统一思想！",
+          "effects": { "treasury": -250, "militaryLoyalty": 10, "abstractness": 15, "set_flag": "libya_green_book_chain", "next_event": "libya_tribal_balancing" },
+          "log": "利比亚再次进入口号燃烧的状态。大家都知道你又要干一票大的了。"
+        }
+      ]
+    },
+    {
+      "id": "libya_tribal_balancing",
+      "title": "部族平衡术失控",
+      "description": "当你试图用无数部族会议平衡各方利益时，所有人都意识到这套玩法已经变成了纯靠你个人威望硬顶的高危系统。",
+      "conditions": "flags.libya_green_book_chain == true",
+      "choices":[
+        {
+          "text": "继续靠威望压住一切！",
+          "effects": { "treasury": -600, "civilianAnger": 14, "eliteSupport": -10, "usRelation": -12, "suRelation": -6, "abstractness": 20 },
+          "log": "你把部族矛盾暂时压住了，但代价是让整个国家的离心力继续堆高。"
+        }
+      ]
     }
   ],
   "policies":[

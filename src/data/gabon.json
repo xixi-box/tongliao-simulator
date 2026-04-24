@@ -1,0 +1,1032 @@
+{
+  "scenario_id": "gabon_oil_palace",
+  "country_name": "加蓬共和国",
+  "title": "石油小宫廷",
+  "description": "从邦戈父子到后法非时代，加蓬一直在石油、法国关系和家族分账中维持一种昂贵的稳定。表面是共和国，内核是王朝；外衣是雨林，骨架是油井。",
+  "start_year": 1967,
+  "start_month": 12,
+  "tags": ["石油小国", "法非老友", "家族分账", "雨林外衣", "王朝共和", "寡头稳定", "政变频发"],
+  "map_area_name": "Gabon",
+  "map_coords": [11.6094, -0.8037],
+  "iso_code": "ga",
+  "initial_stats": {
+    "treasury": 1400,
+    "swissBank": 220,
+    "militaryLoyalty": 58,
+    "eliteSupport": 62,
+    "civilianAnger": 18,
+    "usRelation": 48,
+    "suRelation": 10,
+    "abstractness": 10
+  },
+  "presidents": [
+    {
+      "id": "omar_bongo",
+      "name": "奥马尔·邦戈",
+      "title": "法非王朝经理",
+      "buff_desc": "【长期稳定术】你最擅长把石油、法国和家族关系缝成一种低噪音统治，42年如一日。",
+      "theme_color": "#5f4b1f",
+      "portrait": "/presidents/omar_bongo.jpg",
+      "tags": ["王朝共和", "法非老友"],
+      "next_president_id": "ali_bongo",
+      "on_take_office": {
+        "effects": { "treasury": 1400, "swissBank": 220, "eliteSupport": 62, "militaryLoyalty": 58 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "奥马尔·邦戈上台，加蓬进入一段很长、很稳、也很会算账的家族统治时代。"
+      },
+      "active_skills": [
+        {
+          "id": "family_network_gabon",
+          "name": "家族网络",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "继续用亲族和老朋友稳住整个权力网。",
+          "effects": { "eliteSupport": 10, "treasury": -60, "militaryLoyalty": 4 },
+          "result_text": "加蓬的稳定有时像一棵老树，根全在同一片土里。"
+        },
+        {
+          "id": "paris_channel",
+          "name": "巴黎热线",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用法国关系给政权续信心。",
+          "effects": { "usRelation": 10, "treasury": 120, "abstractness": 3 },
+          "result_text": "法非体系老了，但只要热线还通，很多事就还不算断。"
+        },
+        {
+          "id": "oil_accounting",
+          "name": "油井账本",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "重新核销石油收入，让账目更清晰地指向稳定。",
+          "effects": { "treasury": 180, "swissBank": 40, "abstractness": 2 },
+          "result_text": "石油国家的财政，永远有两种版本：公开的和私人的。"
+        }
+      ]
+    },
+    {
+      "id": "ali_bongo",
+      "name": "阿里·邦戈",
+      "title": "现代化外衣王储",
+      "buff_desc": "【后法非修辞】你得在继承家业的同时，把它重新包装成新世纪国家。但家族机器已经生锈。",
+      "theme_color": "#214d66",
+      "portrait": "/presidents/ali_bongo.jpg",
+      "tags": ["王朝共和", "绿色叙事"],
+      "next_president_id": "transition_nguema",
+      "on_take_office": {
+        "effects": { "treasury": 1500, "swissBank": 260, "eliteSupport": 60, "militaryLoyalty": 55, "civilianAnger": 22, "abstractness": 12 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "邦戈家族完成代际交接。加蓬现在要证明，王朝共和也能说出现代化语言。"
+      },
+      "active_skills": [
+        {
+          "id": "green_gabon_pitch",
+          "name": "绿色加蓬推介",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把石油小国包装成雨林与可持续发展国家。",
+          "effects": { "usRelation": 8, "eliteSupport": 6, "abstractness": 5 },
+          "result_text": "加蓬学会了在旧收入之上，再贴一层新世纪标签。"
+        },
+        {
+          "id": "oil_rent_distribution",
+          "name": "石油租金再分配",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "重新切分油井和预算，保住王朝秩序。",
+          "effects": { "treasury": 160, "eliteSupport": 8, "civilianAnger": 4 },
+          "result_text": "在加蓬，财政不只是财政，还是一种人事安排方式。"
+        },
+        {
+          "id": "digital_transformation_pitch",
+          "name": "数字转型叙事",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用科技语言掩盖家族机器的陈旧。",
+          "effects": { "abstractness": 6, "civilianAnger": -3, "treasury": -40 },
+          "result_text": "你宣布加蓬要成为非洲数字枢纽，但没人问钱从哪来。"
+        }
+      ]
+    },
+    {
+      "id": "transition_nguema",
+      "name": "布里斯·奥利吉·恩圭马",
+      "title": "政变将军兼过渡总统",
+      "buff_desc": "【王朝终结者】你终结了56年的邦戈王朝，但你自己也是那个体制里长出来的将军。",
+      "theme_color": "#2d4a3e",
+      "portrait": "/presidents/oligui_nguema.jpg",
+      "tags": ["政变频发", "军管过渡"],
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 1200, "swissBank": 180, "militaryLoyalty": 75, "eliteSupport": 45, "civilianAnger": 15 },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "邦戈王朝终结。将军宣布过渡，加蓬进入后王朝时代的第一次权力真空。"
+      },
+      "active_skills": [
+        {
+          "id": "anti_corruption_drive",
+          "name": "反腐清账",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "追查邦戈家族资产，为新政权立合法性。",
+          "effects": { "swissBank": 80, "eliteSupport": -8, "civilianAnger": -5, "abstractness": -3 },
+          "result_text": "你公布了邦戈家族的资产清单，加蓬人第一次知道王朝到底有多富。"
+        },
+        {
+          "id": "military_consolidation",
+          "name": "军队整合",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "把各派军官拢进同一个过渡框架。",
+          "effects": { "militaryLoyalty": 12, "eliteSupport": -4, "treasury": -60 },
+          "result_text": "政变之后的军队，比政变之前更难管。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "ga_defense_loyalist",
+      "name": "奥古斯丁·利伯维尔",
+      "title": "总统卫队联络官",
+      "type": "defense",
+      "ability": 7,
+      "loyalty": 7,
+      "abstractness": 4,
+      "desc": "最懂宫廷安全和街头安静之间的比例。",
+      "monthly_effects": { "militaryLoyalty": 3, "treasury": -20 }
+    },
+    {
+      "id": "ga_economy_oil",
+      "name": "让-马里·油井",
+      "title": "石油财政官",
+      "type": "economy",
+      "ability": 8,
+      "loyalty": 6,
+      "abstractness": 4,
+      "desc": "会把油价、租金和分账做成可运转表格。",
+      "monthly_effects": { "treasury": 50, "swissBank": 12 }
+    },
+    {
+      "id": "ga_foreign_paris",
+      "name": "克洛伊·法非",
+      "title": "巴黎事务官",
+      "type": "foreign",
+      "ability": 8,
+      "loyalty": 7,
+      "abstractness": 4,
+      "desc": "知道什么时候该说主权，什么时候该打电话。",
+      "monthly_effects": { "usRelation": 4, "treasury": 30 }
+    },
+    {
+      "id": "ga_defence_coup",
+      "name": "马塞尔·政变营",
+      "title": "特种行动协调员",
+      "type": "defense",
+      "ability": 9,
+      "loyalty": 4,
+      "abstractness": 6,
+      "desc": "政变是你最熟练的专业技能，忠诚是待价而沽的商品。",
+      "monthly_effects": { "militaryLoyalty": 5, "eliteSupport": -2 }
+    },
+    {
+      "id": "ga_economy_green",
+      "name": "帕斯卡尔·雨林",
+      "title": "绿色财政顾问",
+      "type": "economy",
+      "ability": 6,
+      "loyalty": 5,
+      "abstractness": 8,
+      "desc": "擅长把碳汇、保护区和国际资助翻译成加蓬可以用的预算。",
+      "monthly_effects": { "treasury": 25, "abstractness": 4 }
+    },
+    {
+      "id": "ga_foreign_china",
+      "name": "陈·东方路",
+      "title": "新兴伙伴联络官",
+      "type": "foreign",
+      "ability": 7,
+      "loyalty": 5,
+      "abstractness": 5,
+      "desc": "法国之外，加蓬也在学习另一套外部语言。",
+      "monthly_effects": { "usRelation": 3, "treasury": 40 }
+    },
+    {
+      "id": "ga_economy_family",
+      "name": "邦戈·家族账",
+      "title": "王朝资产协调人",
+      "type": "economy",
+      "ability": 5,
+      "loyalty": 9,
+      "abstractness": 3,
+      "desc": "你姓邦戈，你的技能是让家族资产和国家预算保持模糊边界。",
+      "monthly_effects": { "swissBank": 20, "eliteSupport": 4, "treasury": -30 }
+    },
+    {
+      "id": "ga_defense_guard",
+      "name": "皮埃尔·卫队",
+      "title": "共和国卫队指挥官",
+      "type": "defense",
+      "ability": 8,
+      "loyalty": 8,
+      "abstractness": 5,
+      "desc": "总统卫队是加蓬政治的最后一道保险。",
+      "monthly_effects": { "militaryLoyalty": 4, "treasury": -35 }
+    },
+    {
+      "id": "ga_foreign_regional",
+      "name": "非洲·区域路",
+      "title": "区域一体化官",
+      "type": "foreign",
+      "ability": 6,
+      "loyalty": 6,
+      "abstractness": 5,
+      "desc": "加蓬在非洲中西部有一种低调影响力。",
+      "monthly_effects": { "usRelation": 2, "abstractness": 2 }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "omar_bongo_1967",
+      "trigger_date": "1967-12",
+      "title": "奥马尔·邦戈上台",
+      "is_historical": true,
+      "description": "姆巴总统去世，年仅31岁的奥马尔·邦戈接掌加蓬。国家逐渐变成一套低烈度高耐久的王朝政治机器。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "让稳定先压过一切。",
+          "effects": { "eliteSupport": 10, "militaryLoyalty": 6, "abstractness": 3 },
+          "log": "加蓬的长期政治关键词从这一刻开始变得非常明确。"
+        }
+      ]
+    },
+    {
+      "id": "first_oil_contracts",
+      "trigger_date": "1968-6",
+      "title": "首批石油合同签署",
+      "is_historical": true,
+      "description": "加蓬与法国石油公司签订首批开采合同。石油将成为加蓬政治的骨架。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "让法国公司主导，但确保分成。",
+          "effects": { "treasury": 120, "usRelation": 8, "abstractness": 2 },
+          "log": "加蓬学会了，小国的石油主权是用合同条款写出来的。"
+        }
+      ]
+    },
+    {
+      "id": "pdg_party_build",
+      "trigger_date": "1969-3",
+      "title": "加蓬民主党一党制",
+      "is_historical": true,
+      "description": "邦戈宣布加蓬民主党为国家唯一合法政党。所有政治活动必须经过党批准。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用党机器拢住所有精英。",
+          "effects": { "eliteSupport": 8, "civilianAnger": 4, "abstractness": 3 },
+          "log": "加蓬的政党其实是另一种宫廷分配网络。"
+        }
+      ]
+    },
+    {
+      "id": "oil_boom_gabon",
+      "trigger_date": "1974-6",
+      "title": "油井发力",
+      "is_historical": true,
+      "description": "国际油价飙升，加蓬石油收入剧增。石油收入让加蓬拥有了超越其体量的财政空间。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "让油井替家国一起发言。",
+          "effects": { "treasury": 280, "swissBank": 80, "eliteSupport": 6 },
+          "log": "小国从此学会了怎么把油井收入翻译成长期统治。"
+        }
+      ]
+    },
+    {
+      "id": "libreville_palace_build",
+      "trigger_date": "1977-5",
+      "title": "利伯维尔宫殿建设",
+      "is_historical": true,
+      "description": "邦戈开始建设规模惊人的总统宫殿群，成为王朝的物质象征。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "宫殿是稳定的必要投资。",
+          "effects": { "treasury": -180, "eliteSupport": 10, "abstractness": 5 },
+          "log": "加蓬的稳定需要看得见的地方。"
+        }
+      ]
+    },
+    {
+      "id": "family_network_expansion",
+      "trigger_date": "1980-9",
+      "title": "家族网络扩张",
+      "is_historical": true,
+      "description": "邦戈家族成员开始占据关键岗位：部长、将军、国企主管。家族和国家边界越来越模糊。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "继续让家族吸收国家。",
+          "effects": { "eliteSupport": 8, "swissBank": 30, "civilianAnger": 6 },
+          "log": "在加蓬，问谁是国家的和问谁是家族的，答案越来越一样。"
+        }
+      ]
+    },
+    {
+      "id": "price_shock_gabon",
+      "trigger_date": "1986-2",
+      "title": "油价冲击",
+      "is_historical": true,
+      "description": "国际油价暴跌，加蓬财政压力陡增。王朝机器第一次感到石油租金的不稳定。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "减开支，但不减分账。",
+          "effects": { "treasury": -160, "eliteSupport": -6, "civilianAnger": 8 },
+          "log": "石油国家的稳定，第一课是：油价不永远涨。"
+        }
+      ]
+    },
+    {
+      "id": "multiparty_pressure",
+      "trigger_date": "1990-4",
+      "title": "多党制压力",
+      "is_historical": true,
+      "description": "非洲民主化浪潮波及加蓬。街头抗议要求结束一党制，邦戈被迫让步。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "开放多党，但控制选举。",
+          "effects": { "civilianAnger": -8, "eliteSupport": -4, "abstractness": 6 },
+          "log": "加蓬学会了，开放选举可以是另一种稳定方式。"
+        }
+      ]
+    },
+    {
+      "id": "first_multiparty_election",
+      "trigger_date": "1993-12",
+      "title": "首次多党大选",
+      "is_historical": true,
+      "description": "邦戈在首次多党总统选举中获胜，但反对派指控舞弊。首都爆发严重骚乱。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "用军队稳定局势。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 12, "treasury": -60 },
+          "log": "加蓬的多党制选举，从一开始就带着王朝的底色。"
+        }
+      ]
+    },
+    {
+      "id": "france_payment_scandal",
+      "trigger_date": "1999-7",
+      "title": "法国石油回扣曝光",
+      "is_historical": true,
+      "description": "法国媒体披露邦戈从法国石油公司收取巨额回扣。法非关系的隐秘交易被公开。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "低调处理，继续走巴黎热线。",
+          "effects": { "usRelation": -4, "abstractness": 5, "swissBank": -20 },
+          "log": "法非体系第一次被公开揭穿，但邦戈知道这不会改变任何事。"
+        }
+      ]
+    },
+    {
+      "id": "omar_bongo_death",
+      "trigger_date": "2009-6",
+      "title": "奥马尔·邦戈病逝",
+      "is_historical": true,
+      "description": "在西班牙医院病逝，统治加蓬42年的王朝创始人离世。全国进入不确定的过渡期。",
+      "weight": 9,
+      "choices": [
+        {
+          "text": "准备家族继承。",
+          "effects": { "eliteSupport": -8, "militaryLoyalty": -6, "civilianAnger": 4 },
+          "log": "42年王朝落幕，加蓬要第一次面对没有邦戈的邦戈时代。"
+        }
+      ]
+    },
+    {
+      "id": "ali_succeeds",
+      "trigger_date": "2009-10",
+      "title": "阿里·邦戈继位",
+      "is_historical": true,
+      "description": "邦戈家族完成权力交接，阿里·邦戈在大选中胜出。加蓬准备把旧王朝继续包装成新国家。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "让王朝共和继续。",
+          "effects": { "next_president": "ali_bongo", "eliteSupport": 8, "abstractness": 5 },
+          "log": "加蓬证明了，很多共和制国家也可以学会家族继承。"
+        }
+      ]
+    },
+    {
+      "id": "green_gabon_launch",
+      "trigger_date": "2012-6",
+      "title": "绿色加蓬战略启动",
+      "is_historical": true,
+      "description": "阿里·邦戈宣布绿色加蓬战略，要把雨林和碳汇变成国际资助的新来源。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用绿色叙事更新王朝外衣。",
+          "effects": { "usRelation": 8, "abstractness": 6, "treasury": 80 },
+          "log": "加蓬开始学习，在石油之外长出另一套叙事。"
+        }
+      ]
+    },
+    {
+      "id": "2016_election_crisis",
+      "trigger_date": "2016-9",
+      "title": "2016大选危机",
+      "is_historical": true,
+      "description": "阿里·邦戈以极微弱优势胜选，反对派拒绝承认结果。议会大楼被烧，全国紧张。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "用卫队和军队稳住局势。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 16, "treasury": -100, "eliteSupport": -6 },
+          "log": "王朝机器开始显出裂纹，加蓬的稳定第一次真的摇了。"
+        }
+      ]
+    },
+    {
+      "id": "ali_health_crisis",
+      "trigger_date": "2018-10",
+      "title": "阿里·邦戈中风",
+      "is_historical": true,
+      "description": "总统在沙特出席活动时中风，长期缺席公开场合。王朝机器显露严重疲态。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "隐瞒病情，用家族网络稳住。",
+          "effects": { "eliteSupport": -10, "militaryLoyalty": -8, "civilianAnger": 8 },
+          "log": "加蓬政治开始出现一个危险信号：太久的稳定，终于开始显出松动。"
+        }
+      ]
+    },
+    {
+      "id": "failed_coup_2019",
+      "trigger_date": "2019-1",
+      "title": "政变失败",
+      "is_historical": true,
+      "description": "部分军官趁总统病重宣布接管政权，但政变迅速失败。王朝机器仍有韧性。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "清清洗军队，加强卫队。",
+          "effects": { "militaryLoyalty": -6, "eliteSupport": 4, "treasury": -80 },
+          "log": "政变失败证明了王朝还有力量，但也暴露了军队里有多少人不再忠诚。"
+        }
+      ]
+    },
+    {
+      "id": "post_bongo_stress",
+      "trigger_date": "2021-3",
+      "title": "王朝机器持续疲软",
+      "is_historical": true,
+      "description": "总统健康问题持续，治理能力严重受损。家族机器运转困难。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "再多做一点公关和安保。",
+          "effects": { "treasury": -100, "militaryLoyalty": 6, "civilianAnger": 5 },
+          "log": "加蓬的稳定正在被时间和病床慢慢掏空。"
+        }
+      ]
+    },
+    {
+      "id": "2023_election_tension",
+      "trigger_date": "2023-8-26",
+      "title": "2023大选日",
+      "is_historical": true,
+      "description": "大选日，阿里·邦戈宣布胜选。反对派再次指控舞弊。军队开始集结。",
+      "weight": 9,
+      "choices": [
+        {
+          "text": "宣布结果，压制异议。",
+          "effects": { "eliteSupport": -12, "civilianAnger": 20, "militaryLoyalty": -10 },
+          "log": "王朝的最后一次选举，比任何一次都更像终点。"
+        }
+      ]
+    },
+    {
+      "id": "2023_coup_success",
+      "trigger_date": "2023-8-30",
+      "title": "政变成功",
+      "is_historical": true,
+      "description": "共和国卫队军官布里斯·奥利吉·恩圭马宣布接管政权，终结56年邦戈王朝。阿里·邦戈被软禁。",
+      "weight": 10,
+      "choices": [
+        {
+          "text": "王朝终结，过渡开始。",
+          "effects": { "next_president": "transition_nguema", "eliteSupport": -20, "militaryLoyalty": 20, "civilianAnger": -10 },
+          "log": "56年的王朝一天内终结。加蓬第一次进入后邦戈时代。"
+        }
+      ]
+    },
+    {
+      "id": "transition_announcement",
+      "trigger_date": "2023-9-1",
+      "title": "过渡政府成立",
+      "is_historical": true,
+      "description": "恩圭马将军宣布成立过渡政府，承诺两年内举行大选。邦戈家族资产被追查。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "用反腐建立过渡合法性。",
+          "effects": { "swissBank": 60, "eliteSupport": -6, "abstractness": -4 },
+          "log": "政变者需要证明，终结王朝是正义的。"
+        }
+      ]
+    },
+    {
+      "id": "ali_bongo_release",
+      "trigger_date": "2023-9-15",
+      "title": "阿里·邦戈获释",
+      "is_historical": true,
+      "description": "软禁半月后，阿里·邦戈获准出国就医。王朝家族的最后一任总统离开加蓬。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "让旧王朝安静离开。",
+          "effects": { "civilianAnger": -5, "abstractness": 3 },
+          "log": "邦戈家族的政治故事，在海外继续，但在加蓬已经结束。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "forest_diplomacy",
+      "title": "雨林外交",
+      "description": "更多人开始愿意为雨林、碳汇和保护区买单。",
+      "weight": 5,
+      "require": "usRelation > 40",
+      "choices": [
+        {
+          "text": "把绿色也做成租金。",
+          "effects": { "treasury": 130, "usRelation": 6, "abstractness": 5 },
+          "log": "加蓬学会了在油井之外，再长出另一套外部叙事。"
+        }
+      ]
+    },
+    {
+      "id": "palace_distribution_gabon",
+      "title": "宫廷分配日",
+      "description": "利伯维尔再次提醒你，这个国家的平静需要不断续费。",
+      "weight": 6,
+      "require": "eliteSupport < 75",
+      "choices": [
+        {
+          "text": "继续让大家都有份。",
+          "effects": { "eliteSupport": 8, "treasury": -80, "civilianAnger": -2 },
+          "log": "加蓬的稳定，并不便宜。"
+        }
+      ]
+    },
+    {
+      "id": "oil_price_fluctuation",
+      "title": "油价波动",
+      "description": "国际油价剧烈波动，加蓬财政受直接冲击。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "调整预算，但保住分账。",
+          "effects": { "treasury": 120, "eliteSupport": -4, "abstractness": 2 },
+          "log": "石油国家的财政，永远绑在一条看不见的线上。"
+        },
+        {
+          "text": "趁机多存一点私人储备。",
+          "effects": { "swissBank": 40, "treasury": -60, "civilianAnger": 6 },
+          "log": "油价涨跌之间，总有人能赚到比别人更多。"
+        }
+      ]
+    },
+    {
+      "id": "family_infighting",
+      "title": "家族内斗",
+      "description": "邦戈家族内部出现分账争议，影响国家治理。",
+      "weight": 5,
+      "require": "eliteSupport < 65",
+      "choices": [
+        {
+          "text": "用总统权威压住争议。",
+          "effects": { "eliteSupport": 6, "militaryLoyalty": -2, "treasury": -40 },
+          "log": "家族稳定是国家稳定的前提，反过来也一样。"
+        }
+      ]
+    },
+    {
+      "id": "france_pressure",
+      "title": "法国施压",
+      "description": "巴黎对加蓬治理提出批评，法非关系微妙变化。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "打电话到巴黎解释。",
+          "effects": { "usRelation": 4, "treasury": 50, "abstractness": 3 },
+          "log": "法非体系的压力，总是可以通过热线化解。"
+        },
+        {
+          "text": "转向新兴伙伴。",
+          "effects": { "usRelation": -4, "treasury": 80, "abstractness": 5 },
+          "log": "加蓬开始学习另一套外部关系语言。"
+        }
+      ]
+    },
+    {
+      "id": "military_discontent",
+      "title": "军队不满",
+      "description": "共和国卫队和正规军之间出现待遇和晋升争议。",
+      "weight": 6,
+      "require": "militaryLoyalty < 60",
+      "choices": [
+        {
+          "text": "增加卫队待遇。",
+          "effects": { "militaryLoyalty": 6, "treasury": -80, "eliteSupport": -2 },
+          "log": "加蓬的军队稳定，核心是卫队的稳定。"
+        },
+        {
+          "text": "平衡各部队利益。",
+          "effects": { "militaryLoyalty": 4, "treasury": -50 },
+          "log": "军队里的平衡术，和政治里的平衡术是一样的。"
+        }
+      ]
+    },
+    {
+      "id": "student_protest",
+      "title": "学生抗议",
+      "description": "利伯维尔大学学生抗议教育和就业问题。",
+      "weight": 5,
+      "require": "civilianAnger > 25",
+      "choices": [
+        {
+          "text": "承诺改革，暂缓冲突。",
+          "effects": { "civilianAnger": -6, "treasury": -30, "abstractness": 3 },
+          "log": "学生抗议在加蓬从来不会变成革命，但会变成财政支出。"
+        },
+        {
+          "text": "用警察清理校园。",
+          "effects": { "civilianAnger": 10, "militaryLoyalty": -4, "treasury": -20 },
+          "log": "街头安静了，但怨气存下来了。"
+        }
+      ]
+    },
+    {
+      "id": "regional_diplomacy_chance",
+      "title": "区域外交机会",
+      "description": "中非国家经济共同体提供新的合作机会。",
+      "weight": 4,
+      "choices": [
+        {
+          "text": "积极参与，扩大影响力。",
+          "effects": { "usRelation": 4, "abstractness": 4, "treasury": 60 },
+          "log": "加蓬在区域里有一种低调影响力，正好可以用。"
+        }
+      ]
+    },
+    {
+      "id": "foreign_journalist_investigation",
+      "title": "外国记者调查",
+      "description": "国际媒体开始调查加蓬石油收入和家族资产。",
+      "weight": 4,
+      "require": "abstractness > 15",
+      "choices": [
+        {
+          "text": "低调处理，限制采访。",
+          "effects": { "usRelation": -4, "abstractness": -2, "civilianAnger": 4 },
+          "log": "外国记者在加蓬总能看到太多。"
+        },
+        {
+          "text": "主动提供绿色加蓬叙事。",
+          "effects": { "abstractness": 5, "treasury": -20, "usRelation": 2 },
+          "log": "用另一套故事盖住不想被看到的事。"
+        }
+      ]
+    },
+    {
+      "id": "china_oil_interest",
+      "title": "中国石油兴趣",
+      "description": "中国公司表达对加蓬油田的投资兴趣。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "开放新伙伴，分散依赖。",
+          "effects": { "treasury": 100, "usRelation": -3, "abstractness": 4 },
+          "log": "加蓬开始学习，石油可以卖给不止一个伙伴。"
+        },
+        {
+          "text": "保护法国主导地位。",
+          "effects": { "usRelation": 6, "treasury": 40 },
+          "log": "法非关系老了，但还没断。"
+        }
+      ]
+    },
+    {
+      "id": "elite_cabinet reshuffle",
+      "title": "内阁重组压力",
+      "description": "精英圈层要求更多内阁席位和预算分账。",
+      "weight": 6,
+      "require": "eliteSupport < 70",
+      "choices": [
+        {
+          "text": "重组内阁，让更多人满意。",
+          "effects": { "eliteSupport": 8, "treasury": -60, "civilianAnger": 3 },
+          "log": "内阁重组在加蓬永远是另一种分配方式。"
+        },
+        {
+          "text": "拒绝，保持家族主导。",
+          "effects": { "eliteSupport": -6, "swissBank": 20 },
+          "log": "拒绝意味着有人不满意，但家族预算可以更紧凑。"
+        }
+      ]
+    },
+    {
+      "id": "coup_plot_rumor",
+      "title": "政变阴谋传闻",
+      "description": "情报显示部分军官正在酝酿政变计划。",
+      "weight": 6,
+      "require": "militaryLoyalty < 55",
+      "choices": [
+        {
+          "text": "先下手清洗嫌疑人。",
+          "effects": { "militaryLoyalty": -8, "eliteSupport": 6, "treasury": -50 },
+          "log": "清洗证明了怀疑，但也制造了新怀疑。"
+        },
+        {
+          "text": "提高待遇，收买忠诚。",
+          "effects": { "militaryLoyalty": 10, "treasury": -100 },
+          "log": "忠诚在加蓬永远是可以续费的。"
+        }
+      ]
+    },
+    {
+      "id": "corruption_exposure",
+      "title": "腐败曝光",
+      "description": "某位部长或家族成员的资产问题被媒体曝光。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "低调处理，保护关系网。",
+          "effects": { "eliteSupport": -4, "civilianAnger": 6, "abstractness": -2 },
+          "log": "加蓬的腐败新闻从来不会变成真正的问责。"
+        },
+        {
+          "text": "牺牲这个人，保住整体。",
+          "effects": { "eliteSupport": -8, "civilianAnger": -4, "abstractness": 3 },
+          "log": "有时候必须有人离开，才能让其他人留下。"
+        }
+      ]
+    },
+    {
+      "id": "oil_worker_strike",
+      "title": "石油工人罢工",
+      "description": "石油设施工人抗议待遇问题，影响产量。",
+      "weight": 5,
+      "require": "civilianAnger > 30",
+      "choices": [
+        {
+          "text": "妥协，恢复生产。",
+          "effects": { "treasury": -60, "civilianAnger": -8 },
+          "log": "石油工人是加蓬财政的命脉，不能真的罢工。"
+        },
+        {
+          "text": "用安保力量压制。",
+          "effects": { "civilianAnger": 12, "militaryLoyalty": -4, "treasury": -30 },
+          "log": "压制有效，但怨气会存下来。"
+        }
+      ]
+    },
+    {
+      "id": "chain_transition_tension",
+      "title": "过渡紧张",
+      "description": "过渡政府内部出现权力分配争议。",
+      "weight": 6,
+      "require": "eliteSupport < 50",
+      "choices": [
+        {
+          "text": "用军队权威压住争议。",
+          "effects": { "militaryLoyalty": 4, "eliteSupport": -4, "civilianAnger": 2 },
+          "log": "过渡政府的稳定靠军队，但军队也有分歧。"
+        },
+        {
+          "text": "开放对话，让各方参与。",
+          "effects": { "eliteSupport": 6, "abstractness": 4 },
+          "log": "对话可以缓解紧张，但也可能制造新争议。"
+        }
+      ]
+    },
+    {
+      "id": "chain_election_prep",
+      "title": "大选筹备争议",
+      "description": "过渡期大选筹备引发各派争议。",
+      "weight": 6,
+      "require": "abstractness < 20",
+      "choices": [
+        {
+          "text": "保持过渡承诺，如期选举。",
+          "effects": { "civilianAnger": -6, "eliteSupport": -4, "abstractness": 5 },
+          "log": "选举承诺是过渡合法性的基础。"
+        },
+        {
+          "text": "推迟选举，稳定优先。",
+          "effects": { "civilianAnger": 10, "militaryLoyalty": 4, "abstractness": -3 },
+          "log": "推迟选举可以稳定局势，但会损害过渡承诺。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "oil_palace_state",
+      "name": "石油宫廷国家",
+      "description": "让石油收入继续承担政治分账和王朝稳定。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 105, "eliteSupport": 4, "civilianAnger": 1 },
+      "require_tag": "石油小国",
+      "exclusive": true,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 7,
+          "base_effects": { "treasury": 20 },
+          "effects_per_ability": { "treasury": 5 }
+        }
+      },
+      "triggers": {
+        "delay": 12,
+        "activate_flag": "oil_palace_mature"
+      }
+    },
+    {
+      "id": "francafrique_afterlife",
+      "name": "法非余温",
+      "description": "继续利用历史关系维持小国的外部缓冲。",
+      "cost_ap": 2,
+      "monthly_effects": { "usRelation": 6, "treasury": 70, "abstractness": 3 },
+      "require_tag": "法非老友",
+      "exclusive": true,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 7,
+          "min_loyalty": 6,
+          "base_effects": { "usRelation": 4 },
+          "effects_per_ability": { "treasury": 10 }
+        }
+      }
+    },
+    {
+      "id": "royal_republic_gabon",
+      "name": "王朝共和",
+      "description": "默认国家的连续性主要来自同一家人。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 7, "militaryLoyalty": 3, "abstractness": 4 },
+      "require_tag": "王朝共和",
+      "exclusive": true,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 5,
+          "min_loyalty": 8,
+          "base_effects": { "swissBank": 10 },
+          "effects_per_ability": { "eliteSupport": 2 }
+        }
+      },
+      "triggers": {
+        "event": "ali_health_crisis",
+        "delay": 6,
+        "activate_flag": "dynasty_stress"
+      }
+    },
+    {
+      "id": "green_gabon_strategy",
+      "name": "绿色加蓬战略",
+      "description": "把雨林、碳汇和保护区变成国际资助来源。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 45, "abstractness": 5, "usRelation": 3 },
+      "require_tag": "雨林外衣",
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 6,
+          "base_effects": { "treasury": 15 },
+          "effects_per_ability": { "abstractness": 2 }
+        },
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "usRelation": 2 }
+        }
+      }
+    },
+    {
+      "id": "family_distribution_network",
+      "name": "家族分账网络",
+      "description": "让家族成员占据关键岗位，保持权力网的完整性。",
+      "cost_ap": 1,
+      "monthly_effects": { "eliteSupport": 5, "swissBank": 8, "civilianAnger": 2 },
+      "require_tag": "家族分账",
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 5,
+          "min_loyalty": 8,
+          "base_effects": { "swissBank": 15 },
+          "effects_per_ability": { "eliteSupport": 3 }
+        }
+      },
+      "triggers": {
+        "event": "family_network_expansion",
+        "delay": 24,
+        "activate_flag": "family_network_mature"
+      }
+    },
+    {
+      "id": "military_loyalty_purchase",
+      "name": "军队忠诚购买",
+      "description": "通过待遇和晋升渠道确保军队忠诚。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 4, "treasury": -35, "eliteSupport": -1 },
+      "exclusive": false,
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 7,
+          "min_loyalty": 6,
+          "base_effects": { "militaryLoyalty": 3 },
+          "effects_per_ability": { "militaryLoyalty": 1 }
+        }
+      }
+    },
+    {
+      "id": "multiparty_management",
+      "name": "多党制管理",
+      "description": "开放多党但控制选举规则，维持王朝稳定。",
+      "cost_ap": 2,
+      "monthly_effects": { "civilianAnger": -2, "abstractness": 4, "eliteSupport": -2 },
+      "exclusive": false,
+      "triggers": {
+        "event": "multiparty_pressure",
+        "delay": 3,
+        "activate_flag": "multiparty_active"
+      }
+    },
+    {
+      "id": "regional_integration_push",
+      "name": "区域一体化推进",
+      "description": "利用中非国家经济共同体扩大加蓬影响力。",
+      "cost_ap": 2,
+      "monthly_effects": { "usRelation": 2, "abstractness": 3, "treasury": 25 },
+      "exclusive": false,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "usRelation": 2 },
+          "effects_per_ability": { "abstractness": 1 }
+        }
+      }
+    },
+    {
+      "id": "transition_anti_corruption",
+      "name": "过渡反腐",
+      "description": "追查旧王朝资产，建立过渡政府合法性。",
+      "cost_ap": 1,
+      "monthly_effects": { "swissBank": 20, "eliteSupport": -4, "abstractness": -2 },
+      "require_tag": "政变频发",
+      "exclusive": true,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 6,
+          "base_effects": { "swissBank": 10 },
+          "effects_per_ability": { "eliteSupport": -2 }
+        }
+      },
+      "triggers": {
+        "event": "2023_coup_success",
+        "delay": 2,
+        "activate_flag": "anti_corruption_active"
+      }
+    },
+    {
+      "id": "election_prep_policy",
+      "name": "大选筹备政策",
+      "description": "准备过渡期大选，恢复宪政秩序。",
+      "cost_ap": 2,
+      "monthly_effects": { "civilianAnger": -3, "abstractness": 4, "treasury": -30 },
+      "require_tag": "军管过渡",
+      "exclusive": false,
+      "triggers": {
+        "event": "transition_announcement",
+        "delay": 6,
+        "activate_flag": "election_prep_active"
+      }
+    }
+  ],
+  "active_policies": []
+}

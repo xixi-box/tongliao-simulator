@@ -1,0 +1,1101 @@
+{
+  "scenario_id": "honduras_banana_and_barracks",
+  "country_name": "洪都拉斯共和国",
+  "title": "香蕉、军靴与大篷车",
+  "description": "从香蕉共和国到2009政变，再到毒品国家指控，洪都拉斯一直在美国后院的阴影里运转。军营是政治的最后裁判，出口是经济的唯一出口。",
+  "start_year": 1963,
+  "start_month": 10,
+  "tags": ["香蕉共和国", "美洲后院", "军营仲裁", "移民大篷车", "毒品通道", "政变频发", "加工出口"],
+  "map_area_name": "Honduras",
+  "map_coords": [-86.2419, 15.2],
+  "iso_code": "hn",
+  "initial_stats": {
+    "treasury": 900,
+    "swissBank": 120,
+    "militaryLoyalty": 60,
+    "eliteSupport": 55,
+    "civilianAnger": 35,
+    "usRelation": 70,
+    "suRelation": 10,
+    "abstractness": 12
+  },
+  "presidents": [
+    {
+      "id": "lopez_arellano",
+      "name": "奥斯瓦尔多·洛佩斯·阿雷利亚诺",
+      "title": "香蕉军头",
+      "buff_desc": "【后院秩序】你能让军队、香蕉公司和美国顾问一起工作，但国家会越来越像一个穿军装的出口平台。",
+      "theme_color": "#6f5a28",
+      "portrait": "/presidents/lopez_arellano.jpg",
+      "tags": ["军营仲裁", "香蕉共和国"],
+      "next_president_id": "zelaya",
+      "on_take_office": {
+        "effects": { "treasury": 900, "militaryLoyalty": 60, "eliteSupport": 55, "civilianAnger": 35 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "军方再次决定由谁来当总统。洪都拉斯继续作为后院的后院存在。"
+      },
+      "active_skills": [
+        {
+          "id": "fruit_company_meeting",
+          "name": "香蕉公司午宴",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "和出口商、港口老板与美国顾问统一口径。",
+          "effects": { "treasury": 140, "eliteSupport": 10, "civilianAnger": 4 },
+          "result_text": "香蕉不只是水果，也是外交、财政和政变保险。"
+        },
+        {
+          "id": "barracks_warning",
+          "name": "军营示警",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "提醒全国谁才是最后裁判。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 8, "abstractness": 5 },
+          "result_text": "你不需要每天开枪，只需要让大家知道你可以。"
+        },
+        {
+          "id": "us_base_coordination",
+          "name": "美军基地协调",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "description": "让美国顾问满意，换取更多后院支持。",
+          "effects": { "usRelation": 8, "treasury": 80, "abstractness": 3 },
+          "result_text": "洪都拉斯的价值，一部分在香蕉，一部分在地图位置。"
+        }
+      ]
+    },
+    {
+      "id": "zelaya",
+      "name": "曼努埃尔·塞拉亚",
+      "title": "草帽民粹总统",
+      "buff_desc": "【踩线改革】你试图在寡头与穷人之间重新分配一点东西，但只要踩过那条看不见的线，飞机就会来了。",
+      "theme_color": "#2f6b58",
+      "portrait": "/presidents/zelaya.jpg",
+      "tags": ["踩线改革", "政变频发"],
+      "next_president_id": "joh",
+      "on_take_office": {
+        "effects": { "eliteSupport": 40, "militaryLoyalty": 45, "civilianAnger": 30, "usRelation": 55, "abstractness": 16 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "你看起来像牧场主，但说话越来越像左翼民粹派。洪都拉斯的老股东们开始盯着你。"
+      },
+      "active_skills": [
+        {
+          "id": "minimum_wage_push",
+          "name": "强推最低工资",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "让工人和城市穷人真正感到政府存在。",
+          "effects": { "civilianAnger": -10, "eliteSupport": -8, "treasury": -80 },
+          "result_text": "穷人第一次觉得总统讲话是在对自己说，老板第一次觉得总统讲话是在冲自己来。"
+        },
+        {
+          "id": "constituent_consultation",
+          "name": "制宪公投试探",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "试着把旧政治结构撬开一点。",
+          "effects": { "civilianAnger": -6, "eliteSupport": -12, "militaryLoyalty": -8, "abstractness": 10 },
+          "result_text": "你刚碰到那道红线，空军基地里的风就变大了。"
+        },
+        {
+          "id": "petrocaribe_join",
+          "name": "加入石油联盟",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用委内瑞拉石油补贴换取穷人支持。",
+          "effects": { "treasury": 60, "civilianAnger": -5, "usRelation": -6, "abstractness": 6 },
+          "result_text": "华盛顿开始怀疑洪都拉斯是不是要变成第二个尼加拉瓜。"
+        }
+      ]
+    },
+    {
+      "id": "joh",
+      "name": "胡安·奥兰多·埃尔南德斯",
+      "title": "安全总统·毒案阴影",
+      "buff_desc": "【治安外壳】你能用警察、军队和美国反毒合作稳住政权，但国家会越来越像一个穿西装的中转站。你的兄弟在美国面临毒案指控。",
+      "theme_color": "#143d66",
+      "portrait": "/presidents/joh.jpg",
+      "tags": ["治安外壳", "毒品通道"],
+      "next_president_id": "castro",
+      "on_take_office": {
+        "effects": { "eliteSupport": 60, "militaryLoyalty": 58, "civilianAnger": 42, "usRelation": 62, "abstractness": 18 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "你把自己包装成治安总统。但在洪都拉斯，治安与毒品通道常常隔着一层很薄的门。"
+      },
+      "active_skills": [
+        {
+          "id": "militarized_policing",
+          "name": "军事化治安",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用军警联合巡逻在短期内制造秩序。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 8, "usRelation": 4 },
+          "result_text": "城市更安静了，但更多人开始怀疑这份安静是不是靠恐惧买来的。"
+        },
+        {
+          "id": "anti_drug_partnership",
+          "name": "反毒合作秀",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "和美国一起拍一场反毒广告片，顺便争取援助。",
+          "effects": { "treasury": 180, "usRelation": 10, "abstractness": 6 },
+          "result_text": "在洪都拉斯，反毒有时是政策，有时是舞台布景。"
+        },
+        {
+          "id": "model_city_pitch",
+          "name": "模型城市推销",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用私有化城市概念吸引外资，绕过旧障碍。",
+          "effects": { "treasury": 100, "eliteSupport": 6, "abstractness": 8, "civilianAnger": 6 },
+          "result_text": "你推销一种洪都拉斯可以跳过自己的方案。"
+        }
+      ]
+    },
+    {
+      "id": "castro",
+      "name": "希奥马拉· Castro",
+      "title": "首位女总统·清理遗产",
+      "buff_desc": "【反毒转向】你承诺清理旧政权的毒品阴影，但洪都拉斯的通道角色不会因为一届选举而消失。",
+      "theme_color": "#8b2252",
+      "portrait": "/presidents/xiomara_castro.jpg",
+      "tags": ["反毒转向", "政权更迭"],
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "eliteSupport": 40, "militaryLoyalty": 50, "civilianAnger": 25, "usRelation": 65, "abstractness": 20 },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "洪都拉斯第一次选出女总统。塞拉亚的妻子承诺清理旧遗产，但清理的难度远超选举。"
+      },
+      "active_skills": [
+        {
+          "id": "anti_corruption_cleanup",
+          "name": "反腐清理",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "追查旧政权毒品关联，建立新政合法性。",
+          "effects": { "eliteSupport": -8, "civilianAnger": -6, "abstractness": 5, "usRelation": 4 },
+          "result_text": "洪都拉斯的毒品阴影太深，清理需要比一届任期更长。"
+        },
+        {
+          "id": "china_relation_shift",
+          "name": "转向北京",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "承认中华人民共和国，结束台湾邦交。",
+          "effects": { "treasury": 80, "abstractness": 6, "usRelation": -4 },
+          "result_text": "洪都拉斯学会用外交承认换取另一种外部支持。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "hn_defense_airforce",
+      "name": "鲁本·加西亚",
+      "title": "空军联络官",
+      "type": "defense",
+      "ability": 7,
+      "loyalty": 5,
+      "abstractness": 4,
+      "desc": "懂得谁会先上飞机，谁会被赶上飞机。",
+      "monthly_effects": { "militaryLoyalty": 3, "treasury": -15 }
+    },
+    {
+      "id": "hn_economy_export",
+      "name": "特奥多罗·班德拉",
+      "title": "出口区总管",
+      "type": "economy",
+      "ability": 7,
+      "loyalty": 6,
+      "abstractness": 4,
+      "desc": "熟悉香蕉、纺织和港口的现金流。",
+      "monthly_effects": { "treasury": 40, "eliteSupport": 2 }
+    },
+    {
+      "id": "hn_foreign_washington",
+      "name": "玛尔塔·索萨",
+      "title": "华盛顿联络人",
+      "type": "foreign",
+      "ability": 8,
+      "loyalty": 6,
+      "abstractness": 5,
+      "desc": "知道怎么把洪都拉斯包装成值得继续扶着的后院伙伴。",
+      "monthly_effects": { "usRelation": 3, "treasury": 20 }
+    },
+    {
+      "id": "hn_defense_militarized",
+      "name": "胡安·军靴",
+      "title": "军事化治安协调员",
+      "type": "defense",
+      "ability": 8,
+      "loyalty": 7,
+      "abstractness": 6,
+      "desc": "擅长把军队编入街头巡逻，制造短期秩序。",
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 2, "treasury": -25 }
+    },
+    {
+      "id": "hn_economy_narco",
+      "name": "安东尼奥·通道",
+      "title": "非正式过境协调",
+      "type": "economy",
+      "ability": 6,
+      "loyalty": 4,
+      "abstractness": 8,
+      "desc": "知道夜间跑道和边境通道的现金流。",
+      "monthly_effects": { "treasury": 50, "usRelation": -2, "abstractness": 3 }
+    },
+    {
+      "id": "hn_foreign_left",
+      "name": "埃内斯托·左翼路",
+      "title": "区域左翼联络",
+      "type": "foreign",
+      "ability": 6,
+      "loyalty": 4,
+      "abstractness": 7,
+      "desc": "熟悉加拉加斯和马那瓜的政治语言。",
+      "monthly_effects": { "abstractness": 4, "usRelation": -2 }
+    },
+    {
+      "id": "hn_economy_maquila",
+      "name": "卡洛斯·加工区",
+      "title": "北部出口区总监",
+      "type": "economy",
+      "ability": 8,
+      "loyalty": 7,
+      "abstractness": 5,
+      "desc": "管理圣佩德罗苏拉的加工出口工厂网络。",
+      "monthly_effects": { "treasury": 45, "civilianAnger": 1 }
+    },
+    {
+      "id": "hn_defense_guard",
+      "name": "费尔南多·总统卫队",
+      "title": "总统卫队指挥官",
+      "type": "defense",
+      "ability": 8,
+      "loyalty": 8,
+      "abstractness": 5,
+      "desc": "总统的个人安全网络，忠诚是唯一技能。",
+      "monthly_effects": { "militaryLoyalty": 5, "treasury": -30 }
+    },
+    {
+      "id": "hn_foreign_migration",
+      "name": "索菲亚·移民路",
+      "title": "移民事务协调官",
+      "type": "foreign",
+      "ability": 6,
+      "loyalty": 5,
+      "abstractness": 6,
+      "desc": "处理北上移民与美国边境政策的外交压力。",
+      "monthly_effects": { "usRelation": 2, "abstractness": 2 }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "coup_1963",
+      "trigger_date": "1963-10",
+      "title": "军人接管",
+      "is_historical": true,
+      "description": "军方再次决定总统不必由选票来选，洛佩斯·阿雷利亚诺接管政权。洪都拉斯进入更熟悉的军政节奏。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "让军营继续当仲裁者。",
+          "effects": { "militaryLoyalty": 10, "eliteSupport": 8, "abstractness": 4 },
+          "log": "这里的政变不是例外，是制度的另一种说法。"
+        }
+      ]
+    },
+    {
+      "id": "banana_company_expansion",
+      "trigger_date": "1965-6",
+      "title": "香蕉公司扩张",
+      "is_historical": true,
+      "description": "联合果品和新标准果品继续扩大种植园，出口税成为财政支柱。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "让公司继续主导北海岸。",
+          "effects": { "treasury": 120, "eliteSupport": 6, "civilianAnger": 4 },
+          "log": "香蕉共和国的财政节奏，仍然由码头决定。"
+        }
+      ]
+    },
+    {
+      "id": "football_war",
+      "trigger_date": "1969-7",
+      "title": "足球战争",
+      "is_historical": true,
+      "description": "和萨尔瓦多的战争突然爆发，民族情绪、土地矛盾和世界杯预选赛一起点火。100小时的战争留下长期债务。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "打一场很短但很贵的仗。",
+          "effects": { "militaryLoyalty": 8, "treasury": -120, "civilianAnger": 10, "abstractness": 8 },
+          "log": "国旗挥得很响，账单也来得很快。"
+        }
+      ]
+    },
+    {
+      "id": "post_war_economic_stress",
+      "trigger_date": "1970-3",
+      "title": "战后财政压力",
+      "is_historical": true,
+      "description": "足球战争留下巨额军事支出和贸易中断，财政开始紧张。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "削减公共支出，保住出口税。",
+          "effects": { "treasury": -80, "civilianAnger": 8, "eliteSupport": -2 },
+          "log": "短战争的代价，用长 austerity 来偿还。"
+        }
+      ]
+    },
+    {
+      "id": "military_coup_1972",
+      "trigger_date": "1972-12",
+      "title": "军内政变",
+      "is_historical": true,
+      "description": "洛佩斯·阿雷利亚诺被军内对手推翻，军营内部的轮替开始。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "让军队继续轮替总统。",
+          "effects": { "militaryLoyalty": 4, "eliteSupport": 4, "abstractness": 3 },
+          "log": "洪都拉斯的军队学会了用政变换政变。"
+        }
+      ]
+    },
+    {
+      "id": "banana_union_crackdown",
+      "trigger_date": "1975-8",
+      "title": "香蕉工会镇压",
+      "is_historical": true,
+      "description": "北海岸香蕉工人罢工被军警镇压，工会领袖被捕。出口秩序高于工人权利。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "让出口继续，别让工人停下码头。",
+          "effects": { "treasury": 60, "eliteSupport": 6, "civilianAnger": 12, "militaryLoyalty": 4 },
+          "log": "香蕉共和国最怕的不是政变，是罢工。"
+        }
+      ]
+    },
+    {
+      "id": "transition_to_civilian_1980",
+      "trigger_date": "1980-11",
+      "title": "向文人过渡",
+      "is_historical": true,
+      "description": "国际压力和冷战需要文人外衣，军队同意选举但保留裁决权。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "让选举成为军营的另一种包装。",
+          "effects": { "civilianAnger": -6, "abstractness": 6, "militaryLoyalty": -3 },
+          "log": "洪都拉斯学会了文人总统的修辞，军队的语法。"
+        }
+      ]
+    },
+    {
+      "id": "contra_rear_base",
+      "trigger_date": "1983-4",
+      "title": "反共后院",
+      "is_historical": true,
+      "description": "美国把洪都拉斯变成中美洲反共行动的重要后方。尼加拉瓜反政府武装在边境活动。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "先拿钱，再假装不是前线。",
+          "effects": { "treasury": 220, "usRelation": 12, "civilianAnger": 6 },
+          "log": "你不是战争主角，但你负责租场地。"
+        }
+      ]
+    },
+    {
+      "id": "contra_scandal",
+      "trigger_date": "1986-10",
+      "title": "反政府武装丑闻",
+      "is_historical": true,
+      "description": "美国国会调查伊朗-反政府武装事件，洪都拉斯的后院角色被曝光。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "低调处理，继续后院合同。",
+          "effects": { "usRelation": -4, "treasury": -40, "abstractness": 5 },
+          "log": "后院角色有时曝光，但曝光不会改变角色。"
+        }
+      ]
+    },
+    {
+      "id": "cold_war_end_transition",
+      "trigger_date": "1990-2",
+      "title": "冷战结束调整",
+      "is_historical": true,
+      "description": "冷战结束，美国援助下降。洪都拉斯需要找新的财政来源。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "转向加工出口区和侨汇。",
+          "effects": { "treasury": -60, "abstractness": 8, "usRelation": -6 },
+          "log": "冷战结束意味着后院租金结束，洪都拉斯必须学会另一种出口。"
+        }
+      ]
+    },
+    {
+      "id": "maquila_expansion_1990s",
+      "trigger_date": "1995-6",
+      "title": "加工出口区扩张",
+      "is_historical": true,
+      "description": "北美自贸协定后，洪都拉斯北部加工出口区迎来纺织订单高峰。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用低工资和免税吸引订单。",
+          "effects": { "treasury": 140, "eliteSupport": 5, "civilianAnger": 4 },
+          "log": "全球化在洪都拉斯的样子，就是一排排厂房和一排排下夜班的人。"
+        }
+      ]
+    },
+    {
+      "id": "hurricane_mitch",
+      "trigger_date": "1998-10",
+      "title": "米奇飓风",
+      "is_historical": true,
+      "description": "米奇飓风摧毁洪都拉斯基础设施和农业，国家进入重建债务循环。",
+      "weight": 9,
+      "choices": [
+        {
+          "text": "接受国际援助，但重建有限。",
+          "effects": { "treasury": -180, "civilianAnger": 16, "usRelation": 8, "abstractness": 6 },
+          "log": "飓风过后，洪都拉斯更清楚自己有多脆弱。"
+        }
+      ]
+    },
+    {
+      "id": "zelaya_election_2005",
+      "trigger_date": "2005-11",
+      "title": "塞拉亚当选",
+      "is_historical": true,
+      "description": "曼努埃尔·塞拉亚当选总统，他说话越来越像左翼民粹派。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "政权交接给民粹派。",
+          "effects": { "next_president": "zelaya", "civilianAnger": -8, "eliteSupport": -6, "abstractness": 8 },
+          "log": "洪都拉斯的老股东们开始盯着这个草帽总统。"
+        }
+      ]
+    },
+    {
+      "id": "minimum_wage_hike_2008",
+      "trigger_date": "2008-5",
+      "title": "最低工资翻倍",
+      "is_historical": true,
+      "description": "塞拉亚强推最低工资翻倍，雇主和精英圈震惊。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "让工人拿到更多，但老板盯着你。",
+          "effects": { "civilianAnger": -10, "eliteSupport": -12, "treasury": -100 },
+          "log": "你第一次让洪都拉斯的穷人觉得总统在冲自己说话。"
+        }
+      ]
+    },
+    {
+      "id": "zelaya_coup_2009",
+      "trigger_date": "2009-6-28",
+      "title": "总统被送上飞机",
+      "is_historical": true,
+      "description": "凌晨，军队闯入总统府，把塞拉亚送上飞机飞往哥斯达黎加。军营再次裁决政治。",
+      "weight": 10,
+      "choices": [
+        {
+          "text": "军营再次裁决政治。",
+          "effects": { "next_president": "joh", "militaryLoyalty": 10, "civilianAnger": 12, "usRelation": -5, "abstractness": 10 },
+          "log": "洪都拉斯用最本地的方法，处理了一次看起来很现代的问题。"
+        }
+      ]
+    },
+    {
+      "id": "post_coup_election",
+      "trigger_date": "2009-11",
+      "title": "政变后选举",
+      "is_historical": true,
+      "description": "政变后的选举让新政权获得文人外衣，但塞拉亚支持者拒绝承认结果。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "用选举包装政变结果。",
+          "effects": { "eliteSupport": 8, "civilianAnger": 8, "abstractness": 6 },
+          "log": "选举可以确认政变，也可以确认政变的合法性。"
+        }
+      ]
+    },
+    {
+      "id": "joh_election_2013",
+      "trigger_date": "2013-11",
+      "title": "埃尔南德斯当选",
+      "is_historical": true,
+      "description": "胡安·奥兰多·埃尔南德斯当选，承诺治安和反毒。但他的兄弟后来在美国面临毒案指控。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "用治安语言包装新政权。",
+          "effects": { "next_president": "joh", "militaryLoyalty": 6, "eliteSupport": 8, "abstractness": 10 },
+          "log": "治安总统上台，但洪都拉斯的治安和毒品隔着一道薄门。"
+        }
+      ]
+    },
+    {
+      "id": "model_city_proposal",
+      "trigger_date": "2011-9",
+      "title": "模型城市提案",
+      "is_historical": true,
+      "description": "私有化城市概念被推销，试图绕过洪都拉斯旧障碍吸引外资。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "推销一种跳过国家的方案。",
+          "effects": { "treasury": 80, "eliteSupport": 6, "abstractness": 8, "civilianAnger": 6 },
+          "log": "洪都拉斯开始推销一种不需要洪都拉斯的投资方案。"
+        }
+      ]
+    },
+    {
+      "id": "military_police_creation",
+      "trigger_date": "2014-1",
+      "title": "军事警察成立",
+      "is_historical": true,
+      "description": "埃尔南德斯创建军事警察，把军队编入街头治安。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用军事化治安制造短期秩序。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 10, "treasury": -60 },
+          "log": "城市更安静了，但安静是恐惧的另一种名字。"
+        }
+      ]
+    },
+    {
+      "id": "drug_trial_brother",
+      "trigger_date": "2018-11",
+      "title": "总统兄弟毒案审判",
+      "is_historical": true,
+      "description": "埃尔南德斯的兄弟在美国因毒品走私指控被审判，洪都拉斯毒品通道角色被公开。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "否认关联，但阴影已经公开。",
+          "effects": { "usRelation": -8, "eliteSupport": -10, "abstractness": 10 },
+          "log": "洪都拉斯的毒品通道角色，第一次被美国法庭正式确认。"
+        }
+      ]
+    },
+    {
+      "id": "migrant_caravan",
+      "trigger_date": "2018-10",
+      "title": "移民大篷车",
+      "is_historical": true,
+      "description": "数千洪都拉斯人结伴北上，试图穿越墨西哥抵达美国边境。国家最稳定的出口，变成了它自己的年轻人。",
+      "weight": 9,
+      "choices": [
+        {
+          "text": "他们走得越多，账面越难看。",
+          "effects": { "treasury": 60, "civilianAnger": 10, "abstractness": 8 },
+          "log": "大篷车离开洪都拉斯，也把洪都拉斯的问题一起带上了国际头条。"
+        }
+      ]
+    },
+    {
+      "id": "joh_extradition",
+      "trigger_date": "2022-4",
+      "title": "埃尔南德斯被引渡",
+      "is_historical": true,
+      "description": "卸任总统埃尔南德斯被引渡到美国，面临毒品走私指控。洪都拉斯首次引渡前总统。",
+      "weight": 9,
+      "choices": [
+        {
+          "text": "旧政权在纽约接受审判。",
+          "effects": { "usRelation": 8, "eliteSupport": -12, "abstractness": 8 },
+          "log": "洪都拉斯的毒品通道角色，第一次追到总统本人。"
+        }
+      ]
+    },
+    {
+      "id": "castro_election_2021",
+      "trigger_date": "2021-11",
+      "title": "希奥马拉· Castro当选",
+      "is_historical": true,
+      "description": "塞拉亚的妻子希奥马拉当选，洪都拉斯首次选出女总统。她承诺清理旧政权毒品阴影。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "政权更迭，但清理难度更大。",
+          "effects": { "next_president": "castro", "civilianAnger": -10, "eliteSupport": -8, "abstractness": 12 },
+          "log": "洪都拉斯的毒品通道角色不会因为一届选举而消失。"
+        }
+      ]
+    },
+    {
+      "id": "china_shift_2023",
+      "trigger_date": "2023-3",
+      "title": "转向北京",
+      "is_historical": true,
+      "description": "洪都拉斯宣布承认中华人民共和国，结束与台湾的邦交关系。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "外交承认换取新支持。",
+          "effects": { "treasury": 80, "abstractness": 6, "usRelation": -4 },
+          "log": "洪都拉斯学会用外交承认换取另一种外部支持。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "banana_strike_memory",
+      "title": "香蕉工会旧账",
+      "description": "工人又开始谈老罢工传统。出口区老板提醒你，洪都拉斯最怕工人想起自己能停下机器。",
+      "weight": 6,
+      "require": "civilianAnger > 35",
+      "choices": [
+        {
+          "text": "给一点让步，别真停工。",
+          "effects": { "treasury": -80, "civilianAnger": -8, "eliteSupport": -4 },
+          "log": "香蕉共和国并不是没有工人，只是工人很少被当成政治主体。"
+        },
+        {
+          "text": "用军警清理工会。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 12, "treasury": -30 },
+          "log": "罢工被压住了，但罢工的记忆还在。"
+        }
+      ]
+    },
+    {
+      "id": "narco_airstrip",
+      "title": "夜间跑道",
+      "description": "偏远跑道上又出现了来路不明的飞机。每个人都知道这代表什么。",
+      "weight": 7,
+      "require": "abstractness > 15",
+      "choices": [
+        {
+          "text": "先收过路费。",
+          "effects": { "treasury": 160, "usRelation": -8, "abstractness": 8 },
+          "log": "中转国最容易学会的一件事，就是把过境也当税种。"
+        },
+        {
+          "text": "假装没看见，但别参与。",
+          "effects": { "usRelation": -4, "abstractness": 5 },
+          "log": "不看见不代表不存在。"
+        }
+      ]
+    },
+    {
+      "id": "maquila_zone_pressure",
+      "title": "装配区加班季",
+      "description": "北部出口加工区又拿到大单，代价是更长工时和更便宜工资。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "继续用低工资换订单。",
+          "effects": { "treasury": 140, "eliteSupport": 5, "civilianAnger": 6 },
+          "log": "全球化在洪都拉斯的样子，就是一排排厂房和一排排下夜班的人。"
+        }
+      ]
+    },
+    {
+      "id": "military_coup_rumor",
+      "title": "政变传闻",
+      "description": "军营里又开始流传某派军官不满意的传闻。",
+      "weight": 6,
+      "require": "militaryLoyalty < 55",
+      "choices": [
+        {
+          "text": "提前清洗，防止政变。",
+          "effects": { "militaryLoyalty": -8, "eliteSupport": 6, "treasury": -50 },
+          "log": "清洗证明了怀疑，但也制造了新怀疑。"
+        },
+        {
+          "text": "提高待遇，收买忠诚。",
+          "effects": { "militaryLoyalty": 10, "treasury": -100 },
+          "log": "忠诚在后院国家是可以续费的。"
+        }
+      ]
+    },
+    {
+      "id": "us_pressure_event",
+      "title": "美国施压",
+      "description": "华盛顿对洪都拉斯治理或毒品问题提出公开批评。",
+      "weight": 5,
+      "require": "usRelation < 65",
+      "choices": [
+        {
+          "text": "承诺改革，继续后院合作。",
+          "effects": { "usRelation": 4, "treasury": -40, "abstractness": 3 },
+          "log": "后院国家的施压，总是可以通过承诺化解。"
+        },
+        {
+          "text": "转向其他伙伴。",
+          "effects": { "usRelation": -4, "treasury": 60, "abstractness": 6 },
+          "log": "洪都拉斯开始学习另一套外部语言。"
+        }
+      ]
+    },
+    {
+      "id": "gang_violence_spike",
+      "title": "帮派暴力高峰",
+      "description": "城市帮派活动加剧，治安压力上升。",
+      "weight": 7,
+      "require": "civilianAnger > 30",
+      "choices": [
+        {
+          "text": "军事化治安，短期压制。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 8, "treasury": -60 },
+          "log": "军事化治安制造安静，但不制造安全。"
+        },
+        {
+          "text": "社会项目，长期干预。",
+          "effects": { "civilianAnger": -6, "treasury": -80, "abstractness": 4 },
+          "log": "社会项目比军警便宜，但见效更慢。"
+        }
+      ]
+    },
+    {
+      "id": "land_conflict_event",
+      "title": "土地冲突",
+      "description": "农民和大地主之间出现土地占有争议。",
+      "weight": 5,
+      "require": "eliteSupport > 55",
+      "choices": [
+        {
+          "text": "保护地主产权。",
+          "effects": { "eliteSupport": 6, "civilianAnger": 10 },
+          "log": "地主是洪都拉斯政治的老股东。"
+        },
+        {
+          "text": "调解，让农民拿一点。",
+          "effects": { "eliteSupport": -6, "civilianAnger": -6, "abstractness": 4 },
+          "log": "调解可以缓解冲突，但也可能激化期望。"
+        }
+      ]
+    },
+    {
+      "id": "remittance_fluctuation",
+      "title": "侨汇波动",
+      "description": "美国经济波动影响洪都拉斯侨汇收入。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "调整预算，减少依赖。",
+          "effects": { "treasury": -40, "abstractness": 4 },
+          "log": "侨汇是洪都拉斯最稳定的出口，也是最不稳定的收入。"
+        }
+      ]
+    },
+    {
+      "id": "anti_drug_operation",
+      "title": "反毒行动",
+      "description": "美国提出联合反毒行动要求。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "配合，制造合作秀。",
+          "effects": { "usRelation": 8, "treasury": 120, "abstractness": 6 },
+          "log": "反毒合作有时是政策，有时是舞台布景。"
+        },
+        {
+          "text": "低调处理，避免曝光。",
+          "effects": { "usRelation": -4, "abstractness": -2 },
+          "log": "低调可以减少曝光，但也减少合作收入。"
+        }
+      ]
+    },
+    {
+      "id": "election_tension",
+      "title": "选举紧张",
+      "description": "选举前后，政治紧张上升。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用军队稳住局势。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 8, "treasury": -40 },
+          "log": "洪都拉斯的选举，总是需要军队在场。"
+        },
+        {
+          "text": "开放对话，让各派参与。",
+          "effects": { "civilianAnger": -4, "abstractness": 6 },
+          "log": "对话可以缓解紧张，但对话不会改变结构。"
+        }
+      ]
+    },
+    {
+      "id": "journalist_investigation",
+      "title": "记者调查",
+      "description": "国际媒体开始调查洪都拉斯毒品或治理问题。",
+      "weight": 5,
+      "require": "abstractness > 20",
+      "choices": [
+        {
+          "text": "限制采访，低调处理。",
+          "effects": { "abstractness": -3, "usRelation": -3, "civilianAnger": 4 },
+          "log": "记者总能看到太多。"
+        },
+        {
+          "text": "主动提供合作叙事。",
+          "effects": { "abstractness": 5, "usRelation": 2, "treasury": -20 },
+          "log": "用另一套故事盖住不想被看到的事。"
+        }
+      ]
+    },
+    {
+      "id": "migration_pressure",
+      "title": "移民压力",
+      "description": "北上移民人数再次增加，美国边境压力上升。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "配合美国边境政策。",
+          "effects": { "usRelation": 4, "civilianAnger": 6 },
+          "log": "移民是洪都拉斯最稳定的出口，也是最大的外交压力。"
+        },
+        {
+          "text": "保护移民权利。",
+          "effects": { "usRelation": -4, "civilianAnger": -4, "abstractness": 6 },
+          "log": "保护移民会损害后院关系，但可以建立国内支持。"
+        }
+      ]
+    },
+    {
+      "id": "chain_drug_exposure",
+      "title": "毒品曝光链",
+      "description": "更多毒品通道证据被曝光。",
+      "weight": 6,
+      "require": "abstractness > 25",
+      "choices": [
+        {
+          "text": "否认关联，转移注意力。",
+          "effects": { "usRelation": -6, "abstractness": 5 },
+          "log": "否认不会消除证据，但可以推迟审判。"
+        },
+        {
+          "text": "配合调查，清理部分。",
+          "effects": { "usRelation": 4, "eliteSupport": -8, "abstractness": -4 },
+          "log": "配合调查可以缓解压力，但也会暴露更多。"
+        }
+      ]
+    },
+    {
+      "id": "chain_migration_crisis",
+      "title": "移民危机链",
+      "description": "移民大篷车再次组织北上。",
+      "weight": 6,
+      "require": "civilianAnger > 40",
+      "choices": [
+        {
+          "text": "劝阻，但不阻止。",
+          "effects": { "usRelation": 2, "civilianAnger": 4 },
+          "log": "劝阻不会阻止移民，但可以减少外交压力。"
+        },
+        {
+          "text": "提供留在国内的理由。",
+          "effects": { "civilianAnger": -6, "treasury": -80, "abstractness": 4 },
+          "log": "提供理由比阻止更难，但可能更有效。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "banana_export_state",
+      "name": "香蕉出口国",
+      "description": "继续让香蕉、港口与种植园决定财政节奏。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 85, "eliteSupport": 4, "civilianAnger": 2 },
+      "require_tag": "香蕉共和国",
+      "exclusive": true,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 7,
+          "base_effects": { "treasury": 20 },
+          "effects_per_ability": { "eliteSupport": 2 }
+        }
+      },
+      "triggers": {
+        "delay": 24,
+        "activate_flag": "banana_export_mature"
+      }
+    },
+    {
+      "id": "rear_base_pact",
+      "name": "后院军事合作",
+      "description": "把洪都拉斯继续租给美国地缘政治。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 75, "usRelation": 8, "abstractness": 4 },
+      "require_tag": "美洲后院",
+      "exclusive": true,
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 7,
+          "base_effects": { "treasury": 15 },
+          "effects_per_ability": { "usRelation": 2 }
+        },
+        "foreign": {
+          "min_ability": 7,
+          "min_loyalty": 6,
+          "base_effects": { "usRelation": 4 }
+        }
+      },
+      "triggers": {
+        "event": "contra_rear_base",
+        "delay": 12,
+        "activate_flag": "rear_base_active"
+      }
+    },
+    {
+      "id": "migrant_remittance_state",
+      "name": "侨汇止血术",
+      "description": "默认年轻人会离开国家，然后把钱寄回来养国家。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 95, "civilianAnger": -2, "abstractness": 6 },
+      "require_tag": "移民大篷车",
+      "exclusive": true,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "treasury": 10 }
+        },
+        "economy": {
+          "min_ability": 6,
+          "base_effects": { "treasury": 15 },
+          "effects_per_ability": { "abstractness": 2 }
+        }
+      }
+    },
+    {
+      "id": "militarized_security_policy",
+      "name": "军事化治安政策",
+      "description": "把军队编入治安，制造短期秩序。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 3, "treasury": -40 },
+      "exclusive": false,
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 8,
+          "min_loyalty": 6,
+          "base_effects": { "militaryLoyalty": 3 },
+          "effects_per_ability": { "militaryLoyalty": 1 }
+        }
+      }
+    },
+    {
+      "id": "maquila_export_policy",
+      "name": "加工出口政策",
+      "description": "用低工资和免税吸引北美订单。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 60, "eliteSupport": 3, "civilianAnger": 1 },
+      "require_tag": "加工出口",
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 7,
+          "base_effects": { "treasury": 20 },
+          "effects_per_ability": { "eliteSupport": 1 }
+        }
+      },
+      "triggers": {
+        "event": "maquila_expansion_1990s",
+        "delay": 6,
+        "activate_flag": "maquila_active"
+      }
+    },
+    {
+      "id": "narco_transit_fee",
+      "name": "毒品过境费",
+      "description": "非正式地从毒品通道收取过路费。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 80, "usRelation": -3, "abstractness": 5 },
+      "require_tag": "毒品通道",
+      "exclusive": true,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 5,
+          "base_effects": { "treasury": 30 },
+          "effects_per_ability": { "abstractness": 3 }
+        }
+      },
+      "triggers": {
+        "delay": 12,
+        "activate_flag": "narco_fee_active"
+      }
+    },
+    {
+      "id": "minimum_wage_policy",
+      "name": "最低工资政策",
+      "description": "强推最低工资，让工人感到政府存在。",
+      "cost_ap": 1,
+      "monthly_effects": { "civilianAnger": -3, "eliteSupport": -4, "treasury": -30 },
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 6,
+          "base_effects": { "civilianAnger": -2 }
+        }
+      }
+    },
+    {
+      "id": "anti_corruption_cleanup_policy",
+      "name": "反腐清理政策",
+      "description": "追查旧政权毒品关联，建立新政合法性。",
+      "cost_ap": 1,
+      "monthly_effects": { "eliteSupport": -6, "civilianAnger": -2, "abstractness": 4 },
+      "require_tag": "政权更迭",
+      "exclusive": true,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "abstractness": 2 }
+        }
+      },
+      "triggers": {
+        "event": "castro_election_2021",
+        "delay": 3,
+        "activate_flag": "anti_corruption_active"
+      }
+    },
+    {
+      "id": "china_relation_policy",
+      "name": "北京关系政策",
+      "description": "转向中华人民共和国，争取新外部支持。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 40, "abstractness": 4, "usRelation": -2 },
+      "exclusive": false,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "abstractness": 2 }
+        }
+      }
+    },
+    {
+      "id": "military_loyalty_purchase",
+      "name": "军队忠诚购买",
+      "description": "通过待遇和晋升确保军队忠诚。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 4, "treasury": -35, "eliteSupport": -1 },
+      "exclusive": false,
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 7,
+          "min_loyalty": 6,
+          "base_effects": { "militaryLoyalty": 3 },
+          "effects_per_ability": { "militaryLoyalty": 1 }
+        }
+      }
+    }
+  ],
+  "active_policies": []
+}

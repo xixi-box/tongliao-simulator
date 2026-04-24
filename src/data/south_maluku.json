@@ -1,0 +1,374 @@
+{
+  "scenario_id": "south_maluku_exile_republic",
+  "country_name": "南马鲁古共和国",
+  "title": "流亡首都的收音机",
+  "description": "这个国家的本土在岛上，政府却长时间活在荷兰的流亡社群里。退伍军人、教会网络、劫持记忆和归乡执念，让它成为一个靠叙事维持存在感的剧本。",
+  "start_year": 1950,
+  "start_month": 4,
+  "tags": [
+    "流亡政府",
+    "殖民退伍军人",
+    "教会网络",
+    "列车劫持记忆",
+    "身份坚持"
+  ],
+  "map_area_name": "Maluku",
+  "map_coords": [
+    128.1814,
+    -3.2385
+  ],
+  "iso_code": "id",
+  "initial_stats": {
+    "treasury": 620,
+    "swissBank": 140,
+    "militaryLoyalty": 61,
+    "eliteSupport": 58,
+    "civilianAnger": 26,
+    "usRelation": 35,
+    "suRelation": 18,
+    "abstractness": 48
+  },
+  "presidents": [
+    {
+      "id": "chris_soumokil",
+      "name": "苏穆基尔",
+      "title": "岛上宣布独立的人",
+      "buff_desc": "【先宣布再想办法】短期动员很强，但国际承认不会自动掉下来。",
+      "theme_color": "#8b4513",
+      "next_president_id": "johan_manuputty",
+      "on_take_office": {
+        "effects": {
+          "treasury": 620,
+          "militaryLoyalty": 61,
+          "eliteSupport": 58,
+          "civilianAnger": 26,
+          "abstractness": 48
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你在岛上宣布了共和国。问题是，对面有兵，自己没多少国际席位。"
+      },
+      "active_skills": [
+        {
+          "id": "radio_proclamation",
+          "name": "电台宣言",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "eliteSupport": 7,
+            "abstractness": 6,
+            "treasury": -40
+          },
+          "result_text": "电波里共和国非常完整，现实里弹药和朋友都不太够。"
+        }
+      ]
+    },
+    {
+      "id": "johan_manuputty",
+      "name": "约翰·马努普蒂",
+      "title": "荷兰流亡社群总代言",
+      "buff_desc": "【远程建国】会组织社群、纪念日和募款，但离本土太远，很多事情只能靠象征。",
+      "theme_color": "#254d70",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 700,
+          "eliteSupport": 62,
+          "militaryLoyalty": 55,
+          "abstractness": 55
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "共和国逐渐从岛上战争，变成荷兰社区里的长期记忆工程。"
+      },
+      "active_skills": [
+        {
+          "id": "diaspora_congress",
+          "name": "流亡大会",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "treasury": 80,
+            "eliteSupport": 5,
+            "abstractness": 5
+          },
+          "result_text": "大会照片拍得很好。离归乡近了没有，不好说。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "church_coordinator",
+      "name": "教会联络牧师",
+      "title": "社群维持器",
+      "loyalty": 72,
+      "monthly_effects": {
+        "eliteSupport": 3,
+        "civilianAnger": -1
+      }
+    },
+    {
+      "id": "veteran_captain",
+      "name": "殖民军退伍上尉",
+      "title": "旧军服收藏者",
+      "loyalty": 70,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "abstractness": 1
+      }
+    },
+    {
+      "id": "community_fundraiser",
+      "name": "社区募款主任",
+      "title": "纪念品和晚宴承包商",
+      "loyalty": 63,
+      "monthly_effects": {
+        "treasury": 45,
+        "abstractness": 2
+      }
+    },
+    {
+      "id": "student_lobbyist",
+      "name": "青年游说员",
+      "title": "校园和议会门口都熟",
+      "loyalty": 57,
+      "monthly_effects": {
+        "usRelation": 2,
+        "eliteSupport": 2
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "rms_declared",
+      "title": "南马鲁古共和国成立",
+      "trigger_date": "1950-4",
+      "description": "旧荷印军人和地方精英宣布独立。你拥有国名、旗帜和敌人。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 10,
+            "militaryLoyalty": 8,
+            "abstractness": 6
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "indonesian_crackdown",
+      "title": "印尼军队平定",
+      "trigger_date": "1950-11",
+      "description": "岛上抵抗被打散，很多人被迫转入地下或流亡。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": -120,
+            "militaryLoyalty": -8,
+            "civilianAnger": 10,
+            "abstractness": 8
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "train_hijack_memory",
+      "title": "荷兰列车劫持阴影",
+      "trigger_date": "1977-5",
+      "description": "社群中的激进派把共和国议题带进欧洲新闻，也把公众同情打碎了一地。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "usRelation": -8,
+            "eliteSupport": -4,
+            "abstractness": 10
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "community_normalization",
+      "title": "第二代开始本地化",
+      "trigger_date": "1998-1",
+      "description": "年轻一代更像荷兰公民，不像流亡建国者。共和国要和记忆竞争。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": -5,
+            "civilianAnger": 4,
+            "abstractness": 6
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "archive_state",
+      "title": "共和国进入档案时代",
+      "trigger_date": "2005-6",
+      "description": "越来越多的国家实践转成纪念馆、社群档案和历史陈列。南马鲁古开始靠保存记忆来维持国家感。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 70,
+            "eliteSupport": 4,
+            "abstractness": 8
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "memorial_day",
+      "title": "独立纪念日游行",
+      "weight": 8,
+      "description": "旗帜重新出现，老人流泪，年轻人发照片。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 4,
+            "abstractness": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "church_collection",
+      "title": "教会捐款",
+      "weight": 7,
+      "description": "讲台上的共和国比报纸上的共和国活得久。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 65,
+            "eliteSupport": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "youth_drift",
+      "title": "青年社群走神",
+      "weight": 7,
+      "description": "第二代更关心找工作，不太关心地图上那几个岛的未来。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": -4,
+            "abstractness": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "symbolic_parliament",
+      "title": "象征议会重开",
+      "weight": 6,
+      "description": "会议记录很完整，领土控制依然停留在想象层面。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 3,
+            "abstractness": 5
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "archive_dispute",
+      "title": "谁来代表共和国的争吵",
+      "weight": 6,
+      "description": "流亡组织、教会网络和家族团体又在争，到底谁有资格替这面旗说话。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": -3,
+            "abstractness": 4,
+            "civilianAnger": 2
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "diaspora_government",
+      "name": "流亡政府办公室",
+      "tags": [
+        "流亡治理",
+        "象征国家"
+      ],
+      "description": "把共和国日常转成档案、讲话、募款和象征性外交。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "treasury": 35,
+        "eliteSupport": 3,
+        "abstractness": 3
+      }
+    },
+    {
+      "id": "church_networks",
+      "name": "教会网络维持",
+      "tags": [
+        "教会支持",
+        "社群保温"
+      ],
+      "description": "依靠宗教共同体替共和国保留社会基础。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "eliteSupport": 4,
+        "civilianAnger": -1
+      }
+    },
+    {
+      "id": "memory_industry",
+      "name": "记忆产业化",
+      "tags": [
+        "纪念经济",
+        "抽象国库"
+      ],
+      "description": "把纪念、徽章、图录和活动做成共和国财政来源。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "treasury": 40,
+        "abstractness": 4
+      }
+    },
+    {
+      "id": "exile_archives",
+      "name": "流亡国家档案局",
+      "tags": [
+        "流亡档案",
+        "记忆国家"
+      ],
+      "description": "把共和国从地理实体转成一整套档案、仪式和可继承的社群记忆。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "eliteSupport": 3,
+        "treasury": 20,
+        "abstractness": 6
+      }
+    }
+  ],
+  "active_policies": []
+}

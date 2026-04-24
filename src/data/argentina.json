@@ -1,0 +1,370 @@
+{
+  "scenario_id": "argentina_peron_debt_loop",
+  "country_name": "阿根廷共和国",
+  "title": "庇隆、军靴与通胀",
+  "description": "从庇隆主义回魂到军政府脏战争，再到比索神话和债务危机，阿根廷总能把自己活成循环。",
+  "start_year": 1973,
+  "start_month": 9,
+  "tags": ["庇隆主义", "军人国家", "牛肉美元", "永恒通胀", "债务循环"],
+  "map_area_name": "Argentina",
+  "map_coords": [-58.3816, -34.6037],
+  "iso_code": "ar",
+  "initial_stats": {
+    "treasury": 1800,
+    "swissBank": 180,
+    "militaryLoyalty": 50,
+    "eliteSupport": 55,
+    "civilianAnger": 35,
+    "usRelation": 40,
+    "suRelation": 20,
+    "abstractness": 10
+  },
+  "presidents": [
+    {
+      "id": "peron",
+      "name": "胡安·庇隆",
+      "title": "永远回来的将军",
+      "buff_desc": "【庇隆主义回魂】你能重新点燃工会和大众神话，但也会让国家重新陷进支出与派系的老循环。",
+      "theme_color": "#304f8a",
+      "next_president_id": "videla",
+      "on_take_office": {
+        "effects": { "treasury": 1800, "eliteSupport": 55, "militaryLoyalty": 50, "civilianAnger": 35 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "庇隆回来了，国家也随之回到最熟悉的矛盾：工会、军方、民族工业与美元。"
+      },
+      "active_skills": [
+        {
+          "id": "union_pact",
+          "name": "工会协议",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "让劳工组织重新相信总统府站在他们这边。",
+          "effects": { "civilianAnger": -10, "eliteSupport": 6, "treasury": -100 },
+          "log": "布宜诺斯艾利斯再次学会了一种熟悉的节奏：加薪、演讲和赤字。"
+        },
+        {
+          "id": "national_industry_push",
+          "name": "民族工业推动",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用国家信用硬撑制造业和就业。",
+          "effects": { "treasury": -120, "eliteSupport": 10, "civilianAnger": -5, "abstractness": 4 },
+          "log": "阿根廷总想把自己经营成一个完整工业国，哪怕账本总是先翻脸。"
+        }
+      ]
+    },
+    {
+      "id": "videla",
+      "name": "豪尔赫·魏地拉",
+      "title": "整顿国家工程师",
+      "buff_desc": "【脏战争秩序】你能让资本和军方短期满意，但‘失踪者’会把制度代价直接刻进国家记忆。",
+      "theme_color": "#4f4f4f",
+      "next_president_id": "menem",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 72, "eliteSupport": 58, "civilianAnger": 40, "abstractness": 18 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "军政府接管阿根廷，承诺清理混乱。全国很快会知道，他们所谓的整顿意味着什么。"
+      },
+      "active_skills": [
+        {
+          "id": "dirty_war",
+          "name": "国家整顿",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用秘密拘押和恐惧压住城市与校园。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 12, "abstractness": 8 },
+          "log": "阿根廷进入一种看起来很安静、实际上很吵的状态。"
+        },
+        {
+          "id": "financial_opening",
+          "name": "金融开门",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用对外金融和债务为秩序续命。",
+          "effects": { "treasury": 220, "usRelation": 8, "civilianAnger": 5 },
+          "log": "军政府最喜欢的现代化方式，通常都带着美元利息。"
+        }
+      ]
+    },
+    {
+      "id": "menem",
+      "name": "卡洛斯·梅内姆",
+      "title": "比索魔术师",
+      "buff_desc": "【美元幻觉】你能把通胀暂时封起来，把阿根廷重新包装成现代国家，但债务和空心化会在后面排队。",
+      "theme_color": "#7a1f4c",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "eliteSupport": 60, "militaryLoyalty": 45, "civilianAnger": 32, "usRelation": 55, "abstractness": 12 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "军政府时代结束了，阿根廷准备换一种更现代、更会借债、也更会做梦的方式继续活。"
+      },
+      "active_skills": [
+        {
+          "id": "convertibility_plan",
+          "name": "一比一神话",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把比索拴到美元上，先把通胀的嘴堵住。",
+          "effects": { "civilianAnger": -12, "eliteSupport": 10, "treasury": 120, "abstractness": 6 },
+          "log": "布宜诺斯艾利斯突然像欧洲了，只是基础还在拉美。"
+        },
+        {
+          "id": "privatization_sale",
+          "name": "大甩卖私有化",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把国家资产变现，换一段轻松日子。",
+          "effects": { "treasury": 200, "eliteSupport": 8, "civilianAnger": 6 },
+          "log": "你把国家卖得更轻、更快，也更脆。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "ar_defense", "name": "莱奥波尔多·加尔铁里", "title": "陆军司令", "type": "defense", "ability": 7, "loyalty": 4, "abstractness": 5, "desc": "会打民族主义牌，也会把账算到别人头上。" },
+    { "id": "ar_economy", "name": "多明戈·卡瓦略", "title": "经济术士", "type": "economy", "ability": 9, "loyalty": 5, "abstractness": 6, "desc": "很会造制度神话，也很会留下善后难题。" },
+    { "id": "ar_foreign", "name": "苏珊娜·帕斯", "title": "外债谈判者", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 4, "desc": "擅长和债权人谈延期，而不是谈根治。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "peron_returns",
+      "trigger_date": "1973-9",
+      "title": "将军回来了",
+      "is_historical": true,
+      "description": "庇隆重新掌权，阿根廷再次回到他熟悉的政治语法。",
+      "choices": [
+        {
+          "text": "让旧神话再跑一轮。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -4, "abstractness": 4 },
+          "log": "阿根廷总能在关键时刻重新相信老剧本。"
+        }
+      ]
+    },
+    {
+      "id": "coup_1976",
+      "trigger_date": "1976-3",
+      "title": "军政府来了",
+      "is_historical": true,
+      "description": "军方决定由他们亲手‘整顿国家’，阿根廷进入最黑暗的治理阶段之一。",
+      "choices": [
+        {
+          "text": "让魏地拉接手。",
+          "effects": { "trigger_exit": "coup", "next_president": "videla", "militaryLoyalty": 12, "civilianAnger": 10, "abstractness": 8 },
+          "log": "秩序被重新定义为沉默。"
+        }
+      ]
+    },
+    {
+      "id": "falklands_1982",
+      "trigger_date": "1982-4",
+      "title": "马岛战争",
+      "is_historical": true,
+      "description": "军政府试图用战争回收合法性，结果同时输掉战争和合法性。",
+      "choices": [
+        {
+          "text": "打一场民族主义很满、后勤很空的仗。",
+          "effects": { "militaryLoyalty": -12, "civilianAnger": 12, "eliteSupport": -8, "abstractness": 10 },
+          "log": "阿根廷输了马岛，也输了军政府最后一点神话。"
+        }
+      ]
+    },
+    {
+      "id": "menem_1989",
+      "trigger_date": "1989-7",
+      "title": "梅内姆时代",
+      "is_historical": true,
+      "description": "高通胀把国家逼到墙角，梅内姆带着另一种现代化承诺上台。",
+      "choices": [
+        {
+          "text": "让比索开始做梦。",
+          "effects": { "trigger_exit": "resignation", "next_president": "menem", "civilianAnger": -8, "usRelation": 8, "abstractness": 4 },
+          "log": "阿根廷准备用美元语法重写自己的问题。"
+        }
+      ]
+    },
+    {
+      "id": "crisis_2001",
+      "trigger_date": "2001-12",
+      "title": "锅碗瓢盆敲响",
+      "is_historical": true,
+      "description": "债务、紧缩和金融冻结一起爆炸，阿根廷再次证明任何稳定都可能是租来的。",
+      "choices": [
+        {
+          "text": "让循环再重启一次。",
+          "effects": { "treasury": -300, "civilianAnger": 20, "eliteSupport": -10, "abstractness": 8 },
+          "log": "阿根廷不是崩溃了一次，而是又一次回到了自己最熟悉的位置。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "beef_export_window",
+      "title": "牛肉出口窗口",
+      "description": "国际市场又想要阿根廷牛肉了。大家都希望这次能顺便解决别的问题。",
+      "conditions": "treasury < 2200",
+      "choices": [
+        {
+          "text": "先靠牛肉喘口气。",
+          "effects": { "treasury": 180, "eliteSupport": 4, "civilianAnger": -2 },
+          "log": "阿根廷最现实的宏观政策，有时就是一头牛。"
+        }
+      ]
+    },
+    {
+      "id": "union_general_strike",
+      "title": "总罢工传统",
+      "description": "工会再次用停工提醒你，布宜诺斯艾利斯从来不是只靠总统运转的。",
+      "conditions": "civilianAnger > 30",
+      "choices": [
+        {
+          "text": "给一点工资和台阶。",
+          "effects": { "treasury": -120, "civilianAnger": -8, "eliteSupport": -4 },
+          "log": "庇隆主义最难处理的不是理念，而是它永远真的有人。"
+        }
+      ]
+    },
+    {
+      "id": "bond_market_trip",
+      "title": "债券市场回头了",
+      "description": "国际金融市场突然又愿意听你讲故事。问题只是这个故事能卖多久。",
+      "conditions": "usRelation > 45",
+      "choices": [
+        {
+          "text": "趁还讲得动，多借一点。",
+          "effects": { "treasury": 180, "abstractness": 6, "civilianAnger": 4 },
+          "log": "阿根廷的资本市场窗口，总是开得比改革快。"
+        }
+      ]
+    },
+    {
+      "id": "cheap_dollar_euphoria",
+      "title": "廉价美元狂欢",
+      "description": "一比一汇率让全城突然相信自己已经提前抵达发达国家。进口货、旅游和信用消费一起涌来。",
+      "conditions": "year >= 1991 && usRelation > 45 && !flags.argentina_convertibility_chain",
+      "choices": [
+        {
+          "text": "先让所有人觉得自己在欧洲。",
+          "effects": { "civilianAnger": -6, "eliteSupport": 8, "abstractness": 6, "set_flag": "argentina_convertibility_chain", "next_event": "factory_hollowing" },
+          "log": "阿根廷最危险的时候，常常不是最穷的时候，而是最像自己已经脱贫的时候。"
+        }
+      ]
+    },
+    {
+      "id": "factory_hollowing",
+      "title": "工厂慢慢空了",
+      "description": "进口商品和强势汇率一起碾过本地工业，城市看起来更现代了，车间却开始越来越安静。",
+      "conditions": "flags.argentina_convertibility_chain == true",
+      "choices": [
+        {
+          "text": "继续让消费掩盖空心化。",
+          "effects": { "treasury": -140, "civilianAnger": 8, "eliteSupport": 4, "abstractness": 6 },
+          "log": "一比一神话最先伤害的，往往是那些不能搬到迈阿密购物的人。"
+        }
+      ]
+    },
+    {
+      "id": "governors_fiscal_pact",
+      "title": "省长财政协议",
+      "description": "省长们再次围到总统府，要求中央替他们接住赤字和选民压力。",
+      "conditions": "eliteSupport < 65 && year >= 1989",
+      "choices": [
+        {
+          "text": "先把联邦继续缝住。",
+          "effects": { "treasury": -110, "eliteSupport": 8, "civilianAnger": 3 },
+          "log": "阿根廷联邦政治的一半，本质上是中央替地方背债。"
+        }
+      ]
+    },
+    {
+      "id": "argentina_inflation_warning",
+      "title": "物价开始跑了",
+      "description": "工资和补贴在短期内稳住了街头，但价格、预期和谈判也一起开始失控。阿根廷熟悉的老影子又回来了。",
+      "conditions": "flags.argentina_inflation_warning_due == true && !flags.argentina_inflation_warning_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "civilianAnger <= 45",
+      "failure_effect": { "civilianAnger": 12, "eliteSupport": -6, "abstractness": 8, "set_flag": "argentina_inflation_warning_done" },
+      "failure_log": "你没能在工资和价格之间及时踩住刹车。通胀再次提醒全国，阿根廷最顽固的制度之一就是预期失控。",
+      "choices": [
+        {
+          "text": "谈工资、控价、再赌一轮。",
+          "effects": { "treasury": -120, "civilianAnger": -4, "abstractness": 4, "set_flag": "argentina_inflation_warning_done" },
+          "log": "你没有治好通胀，只是让它这轮发作别那么凶。"
+        }
+      ]
+    },
+    {
+      "id": "argentina_rollover_crack",
+      "title": "债务滚续裂缝",
+      "description": "市场突然开始问一个很不阿根廷的问题：这次你们打算什么时候真的还钱？",
+      "conditions": "flags.argentina_rollover_crack_due == true && !flags.argentina_rollover_crack_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "treasury >= 1000 && usRelation >= 45",
+      "failure_effect": { "treasury": -260, "civilianAnger": 10, "eliteSupport": -8, "set_flag": "argentina_rollover_crack_done" },
+      "failure_log": "市场窗口突然关上了。阿根廷再次学会，讲得再好的故事也得有人继续买债才算数。",
+      "choices": [
+        {
+          "text": "继续找IMF和债权人续命。",
+          "effects": { "treasury": -100, "usRelation": 4, "abstractness": 4, "set_flag": "argentina_rollover_crack_done" },
+          "log": "你又争取到了一次延期，也又把问题往未来推了一层。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "peronist_distribution",
+      "name": "庇隆式分配",
+      "description": "让国家继续在工会、福利与民族工业之间烧钱维持联盟。",
+      "cost_ap": 2,
+      "monthly_effects": { "civilianAnger": -3, "eliteSupport": 5, "treasury": -110 },
+      "triggers": { "event": "argentina_inflation_warning", "delay": 5, "activate_flag": "argentina_inflation_warning_due" },
+      "minister_synergy": {
+        "economy": {
+          "effects_per_ability": { "civilianAnger": -1, "treasury": -3 },
+          "note": "努力把工资、补贴和赤字排进同一张表。"
+        }
+      },
+      "require_tag": "庇隆主义",
+      "icon": "✌️",
+      "exclusive": true
+    },
+    {
+      "id": "military_order_state",
+      "name": "国家整顿委员会",
+      "description": "默认军方可以用国家安全解释一切。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 4, "abstractness": 4 },
+      "require_tag": "军人国家",
+      "icon": "🪖",
+      "exclusive": true
+    },
+    {
+      "id": "debt_rollover_machine",
+      "name": "债务滚续机",
+      "description": "把旧债换成新债，把危机往未来推。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 90, "usRelation": 4, "abstractness": 5 },
+      "triggers": { "event": "argentina_rollover_crack", "delay": 4, "activate_flag": "argentina_rollover_crack_due" },
+      "minister_synergy": {
+        "economy": {
+          "effects_per_ability": { "treasury": 8 },
+          "note": "把债务故事又多讲通了一轮。"
+        },
+        "foreign": {
+          "effects_per_ability": { "usRelation": 1 },
+          "note": "替你在债权人那里多争取了一点耐心。"
+        }
+      },
+      "require_tag": "债务循环",
+      "icon": "💵",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

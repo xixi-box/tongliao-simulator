@@ -1,0 +1,359 @@
+{
+  "scenario_id": "turkmenistan_gas_and_marble",
+  "country_name": "土库曼斯坦",
+  "title": "天然气、金像和旋转总统书",
+  "description": "土库曼斯坦的玩法核心很直接: 天然气是真的，个人崇拜也是真的。白色大理石首都、金像、奇观式政策和高度封闭，共同构成这个剧本的国家手感。",
+  "start_year": 1991,
+  "start_month": 10,
+  "tags": [
+    "天然气国家",
+    "个人崇拜",
+    "白色大理石",
+    "封闭中亚",
+    "奇观行政"
+  ],
+  "map_area_name": "Turkmenistan",
+  "map_coords": [
+    59.5563,
+    38.9697
+  ],
+  "iso_code": "tm",
+  "initial_stats": {
+    "treasury": 1380,
+    "swissBank": 240,
+    "militaryLoyalty": 72,
+    "eliteSupport": 74,
+    "civilianAnger": 18,
+    "usRelation": 34,
+    "suRelation": 26,
+    "abstractness": 34
+  },
+  "presidents": [
+    {
+      "id": "niyazov",
+      "name": "萨帕尔穆拉特·尼亚佐夫",
+      "title": "土库曼巴希",
+      "buff_desc": "【个人崇拜发电机】秩序和忠诚度都能拉满，但国家越来越像一本单人作者的设定集。",
+      "theme_color": "#c89b1d",
+      "next_president_id": "berdymukhamedov",
+      "on_take_office": {
+        "effects": {
+          "treasury": 1380,
+          "militaryLoyalty": 72,
+          "eliteSupport": 74,
+          "civilianAnger": 18,
+          "abstractness": 34
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "独立后的土库曼斯坦迅速被你改写成一座围绕总统旋转的天然气王国。"
+      },
+      "active_skills": [
+        {
+          "id": "rukhnama_day",
+          "name": "总统书学习日",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "eliteSupport": 7,
+            "militaryLoyalty": 5,
+            "abstractness": 6
+          },
+          "result_text": "全国再次认真学习你写的书。很多人背得滚瓜烂熟，没人敢问考试范围。"
+        }
+      ]
+    },
+    {
+      "id": "berdymukhamedov",
+      "name": "库尔班古力·别尔德穆哈梅多夫",
+      "title": "阿卡达格与白城总包工头",
+      "buff_desc": "【奇观现代化】继续靠天然气和大理石维护秩序，形式更新了，逻辑没变。",
+      "theme_color": "#f4f4f4",
+      "next_president_id": "serdar",
+      "on_take_office": {
+        "effects": {
+          "treasury": 1460,
+          "eliteSupport": 76,
+          "militaryLoyalty": 74,
+          "abstractness": 38
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你继承了个人崇拜机器，并给它加上更多白色大理石和电视镜头。"
+      },
+      "active_skills": [
+        {
+          "id": "white_city_project",
+          "name": "白城工程",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "treasury": -110,
+            "eliteSupport": 6,
+            "abstractness": 5,
+            "civilianAnger": -1
+          },
+          "result_text": "阿什哈巴德又多了一块会反光的面子工程。国家看起来更有钱，也更像布景。"
+        }
+      ]
+    },
+    {
+      "id": "serdar",
+      "name": "谢尔达尔·别尔德穆哈梅多夫",
+      "title": "王朝交接的新包装",
+      "buff_desc": "【平稳接班】接班顺滑，创造力有限。天然气仍在说话，制度仍然不爱说话。",
+      "theme_color": "#7fb069",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 1420,
+          "eliteSupport": 72,
+          "militaryLoyalty": 73,
+          "civilianAnger": 20
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "接班完成了。国家证明自己可以从单人剧，进化成家族续订剧。"
+      },
+      "active_skills": [
+        {
+          "id": "dynastic_continuity",
+          "name": "平稳续订",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "eliteSupport": 5,
+            "militaryLoyalty": 4,
+            "abstractness": 3
+          },
+          "result_text": "所有镜头都在告诉你，一切都很平稳。越这么说，大家越明白这是重点。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "gas_export_chief",
+      "name": "天然气出口总管",
+      "title": "管道方向比意识形态重要",
+      "loyalty": 77,
+      "monthly_effects": {
+        "treasury": 70,
+        "eliteSupport": 1
+      }
+    },
+    {
+      "id": "marble_architect",
+      "name": "白城总建筑师",
+      "title": "把财政刻进外立面的人",
+      "loyalty": 71,
+      "monthly_effects": {
+        "eliteSupport": 2,
+        "abstractness": 2
+      }
+    },
+    {
+      "id": "security_curator",
+      "name": "国家安全委员会秘书",
+      "title": "沉默是最高效率",
+      "loyalty": 79,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "civilianAnger": 1
+      }
+    },
+    {
+      "id": "pipeline_negotiator_tm",
+      "name": "跨境管道谈判代表",
+      "title": "东边、西边都在谈价格",
+      "loyalty": 66,
+      "monthly_effects": {
+        "treasury": 40,
+        "usRelation": 1,
+        "suRelation": 1
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_tm",
+      "title": "苏联解体后的独立",
+      "trigger_date": "1991-10",
+      "description": "中亚地图上又多了一个国家。它很快决定先把总统做得比国家更显眼。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 7,
+            "treasury": 100
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "rukhnama_canonized",
+      "title": "《鲁赫纳玛》封神",
+      "trigger_date": "2001-9",
+      "description": "你把自己的著作升级为国家思想教材。现实与设定正式合流。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 6,
+            "abstractness": 10
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "niyazov_death",
+      "title": "土库曼巴希去世",
+      "trigger_date": "2006-12",
+      "description": "个人崇拜机器第一次面对作者离线的问题。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": -6,
+            "militaryLoyalty": -4,
+            "abstractness": 4
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "dynastic_transition_tm",
+      "title": "家族式交接",
+      "trigger_date": "2022-3",
+      "description": "国家没有开放，但换代流程比很多开放国家还顺。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 4,
+            "militaryLoyalty": 3,
+            "abstractness": 5
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "gas_windfall",
+      "title": "天然气卖得不错",
+      "weight": 8,
+      "description": "管道另一头需求上来，阿什哈巴德的白楼就更敢继续修。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 100,
+            "eliteSupport": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "odd_decree",
+      "title": "又一条奇异总统令",
+      "weight": 7,
+      "description": "行政系统已经习惯先照办，再慢慢理解为什么。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "abstractness": 4,
+            "eliteSupport": 1
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "border_silence",
+      "title": "边境安静得可疑",
+      "weight": 5,
+      "description": "消息少不一定代表问题少，但能让日报显得很干净。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": 3,
+            "civilianAnger": -1
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "capital_spectacle",
+      "title": "首都奇观上新",
+      "weight": 6,
+      "description": "新雕像、新广场、新纪录。国家继续把抽象度做成了市政工程。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 3,
+            "abstractness": 4,
+            "treasury": -50
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "gas_state",
+      "name": "天然气国家模式",
+      "tags": [
+        "天然气",
+        "财政机器"
+      ],
+      "description": "把出口气源变成统治和建筑预算。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 70,
+        "eliteSupport": 2,
+        "abstractness": 1
+      }
+    },
+    {
+      "id": "marble_capital",
+      "name": "白色大理石首都",
+      "tags": [
+        "奇观",
+        "面子工程"
+      ],
+      "description": "继续往首都表面抛光，把威严和空洞一起做大。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "eliteSupport": 4,
+        "treasury": -45,
+        "abstractness": 4
+      }
+    },
+    {
+      "id": "managed_silence",
+      "name": "可控安静",
+      "tags": [
+        "封闭",
+        "沉默治理"
+      ],
+      "description": "让媒体、边境和官僚都学会更少地说话。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "militaryLoyalty": 4,
+        "civilianAnger": 3
+      }
+    }
+  ],
+  "active_policies": []
+}

@@ -367,6 +367,32 @@
           "log": "你拒绝了当地习俗，得罪了一些部落长老。"
         }
       ]
+    },
+    {
+      "id": "rubber_chain_start",
+      "title": "橡胶园的二次分红",
+      "description": "凡士通橡胶园的分红报告显示，国家财政又可以靠这一根救命稻草多撑一阵。有人提议趁机把橡胶链条彻底锁死，让所有现金流都从这片农场经过。",
+      "conditions": "president.id == 'taylor' && !flags.liberia_rubber_chain",
+      "choices":[
+        {
+          "text": "把凡士通变成国家金库！",
+          "effects": { "treasury": 800, "usRelation": 6, "eliteSupport": -6, "abstractness": 12, "set_flag": "liberia_rubber_chain", "next_event": "liberia_hague_shadow" },
+          "log": "你把利比里亚绑得更紧了。橡胶和政治捆在一起，剪不断，也拆不开。"
+        }
+      ]
+    },
+    {
+      "id": "liberia_hague_shadow",
+      "title": "海牙阴影下的账本",
+      "description": "橡胶和血钻的钱越多，国际社会盯得也越紧。有人开始悄悄整理你的账本，连海外账户和军火往来都被翻了出来。",
+      "conditions": "flags.liberia_rubber_chain == true",
+      "choices":[
+        {
+          "text": "把账本烧掉，继续干！",
+          "effects": { "treasury": -200, "civilianAnger": 18, "militaryLoyalty": -10, "usRelation": -8, "abstractness": 20 },
+          "log": "你成功拖长了纸面繁荣，但也把国际追债的雷越踩越深。"
+        }
+      ]
     }
   ],
   "policies": [

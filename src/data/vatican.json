@@ -1,0 +1,287 @@
+{
+  "scenario_id": "vatican_holy_microstate",
+  "country_name": "梵蒂冈城国",
+  "title": "圣座微型主权",
+  "description": "从拉特兰条约到全球教廷治理，梵蒂冈把最小的领土和最大的宗教网络绑在一起运转。",
+  "start_year": 1929,
+  "start_month": 2,
+  "tags": ["圣座主权", "教廷银行", "信仰外交", "全球教区", "微型国家"],
+  "map_area_name": "Vatican",
+  "map_coords": [12.4534, 41.9029],
+  "iso_code": "va",
+  "initial_stats": {
+    "treasury": 1300,
+    "swissBank": 180,
+    "militaryLoyalty": 35,
+    "eliteSupport": 78,
+    "civilianAnger": 8,
+    "usRelation": 65,
+    "suRelation": 5,
+    "abstractness": 14
+  },
+  "presidents": [
+    {
+      "id": "pius_xi",
+      "name": "庇护十一世",
+      "title": "条约教皇",
+      "buff_desc": "【主权定型】你把圣座从‘罗马问题’里解脱出来，重新获得精确到墙内的国家形态。",
+      "theme_color": "#6d5f2e",
+      "next_president_id": "john_paul_ii",
+      "on_take_office": {
+        "effects": { "treasury": 1300, "eliteSupport": 78, "civilianAnger": 8, "usRelation": 65 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "拉特兰条约把圣座重新钉在主权地图上。梵蒂冈很小，但它的触角从来不小。"
+      },
+      "active_skills": [
+        {
+          "id": "roman_curia_order",
+          "name": "教廷中枢整顿",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "让教廷机构重新回到可控秩序中。",
+          "effects": { "eliteSupport": 10, "civilianAnger": -3, "abstractness": 4 },
+          "log": "梵蒂冈最重要的行政工作，往往发生在外界根本看不见的办公室里。"
+        },
+        {
+          "id": "global_bishops_line",
+          "name": "全球主教网络",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "通过全球教区网络汇聚支持与资源。",
+          "effects": { "treasury": 150, "usRelation": 5, "eliteSupport": 6 },
+          "log": "圣座真正的疆域，从来不是那几堵墙，而是分布在全球的主教座堂。"
+        }
+      ]
+    },
+    {
+      "id": "john_paul_ii",
+      "name": "若望保禄二世",
+      "title": "环球教皇",
+      "buff_desc": "【巡回主权】你把梵蒂冈做成了一个会飞的国家品牌，教皇本人就是最强外交资产。",
+      "theme_color": "#213f6b",
+      "next_president_id": "francis",
+      "on_take_office": {
+        "effects": { "eliteSupport": 82, "civilianAnger": 6, "usRelation": 70, "abstractness": 16 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "若望保禄二世让梵蒂冈在世界舞台上的存在感陡然变大。教皇本人几乎像一架持续起飞的外交专机。"
+      },
+      "active_skills": [
+        {
+          "id": "papal_visit",
+          "name": "宗座访问",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用教皇出访重新校准全球舆论和教内士气。",
+          "effects": { "usRelation": 8, "eliteSupport": 8, "abstractness": 5 },
+          "log": "教皇出访不像旅行，更像主权与象征一起落地。"
+        },
+        {
+          "id": "anti_totalitarian_moral_line",
+          "name": "道义反极权",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把宗教立场转成冷战末期的政治语言。",
+          "effects": { "usRelation": 10, "suRelation": -8, "eliteSupport": 5 },
+          "log": "梵蒂冈有时不需要军队，只需要把道义站位摆得比别人更高。"
+        }
+      ]
+    },
+    {
+      "id": "francis",
+      "name": "方济各",
+      "title": "改革派教皇",
+      "buff_desc": "【穷人叙事】你试图让古老教廷重新长出谦卑、改革和全球南方话语，但教廷机器并不会自动跟上。",
+      "theme_color": "#6a4c1f",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "eliteSupport": 70, "civilianAnger": 10, "usRelation": 68, "abstractness": 18 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "新教皇把朴素和改革重新放回梵蒂冈叙事中心。问题是，圣座不是一个容易变快的机构。"
+      },
+      "active_skills": [
+        {
+          "id": "pastoral_simplicity",
+          "name": "牧灵朴素",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用姿态和语言修复教廷形象。",
+          "effects": { "civilianAnger": -4, "eliteSupport": 6, "abstractness": 4 },
+          "log": "梵蒂冈有时最有效的改革，先从住得更简单、说得更直接开始。"
+        },
+        {
+          "id": "curia_reform_push",
+          "name": "教廷改革推进",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "试图让老机构接受新治理逻辑。",
+          "effects": { "eliteSupport": -4, "usRelation": 6, "abstractness": 6 },
+          "log": "改革并不会让梵蒂冈立刻更轻松，但至少会让它更像正在向前。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "va_defense", "name": "瑞士卫队长", "title": "宫门守卫官", "type": "defense", "ability": 5, "loyalty": 9, "abstractness": 4, "desc": "人数不多，但象征意义和纪律都够用。" },
+    { "id": "va_economy", "name": "安布罗西奥·审计官", "title": "教廷财务官", "type": "economy", "ability": 7, "loyalty": 6, "abstractness": 5, "desc": "会查账，也会被账反查。" },
+    { "id": "va_foreign", "name": "彼得罗·外交官", "title": "宗座国务卿助手", "type": "foreign", "ability": 8, "loyalty": 7, "abstractness": 5, "desc": "知道怎样把教义翻译成国家间能听懂的句子。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "lateran_treaty",
+      "trigger_date": "1929-2",
+      "title": "拉特兰条约",
+      "is_historical": true,
+      "description": "意大利与圣座和解，梵蒂冈城国正式建立。",
+      "choices": [
+        {
+          "text": "让圣座重新站回地图上。",
+          "effects": { "eliteSupport": 10, "usRelation": 5, "abstractness": 4 },
+          "log": "教廷终于不再只是一个历史问题，而是一个主权实体。"
+        }
+      ]
+    },
+    {
+      "id": "vatican_ii",
+      "trigger_date": "1962-10",
+      "title": "第二次梵蒂冈大公会议",
+      "is_historical": true,
+      "description": "教会开始重新面对现代世界，旧制度和新语言被一起摆上桌。",
+      "choices": [
+        {
+          "text": "让教会学着和现代性说话。",
+          "effects": { "eliteSupport": -4, "civilianAnger": -3, "abstractness": 8 },
+          "log": "梵蒂冈再次证明，它最深的改革往往先发生在神学和礼仪里。"
+        }
+      ]
+    },
+    {
+      "id": "john_paul_elected",
+      "trigger_date": "1978-10",
+      "title": "环球教皇时代",
+      "is_historical": true,
+      "description": "若望保禄二世当选，梵蒂冈进入高机动外交时代。",
+      "choices": [
+        {
+          "text": "让教皇自己成为国家品牌。",
+          "effects": { "trigger_exit": "resignation", "next_president": "john_paul_ii", "usRelation": 8, "eliteSupport": 8 },
+          "log": "这个最小国家开始拥有一个最不安分的国家元首。"
+        }
+      ]
+    },
+    {
+      "id": "francis_elected",
+      "trigger_date": "2013-3",
+      "title": "方济各当选",
+      "is_historical": true,
+      "description": "首位拉美教皇登场，梵蒂冈开始重写自己的语气和重点。",
+      "choices": [
+        {
+          "text": "让朴素成为新的权威语言。",
+          "effects": { "trigger_exit": "resignation", "next_president": "francis", "eliteSupport": -4, "civilianAnger": -2, "abstractness": 5 },
+          "log": "圣座没有换制度，但换了叙事中心。"
+        }
+      ]
+    },
+    {
+      "id": "bank_reform_pressure",
+      "trigger_date": "2014-7",
+      "title": "教廷银行整顿压力",
+      "is_historical": true,
+      "description": "财务透明和反洗钱压力逼着梵蒂冈把最老派的保密习惯重新拆开检查。",
+      "choices": [
+        {
+          "text": "让神圣财政也学点现代合规。",
+          "effects": { "swissBank": -50, "usRelation": 6, "eliteSupport": -3, "abstractness": 5 },
+          "log": "圣座终于承认，账本如果总带神秘色彩，外界就会默认里面有故事。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "bank_scandal_whispers",
+      "title": "教廷银行耳语",
+      "description": "财务问题再次从小圈子往外溢。圣座最尴尬的丑闻，通常都和钱有关。",
+      "conditions": "swissBank > 150",
+      "choices": [
+        {
+          "text": "先做内部整顿。",
+          "effects": { "swissBank": -60, "eliteSupport": -3, "usRelation": 4, "abstractness": 6 },
+          "log": "梵蒂冈不是没钱，而是总得证明钱没有自己乱走。"
+        }
+      ]
+    },
+    {
+      "id": "global_saint_moment",
+      "title": "全球朝圣时刻",
+      "description": "一场大型宗教活动再次把圣彼得广场变成世界舞台。",
+      "conditions": "eliteSupport > 65",
+      "choices": [
+        {
+          "text": "让广场重新发光。",
+          "effects": { "treasury": 140, "eliteSupport": 6, "abstractness": 5 },
+          "log": "梵蒂冈的领土不大，但镜头总愿意为它多停一会。"
+        }
+      ]
+    },
+    {
+      "id": "conclave_speculation",
+      "title": "秘密会议公开竞猜",
+      "description": "每到枢机主教们要关门投票的时候，全世界都会突然变成梵蒂冈问题专家。",
+      "conditions": "eliteSupport < 80",
+      "choices": [
+        {
+          "text": "让烟囱继续制造全球悬念。",
+          "effects": { "eliteSupport": 4, "abstractness": 7, "usRelation": 2 },
+          "log": "没有哪个微型国家，比梵蒂冈更会把一次内部选举做成全球政治节目。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "holy_see_diplomacy",
+      "name": "圣座外交",
+      "description": "把信仰网络和主权形式一起用于国际斡旋。",
+      "cost_ap": 2,
+      "monthly_effects": { "usRelation": 6, "eliteSupport": 4, "abstractness": 4 },
+      "require_tag": "信仰外交",
+      "icon": "✝️",
+      "exclusive": true
+    },
+    {
+      "id": "curia_governance",
+      "name": "教廷治理",
+      "description": "让全球教区、教廷中枢和财政系统勉强保持同步。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 80, "eliteSupport": 5, "civilianAnger": -2 },
+      "require_tag": "全球教区",
+      "icon": "📜",
+      "exclusive": true
+    },
+    {
+      "id": "ior_guardrails",
+      "name": "教廷银行护栏",
+      "description": "尽量让金融丑闻不要盖过教义与外交本身。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 70, "usRelation": 3, "abstractness": 4 },
+      "require_tag": "教廷银行",
+      "icon": "🏛️",
+      "exclusive": true
+    },
+    {
+      "id": "conclave_statecraft",
+      "name": "枢机会议国家术",
+      "description": "把主教任命、枢机布局和会议节奏经营成梵蒂冈最独特的权力机制。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 5, "usRelation": 3, "abstractness": 6 },
+      "require_tag": "圣座主权",
+      "icon": "🕯️",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

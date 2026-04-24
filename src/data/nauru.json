@@ -311,6 +311,68 @@
           "log": "局长每天开着兰博基尼在岛上以龟速巡逻，成为了岛上最靓丽（也最蠢）的风景线。"
         }
       ]
+    },
+    {
+      "id": "phosphate_boom_upgrade",
+      "title": "磷酸盐再狂欢",
+      "description": "鸟粪价格短暂回弹，官僚们立刻决定把这次好运理解为国家战略。新一轮海外投资、豪华车队和空荡公寓开始排队上马。",
+      "conditions": "treasury > 3000 && !flags.nauru_boom_chain",
+      "choices":[
+        {
+          "text": "趁热打铁，全岛一起花！",
+          "effects": { "treasury": 2000, "abstractness": 12, "set_flag": "nauru_boom_chain", "next_event": "nauru_overseas_spree" },
+          "log": "瑙鲁再次掉进了用资源暴富再用资源败光的老套路里。"
+        }
+      ]
+    },
+    {
+      "id": "nauru_overseas_spree",
+      "title": "海外资产大甩卖",
+      "description": "当海外酒店、船队和公寓开始吃不消维护成本时，政府才发现自己正把整个国家的现金流丢进一个巨大的黑洞。",
+      "conditions": "flags.nauru_boom_chain == true",
+      "choices":[
+        {
+          "text": "继续借钱投资！",
+          "effects": { "treasury": -1200, "swissBank": 250, "civilianAnger": 15, "eliteSupport": 6, "abstractness": 18 },
+          "log": "你把瑙鲁变成了一个围绕鸟粪、酒店和贷款旋转的金融泡沫。"
+        }
+      ]
+    },
+    {
+      "id": "air_nauru_maintenance_crisis",
+      "title": "空壳航空的维护账单",
+      "description": "飞机、机组、燃油和海外停机位一起找上门来。那架常年半空着的波音现在终于要你付真金白银的维护费了。",
+      "conditions": "flags.nauru_air_nauru_bill_due == true && !flags.nauru_air_nauru_bill_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "treasury >= 1200",
+      "failure_effect": { "treasury": -500, "eliteSupport": -10, "civilianAnger": 12, "abstractness": 10, "set_flag": "nauru_air_nauru_bill_done" },
+      "failure_log": "你连这架面子工程飞机的维护费都续不上了。航线停摆，岛民第一次认真怀疑这场航空梦是不是个笑话。",
+      "choices": [
+        {
+          "text": "继续往这架空中玩具里砸钱。",
+          "effects": { "treasury": -1200, "eliteSupport": 5, "abstractness": 8, "set_flag": "nauru_air_nauru_bill_done" },
+          "log": "你咬牙续命瑙鲁航空。飞机还在飞，但全国都能听见国库在漏气。"
+        }
+      ]
+    },
+    {
+      "id": "passport_blacklist_probe",
+      "title": "护照黑名单风波",
+      "description": "卖护照的生意终于引来了反恐和金融审查。美国和澳大利亚都开始追问：你到底把国籍卖给了谁？",
+      "conditions": "flags.nauru_passport_probe_due == true && !flags.nauru_passport_probe_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "treasury >= 500",
+      "failure_effect": { "treasury": -700, "usRelation": -20, "civilianAnger": 10, "abstractness": 15, "set_flag": "nauru_passport_probe_done" },
+      "failure_log": "你连灭火的钱都掏不出来。护照买卖直接把瑙鲁送进了更深的黑名单。",
+      "choices": [
+        {
+          "text": "花钱灭火，顺手关掉几个窗口。",
+          "effects": { "treasury": -500, "usRelation": -10, "abstractness": 8, "set_flag": "nauru_passport_probe_done" },
+          "log": "你拿出一笔钱做样子整顿，勉强把这门生意从全球笑柄压回到灰色地带。"
+        }
+      ]
     }
   ],
   "policies":[
@@ -320,6 +382,14 @@
       "description": "买波音飞机！我们要开通飞往全世界的航线！（虽然每趟航班经常只有两三个乘客，年年亏损）",
       "cost_ap": 2,
       "monthly_effects": { "treasury": -800, "eliteSupport": 10, "abstractness": 20 },
+      "triggers": { "event": "air_nauru_maintenance_crisis", "delay": 4, "activate_flag": "nauru_air_nauru_bill_due" },
+      "minister_synergy": {
+        "economy": {
+          "effects_per_ability": { "treasury": 30 },
+          "base_effects": { "eliteSupport": 1 },
+          "note": "还在给这家空中烧钱项目找补贴。"
+        }
+      },
       "require_tag": "鸟粪暴发户",
       "icon": "✈️",
       "exclusive": true
@@ -330,6 +400,14 @@
       "description": "只要给 1.5 万美元，任何人（包括黑手党和恐怖分子）都能立刻成为瑙鲁公民！",
       "cost_ap": 1,
       "monthly_effects": { "treasury": 600, "usRelation": -15, "abstractness": 10 },
+      "triggers": { "event": "passport_blacklist_probe", "delay": 3, "activate_flag": "nauru_passport_probe_due" },
+      "minister_synergy": {
+        "foreign": {
+          "effects_per_ability": { "treasury": 18 },
+          "base_effects": { "abstractness": 2 },
+          "note": "把护照生意做得更熟练，也更危险。"
+        }
+      },
       "require_tag": "被骗提款机",
       "icon": "🛂",
       "exclusive": true

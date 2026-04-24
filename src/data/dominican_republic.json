@@ -1,0 +1,264 @@
+{
+  "scenario_id": "dominican_republic_caudillo_resort",
+  "country_name": "多米尼加共和国",
+  "title": "强人与度假海岸",
+  "description": "从特鲁希略王朝到巴拉格尔，再到旅游和侨汇国家，多米尼加始终在强人遗产和加勒比资本之间转身。",
+  "start_year": 1930,
+  "start_month": 8,
+  "tags": ["加勒比强人", "糖与旅游", "美洲后院", "侨汇国", "半岛邻岛阴影"],
+  "map_area_name": "Dominican Republic",
+  "map_coords": [-70.1627, 18.7357],
+  "iso_code": "do",
+  "initial_stats": {
+    "treasury": 1100,
+    "swissBank": 140,
+    "militaryLoyalty": 60,
+    "eliteSupport": 52,
+    "civilianAnger": 28,
+    "usRelation": 55,
+    "suRelation": 8,
+    "abstractness": 10
+  },
+  "presidents": [
+    {
+      "id": "trujillo",
+      "name": "拉斐尔·特鲁希略",
+      "title": "加勒比屠夫",
+      "buff_desc": "【强人私产化】你能让国家极其安静，但也会把国家变成你的家族企业和私人军营。",
+      "theme_color": "#6a1f1f",
+      "next_president_id": "balaguer",
+      "on_take_office": {
+        "effects": { "treasury": 1100, "militaryLoyalty": 60, "eliteSupport": 52, "civilianAnger": 28 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "特鲁希略上台，多米尼加进入一种强得过头、静得过头的长期秩序。"
+      },
+      "active_skills": [
+        {
+          "id": "secret_police_grid_do",
+          "name": "秘密警察网",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "让全国尽量只剩一种声音。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 6, "abstractness": 5 },
+          "log": "多米尼加学会了最老派也最有效的一种安静。"
+        },
+        {
+          "id": "family_concessions_do",
+          "name": "家族特许",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把经济和国家一起分给自己人。",
+          "effects": { "eliteSupport": 12, "treasury": 140, "civilianAnger": 4 },
+          "log": "共和国这个词还在，但大家都知道真正的所有权结构。"
+        }
+      ]
+    },
+    {
+      "id": "balaguer",
+      "name": "华金·巴拉格尔",
+      "title": "半盲老狐狸",
+      "buff_desc": "【后强人过渡】你能让旧秩序退得没那么快、也没那么干净，同时继续保住对美和对资本的可用性。",
+      "theme_color": "#5a4b1f",
+      "next_president_id": "modern_do",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 55, "eliteSupport": 56, "civilianAnger": 24, "usRelation": 62, "abstractness": 12 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "特鲁希略时代退场后，多米尼加并没有突然变自由，它只是换了一种更会转弯的权力术。"
+      },
+      "active_skills": [
+        {
+          "id": "controlled_elections",
+          "name": "可控选举",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "让民主存在，但别太激烈。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -4, "abstractness": 4 },
+          "log": "多米尼加的过渡很少彻底，更多时候只是调低强人的音量。"
+        },
+        {
+          "id": "infrastructure_patronage_do",
+          "name": "道路 patronage",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把公共工程继续做成选票和忠诚机器。",
+          "effects": { "treasury": -80, "eliteSupport": 10, "civilianAnger": -2 },
+          "log": "在加勒比政治里，公路有时也是一种分红方式。"
+        }
+      ]
+    },
+    {
+      "id": "modern_do",
+      "name": "旅游共和国联盟",
+      "title": "度假海岸经理",
+      "buff_desc": "【旅游+侨汇】你可以把多米尼加包装成加勒比较稳的服务经济体，但邻岛阴影和国内分配问题会一直在旁边。",
+      "theme_color": "#1f5d6d",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 1500, "swissBank": 120, "militaryLoyalty": 50, "eliteSupport": 58, "civilianAnger": 20, "usRelation": 68, "abstractness": 10 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "多米尼加进入更现代的旅游、侨汇和服务业阶段，开始把自己塑造成加勒比里的相对稳定选项。"
+      },
+      "active_skills": [
+        {
+          "id": "resort_state_do",
+          "name": "度假国家",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "把海岸线和安全感一起卖给游客。",
+          "effects": { "treasury": 170, "eliteSupport": 6, "abstractness": 4 },
+          "log": "多米尼加最稳定的现代产业，是把阳光和治安一起打包出售。"
+        },
+        {
+          "id": "diaspora_bridge_do",
+          "name": "侨汇桥梁",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "继续靠纽约和马德里那一头输血。",
+          "effects": { "treasury": 150, "civilianAnger": -4, "usRelation": 4 },
+          "log": "国家的一部分依旧在加勒比，另一部分则住在海外。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "do_defense", "name": "拉蒙·圣多明各", "title": "宫卫与军营联络官", "type": "defense", "ability": 7, "loyalty": 6, "abstractness": 4, "desc": "能让强人秩序和选举秩序都别太快出事。" },
+    { "id": "do_economy", "name": "玛丽娜·蓬塔卡纳", "title": "旅游财政官", "type": "economy", "ability": 8, "loyalty": 6, "abstractness": 4, "desc": "最懂酒店、港口和服务业税收。" },
+    { "id": "do_foreign", "name": "埃克托尔·纽约桥", "title": "侨务外交官", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "擅长处理美国关系和侨民关系。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "trujillo_1930",
+      "trigger_date": "1930-8",
+      "title": "特鲁希略机器启动",
+      "is_historical": true,
+      "description": "特鲁希略掌权，多米尼加进入强人统治时代。",
+      "choices": [
+        {
+          "text": "让国家先服从一个名字。",
+          "effects": { "militaryLoyalty": 12, "eliteSupport": 8, "abstractness": 4 },
+          "log": "多米尼加的安静从此带上很重的个人气味。"
+        }
+      ]
+    },
+    {
+      "id": "parsley_massacre",
+      "trigger_date": "1937-10",
+      "title": "香菜大屠杀",
+      "is_historical": true,
+      "description": "边界屠杀把海地-多米尼加关系上的阴影永久加深。",
+      "choices": [
+        {
+          "text": "让边界变成恐惧教材。",
+          "effects": { "civilianAnger": 8, "eliteSupport": 4, "abstractness": 8 },
+          "log": "这座岛上的政治从此更难只按国内事务理解。"
+        }
+      ]
+    },
+    {
+      "id": "trujillo_falls",
+      "trigger_date": "1961-5",
+      "title": "特鲁希略被刺",
+      "is_historical": true,
+      "description": "长期强人突然退场，多米尼加进入危险过渡期。",
+      "choices": [
+        {
+          "text": "旧机器先别彻底散。",
+          "effects": { "civilianAnger": 6, "militaryLoyalty": -6, "eliteSupport": -8 },
+          "log": "强人走了，问题却一下子都回来了。"
+        }
+      ]
+    },
+    {
+      "id": "balaguer_cycle",
+      "trigger_date": "1966-7",
+      "title": "巴拉格尔时代",
+      "is_historical": true,
+      "description": "后特鲁希略时代被一种更会转弯、更会维持对外可接受性的旧秩序接手。",
+      "choices": [
+        {
+          "text": "让老狐狸出面。",
+          "effects": { "trigger_exit": "resignation", "next_president": "balaguer", "usRelation": 8, "eliteSupport": 6, "abstractness": 4 },
+          "log": "强人的影子被拉长成了一种更会呼吸的制度。"
+        }
+      ]
+    },
+    {
+      "id": "tourism_takeoff",
+      "trigger_date": "1990-6",
+      "title": "旅游海岸起飞",
+      "is_historical": true,
+      "description": "度假、酒店和服务业开始成为多米尼加新的稳定器。",
+      "choices": [
+        {
+          "text": "让加勒比海景承担现代化。",
+          "effects": { "trigger_exit": "resignation", "next_president": "modern_do", "treasury": 220, "civilianAnger": -4, "eliteSupport": 6 },
+          "log": "多米尼加开始学会用游客来平衡自己的旧政治遗产。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "baseball_export",
+      "title": "棒球出口业",
+      "description": "多米尼加继续向大联盟输出天才少年，顺便把国家想象力也输往北方。",
+      "conditions": "treasury < 1800",
+      "choices": [
+        {
+          "text": "让棒球继续做国家名片。",
+          "effects": { "treasury": 120, "eliteSupport": 4, "abstractness": 3 },
+          "log": "有些国家靠石油，有些国家靠运河，而多米尼加有时靠的是一颗棒球。"
+        }
+      ]
+    },
+    {
+      "id": "haiti_border_labor",
+      "title": "岛上另一边的劳工",
+      "description": "海地劳工和边界议题再次提醒你，这座岛从来不是能只算一半的政治空间。",
+      "conditions": "year >= 1980",
+      "choices": [
+        {
+          "text": "先压住争议。",
+          "effects": { "treasury": 90, "civilianAnger": 4, "abstractness": 5 },
+          "log": "多米尼加的繁荣常常靠得太近，而边界情绪也来得很快。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "resort_republic",
+      "name": "度假共和国",
+      "description": "把海岸、安全感和酒店管理一起卖给全球中产与富豪。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 100, "eliteSupport": 4, "civilianAnger": -2 },
+      "require_tag": "糖与旅游",
+      "icon": "🏝️",
+      "exclusive": true
+    },
+    {
+      "id": "caudillo_afterlife",
+      "name": "强人余温秩序",
+      "description": "保留一部分旧强人国家的治理手法，但别做得太明显。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 4, "eliteSupport": 5, "abstractness": 4 },
+      "require_tag": "加勒比强人",
+      "icon": "🕶️",
+      "exclusive": true
+    },
+    {
+      "id": "diaspora_and_dollars_do",
+      "name": "侨汇和美元",
+      "description": "让海外多米尼加人的现金流继续成为国内稳定器。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 90, "usRelation": 4, "abstractness": 3 },
+      "require_tag": "侨汇国",
+      "icon": "💵",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

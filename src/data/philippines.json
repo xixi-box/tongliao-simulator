@@ -1,0 +1,291 @@
+{
+  "scenario_id": "philippines_archipelago_machine",
+  "country_name": "菲律宾共和国",
+  "title": "群岛机器",
+  "description": "从马科斯戒严到人民力量，再到禁毒铁拳，群岛政治永远在家族、军营和海外劳工之间转动。",
+  "start_year": 1965,
+  "start_month": 12,
+  "tags": ["群岛政治", "家族民主", "美军后院", "海外劳工", "戒严遗产"],
+  "map_area_name": "Philippines",
+  "map_coords": [121.774, 12.8797],
+  "iso_code": "ph",
+  "initial_stats": {
+    "treasury": 1300,
+    "swissBank": 200,
+    "militaryLoyalty": 55,
+    "eliteSupport": 60,
+    "civilianAnger": 35,
+    "usRelation": 65,
+    "suRelation": 15,
+    "abstractness": 15
+  },
+  "presidents": [
+    {
+      "id": "marcos_sr",
+      "name": "费迪南德·马科斯",
+      "title": "戒严工程师",
+      "buff_desc": "【戒严机器】你擅长让法院、军队和地方诸侯一起为总统服务，但代价是全国慢慢学会把腐败当制度。",
+      "theme_color": "#6b3f1d",
+      "next_president_id": "cory_aquino",
+      "on_take_office": {
+        "effects": { "treasury": 1300, "eliteSupport": 60, "militaryLoyalty": 55, "civilianAnger": 35 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你赢下总统大选，开始用法律、军队与家族同盟把群岛拼成一台个人机器。"
+      },
+      "active_skills": [
+        {
+          "id": "martial_law_broadcast",
+          "name": "戒严公告",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用国家安全名义集中权力。",
+          "effects": { "militaryLoyalty": 18, "civilianAnger": 12, "abstractness": 10 },
+          "log": "电视上说这是秩序，街头知道这叫收网。"
+        },
+        {
+          "id": "cronies_contracts",
+          "name": "特许家族合同",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把大项目喂给自己人，换取精英忠诚。",
+          "effects": { "treasury": 120, "eliteSupport": 12, "civilianAnger": 6 },
+          "log": "合同和亲信一起长大，国家和账本一起变形。"
+        }
+      ]
+    },
+    {
+      "id": "cory_aquino",
+      "name": "科拉松·阿基诺",
+      "title": "人民力量寡妇",
+      "buff_desc": "【温和重启】你可以重新合法化制度，但军方、地方家族和旧马科斯系统并没有真的消失。",
+      "theme_color": "#1b5e7a",
+      "next_president_id": "duterte",
+      "on_take_office": {
+        "effects": { "eliteSupport": 45, "militaryLoyalty": 40, "civilianAnger": 25, "usRelation": 60, "abstractness": 12 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "马尼拉街头把你抬进马拉卡南宫。问题不是怎么赢得民主，而是怎么让军营和省长们别把它拆掉。"
+      },
+      "active_skills": [
+        {
+          "id": "people_power_memory",
+          "name": "人民力量光环",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用道德合法性压住部分反对者。",
+          "effects": { "civilianAnger": -10, "eliteSupport": 6, "militaryLoyalty": -4 },
+          "log": "你不是用枪把他们压下去，而是让他们暂时不敢开枪。"
+        },
+        {
+          "id": "restore_constitution",
+          "name": "宪政重启",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "重建制度信誉，争取国际和城市中产支持。",
+          "effects": { "usRelation": 10, "eliteSupport": 8, "abstractness": -2, "civilianAnger": -6 },
+          "log": "纸面规则回来了，但执行它的人还是那批人。"
+        }
+      ]
+    },
+    {
+      "id": "duterte",
+      "name": "罗德里戈·杜特尔特",
+      "title": "达沃强人·禁毒铁拳",
+      "buff_desc": "【街头威慑】你能迅速制造秩序幻觉，但国际压力、警察暴力和地方诸侯会一起发酵。",
+      "theme_color": "#4e2a63",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "eliteSupport": 58, "militaryLoyalty": 58, "civilianAnger": 35, "usRelation": 45, "abstractness": 22 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "你从达沃式强人变成全国总统。现在，整个菲律宾都要接受一套更粗暴也更直接的治理语法。"
+      },
+      "active_skills": [
+        {
+          "id": "drug_war",
+          "name": "禁毒清剿",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用警察和恐惧迅速制造治安效果。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 10, "usRelation": -8, "abstractness": 8 },
+          "log": "尸体和支持率一起上升，这就是你给全国开的处方。"
+        },
+        {
+          "id": "pivot_to_china",
+          "name": "向东转身",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "拿中资和基建项目向华盛顿讨价还价。",
+          "effects": { "treasury": 220, "usRelation": -10, "suRelation": 6, "abstractness": 6 },
+          "log": "群岛外交从来不是选边站，而是把每边都拿来压另一边。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "ph_defense", "name": "法比安·维尔", "title": "戒严军头", "type": "defense", "ability": 8, "loyalty": 7, "abstractness": 5, "desc": "懂得如何让军队先忠于总统，再忠于宪法。" },
+    { "id": "ph_economy", "name": "塞萨尔·维拉纽瓦", "title": "开发 technocrat", "type": "economy", "ability": 7, "loyalty": 5, "abstractness": 4, "desc": "能把群岛港口、工业区和侨汇数据整理成看起来很像奇迹的报表。" },
+    { "id": "ph_foreign", "name": "卡洛斯·罗慕洛二世", "title": "外长门面", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 4, "desc": "擅长在华盛顿、东盟与本地民族主义之间找平衡。"}
+  ],
+  "fixed_events": [
+    {
+      "id": "marcos_wins",
+      "trigger_date": "1965-12",
+      "title": "马科斯上台",
+      "is_historical": true,
+      "description": "费迪南德·马科斯赢得总统职位，菲律宾进入强人化重组期。",
+      "choices": [
+        {
+          "text": "让马拉卡南宫重新发热。",
+          "effects": { "eliteSupport": 10, "militaryLoyalty": 5, "abstractness": 5 },
+          "log": "菲律宾政治的机器声开始变大了。"
+        }
+      ]
+    },
+    {
+      "id": "martial_law_1972",
+      "trigger_date": "1972-9",
+      "title": "戒严令",
+      "is_historical": true,
+      "description": "你宣布戒严，用国家安全把宪法、反对派和媒体一起折叠起来。",
+      "choices": [
+        {
+          "text": "让国家先学会服从。",
+          "effects": { "militaryLoyalty": 15, "civilianAnger": 12, "eliteSupport": 8, "abstractness": 10 },
+          "log": "菲律宾短期更安静了，长期更贵了。"
+        }
+      ]
+    },
+    {
+      "id": "ninoy_assassinated",
+      "trigger_date": "1983-8",
+      "title": "尼诺伊遇刺",
+      "is_historical": true,
+      "description": "阿基诺遇刺让整个政权突然失去道德外衣，街头开始觉得马科斯真有可能倒下。",
+      "choices": [
+        {
+          "text": "越辩解越像有鬼。",
+          "effects": { "eliteSupport": -15, "civilianAnger": 15, "usRelation": -5 },
+          "log": "有些枪声只响一秒，但会在制度里回音很多年。"
+        }
+      ]
+    },
+    {
+      "id": "people_power_1986",
+      "trigger_date": "1986-2",
+      "title": "人民力量革命",
+      "is_historical": true,
+      "description": "马尼拉街头、教会和军方倒戈让马科斯机器当场熄火。",
+      "choices": [
+        {
+          "text": "让科拉松接手残局。",
+          "effects": { "trigger_exit": "resignation", "next_president": "cory_aquino", "civilianAnger": -12, "militaryLoyalty": -8, "eliteSupport": -8 },
+          "log": "一场没有大规模流血的革命，留下了一堆需要慢慢止血的制度伤口。"
+        }
+      ]
+    },
+    {
+      "id": "us_bases_leave",
+      "trigger_date": "1991-9",
+      "title": "美军基地时代退潮",
+      "is_historical": true,
+      "description": "苏比克与克拉克的基地争议走到终点，菲律宾开始重新理解自己和美国的距离。",
+      "choices": [
+        {
+          "text": "群岛不能永远只是租给别人。",
+          "effects": { "usRelation": -10, "eliteSupport": 5, "abstractness": 5 },
+          "log": "后院仍是后院，但主人终于把围栏往前推了一点。"
+        }
+      ]
+    },
+    {
+      "id": "duterte_elected",
+      "trigger_date": "2016-6",
+      "title": "达沃强人赢了",
+      "is_historical": true,
+      "description": "选民决定把地方强人的治理方式升级到全国版。",
+      "choices": [
+        {
+          "text": "让杜特尔特接手群岛。",
+          "effects": { "trigger_exit": "resignation", "next_president": "duterte", "militaryLoyalty": 8, "civilianAnger": 6, "abstractness": 8 },
+          "log": "菲律宾再次证明，民主也能选出一个很会吓人的人。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "ofw_boom",
+      "title": "海外劳工汇款季",
+      "description": "成千上万菲律宾人继续在海外打工，把家庭与国家一起背在肩上。",
+      "conditions": "year >= 1975",
+      "choices": [
+        {
+          "text": "让侨汇继续养这个国家。",
+          "effects": { "treasury": 180, "civilianAnger": -5, "abstractness": 5 },
+          "log": "菲律宾最稳定的产业不是工业，而是向全世界输出会说英语的劳动力。"
+        }
+      ]
+    },
+    {
+      "id": "provincial_dynasties",
+      "title": "省长王朝续费",
+      "description": "地方家族来要预算、道路和警察名额。他们永远是政权最老的股东。",
+      "conditions": "eliteSupport < 70",
+      "choices": [
+        {
+          "text": "喂饱他们，换一季安静。",
+          "effects": { "treasury": -120, "eliteSupport": 12, "civilianAnger": 4 },
+          "log": "菲律宾的问题从来不只是马尼拉，而是全国每个姓氏都想当共和国。"
+        }
+      ]
+    },
+    {
+      "id": "typhoon_response",
+      "title": "台风扫岛",
+      "description": "群岛再次被强台风掠过。基础设施、地方政府和电视镜头一起被迫上线。",
+      "conditions": "year >= 1980",
+      "choices": [
+        {
+          "text": "先救灾，再记账。",
+          "effects": { "treasury": -160, "civilianAnger": 6, "usRelation": 5 },
+          "log": "你在天灾里学会了一件事：菲律宾最强的不是国家，而是国家之外的人。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "martial_law_network",
+      "name": "戒严治理网",
+      "description": "用军方、法令与地方盟友织一张听命于总统的治理网。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 4, "eliteSupport": 3, "civilianAnger": 3 },
+      "require_tag": "戒严遗产",
+      "icon": "📻",
+      "exclusive": true
+    },
+    {
+      "id": "ofw_state",
+      "name": "海外劳工国家",
+      "description": "把劳务输出、汇款和侨务保护做成国家生意。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 95, "civilianAnger": -2, "usRelation": 3 },
+      "require_tag": "海外劳工",
+      "icon": "✈️",
+      "exclusive": true
+    },
+    {
+      "id": "base_bargaining",
+      "name": "基地讨价还价",
+      "description": "把美军存在当成长期合同，不断拿主权和租金互相换。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 80, "usRelation": 6, "abstractness": 4 },
+      "require_tag": "美军后院",
+      "icon": "⚓",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

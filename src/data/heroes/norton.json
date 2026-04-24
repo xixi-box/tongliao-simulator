@@ -1,0 +1,1040 @@
+{
+  "scenario_id": "hero_norton_the_first",
+  "mode": "hero",
+  "hero_name": "约书亚·亚伯拉罕·诺顿",
+  "country_name": "旧金山街头",
+  "birth_year": 1818,
+  "start_year": 1857,
+  "start_month": 1,
+  "title": "从破产商人到美利坚大皇帝",
+  "portrait": "/heroes/norton.jpg",
+  "tags": [
+    "美利坚唯一合法君主",
+    "旧金山团宠",
+    "大起大落"
+  ],
+  "stats_mapping": {
+    "treasury": { "key": "treasury", "name": "皇家私库 (美元)", "icon": "🪙" },
+    "civilianAnger": { "key": "civilianAnger", "name": "市民宠溺度", "icon": "💖", "reverse_color": true },
+    "militaryLoyalty": { "key": "militaryLoyalty", "name": "皇威 (妄想度)", "icon": "👑" },
+    "eliteSupport": { "key": "eliteSupport", "name": "警察通缉度", "icon": "🚓", "reverse_color": false }
+  },
+  "initial_stats": {
+    "treasury": 250000,
+    "civilianAnger": 10,
+    "militaryLoyalty": 0,
+    "eliteSupport": 3,
+    "abstractness": 0,
+    "obsession": {
+      "name": "帝国妄想",
+      "description": "你越认真扮演皇帝，这座城市就越可能跟着你一起入戏。",
+      "current": 0,
+      "max": 160,
+      "stages": [
+        {
+          "id": "probing",
+          "name": "试探期",
+          "min_percent": 0,
+          "description": "你只是个刚从废墟里爬起来的人，还不确定这场表演能走多远。"
+        },
+        {
+          "id": "obsessed",
+          "name": "沉迷期",
+          "min_percent": 25,
+          "description": "你开始享受街头朝圣般的目光，皇帝身份不再只是笑话。",
+          "monthly_effects": {
+            "civilianAnger": 1,
+            "eliteSupport": 1
+          }
+        },
+        {
+          "id": "paranoid",
+          "name": "偏执期",
+          "min_percent": 55,
+          "description": "你已经无法把皇冠摘下来，城市越宠你，警察越把你记在册上。",
+          "monthly_effects": {
+            "civilianAnger": 2,
+            "militaryLoyalty": 1,
+            "eliteSupport": 2
+          }
+        },
+        {
+          "id": "destiny",
+          "name": "宿命期",
+          "min_percent": 85,
+          "description": "你不再扮演皇帝，你就是皇帝。问题只剩这座城愿不愿陪你演到最后。",
+          "monthly_effects": {
+            "civilianAnger": 2,
+            "militaryLoyalty": 2,
+            "eliteSupport": 3,
+            "dangerLevel": 1
+          }
+        }
+      ]
+    }
+  },
+  "life_stages": [
+    {
+      "stage_id": 0,
+      "name": "旧金山富商",
+      "time_scale": "years",
+      "portrait": "/heroes/norton_merchant.jpg",
+      "desc": "你带着巨款来到旧金山淘金热的浪潮中。你做过地产、雪茄和粮食生意，还没有人知道你会把自己活成一部城市传说。"
+    },
+    {
+      "stage_id": 1,
+      "name": "美利坚大皇帝",
+      "time_scale": "months",
+      "portrait": "/heroes/norton_emperor.jpg",
+      "desc": "破产后你的精神世界崩塌又重组。你不再准备重新做人，你准备重新定义国家。"
+    }
+  ],
+  "companions": [
+    {
+      "id": "samuel_clemens",
+      "name": "塞缪尔·克莱门斯",
+      "icon": "✒️",
+      "desc": "未来会被叫作马克·吐温的记者。他不一定信你，但他知道你值得写进报纸。",
+      "monthly_effects": {
+        "civilianAnger": 1
+      }
+    },
+    {
+      "id": "frank_pixley",
+      "name": "弗兰克·M·皮克斯利",
+      "icon": "🗞️",
+      "desc": "嘴毒的编辑兼律师。只要他肯印，你的胡话就会变成第二天的城市谈资。",
+      "monthly_effects": {
+        "civilianAnger": 1,
+        "eliteSupport": 1
+      }
+    },
+    {
+      "id": "isaac_kalloch",
+      "name": "艾萨克·S·卡洛克",
+      "icon": "⛪",
+      "desc": "牧师出身的旧金山市长。你不一定能说服他相信帝国，但你能让他相信街头和平有价。",
+      "monthly_effects": {
+        "militaryLoyalty": 1
+      }
+    }
+  ],
+  "presidents": [
+    {
+      "id": "norton_1",
+      "name": "诺顿一世",
+      "title": "美利坚大皇帝",
+      "active_skills": [
+        {
+          "id": "street_patrol",
+          "name": "巡视皇家领地",
+          "cost_ap": 10,
+          "cooldown": 1,
+          "require_stage": 1,
+          "description": "走上街头，检查有轨电车，并接受臣民的致敬。",
+          "effects": {
+            "civilianAnger": 5,
+            "eliteSupport": 1
+          },
+          "log": "你在街头威严地巡视，路边的店主和车夫纷纷朝你点头致意。"
+        },
+        {
+          "id": "issue_norton_notes",
+          "name": "发行皇家钞票",
+          "cost_ap": 14,
+          "cooldown": 3,
+          "require_stage": 1,
+          "description": "国库空虚？那就让帝国亲手制造货币。只要城市愿意陪你演，这玩意就真能流通。",
+          "effects": {
+            "treasury": 45,
+            "militaryLoyalty": 8,
+            "eliteSupport": 3
+          },
+          "obsession_gain": 6,
+          "log": "几家酒馆和餐馆居然真的收下了你的手绘钞票。"
+        },
+        {
+          "id": "royal_mediation",
+          "name": "以皇帝之名劝架",
+          "cost_ap": 12,
+          "cooldown": 2,
+          "unlock_condition": "obsession >= 25",
+          "description": "你站到冲突中央，用一副完全不容置疑的口气命令双方立刻停手。",
+          "effects": {
+            "civilianAnger": 7,
+            "militaryLoyalty": 4,
+            "eliteSupport": -2
+          },
+          "obsession_gain": 8,
+          "log": "在你那套一本正经的帝王腔里，街头纠纷居然真的暂时停了。"
+        },
+        {
+          "id": "bay_bridge_prophecy",
+          "name": "预言跨海大桥",
+          "cost_ap": 18,
+          "cooldown": 4,
+          "unlock_condition": "obsessionStageIndex >= 2 && has_flag: 'bay_bridge_vision'",
+          "description": "你再次发布敕令， insist 旧金山必须跨过海湾，把疯言疯语说成城市计划。",
+          "effects": {
+            "militaryLoyalty": 12,
+            "civilianAnger": 6,
+            "eliteSupport": 4,
+            "obsession": 10
+          },
+          "log": "你在街角重复念诵大桥和海底隧道，围观者里已经有人开始认真讨论工程路线。"
+        },
+        {
+          "id": "edict_barrage",
+          "name": "报馆连发敕令",
+          "cost_ap": 16,
+          "cooldown": 3,
+          "unlock_condition": "obsession >= 45 && has_companion: 'frank_pixley'",
+          "description": "让皮克斯利连发数条皇帝谕令，把你的存在感硬塞进整座城市的早餐时间。",
+          "effects": {
+            "civilianAnger": 7,
+            "militaryLoyalty": 5,
+            "eliteSupport": 2
+          },
+          "obsession_gain": 7,
+          "log": "报纸一开，整座城都知道皇帝陛下今天又有新话要讲。"
+        },
+        {
+          "id": "imperial_reconciliation",
+          "name": "御前和解仪式",
+          "cost_ap": 15,
+          "cooldown": 3,
+          "unlock_condition": "obsession >= 60 && has_companion: 'isaac_kalloch'",
+          "description": "你把街头矛盾包装成一场帝国仪式，让卡洛克替你把荒诞翻译成秩序。",
+          "effects": {
+            "civilianAnger": 6,
+            "militaryLoyalty": 7,
+            "eliteSupport": -3
+          },
+          "obsession_gain": 8,
+          "log": "在你的排场和卡洛克的话术之间，一场原本会闹大的冲突被生生压成了戏剧。"
+        }
+      ]
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "rice_speculation",
+      "trigger_date": "1858-1",
+      "title": "命运的转折：秘鲁大米",
+      "is_historical": true,
+      "description": "由于中国发生饥荒，大米价格狂飙。你看到了一艘装满秘鲁大米的货船，决定押上全部身家买断它，赌一把垄断市场。",
+      "choices": [
+        {
+          "text": "梭哈，我要吃下整个市场。",
+          "effects": {
+            "treasury": -250000,
+            "obsession": 6
+          },
+          "log": "第二天，无数艘装满大米的船驶入港口，粮价雪崩，银行随即接管了你的一切。"
+        }
+      ]
+    },
+    {
+      "id": "bankruptcy_humiliation",
+      "trigger_date": "1858-4",
+      "title": "破产后的街头",
+      "is_historical": true,
+      "description": "你从体面商人变成了破产者。旧金山照样热闹，只是再也没有人为你留座。",
+      "choices": [
+        {
+          "text": "沉下去，但别承认自己输了。",
+          "effects": {
+            "treasury": -50,
+            "eliteSupport": 3,
+            "obsession": 10
+          },
+          "log": "你开始在街头和码头之间游荡，体面已经碎了，但心里那个声音反而更响。"
+        }
+      ]
+    },
+    {
+      "id": "the_awakening",
+      "trigger_date": "1859-9",
+      "title": "觉醒：美利坚大皇帝",
+      "is_historical": true,
+      "description": "破产后你消失了很久。今天，你身穿旧军装，头戴插着羽毛的礼帽，走进报馆宣布国运已经失序，现在由你来纠正。",
+      "choices": [
+        {
+          "text": "向全美国宣布：朕登基了。",
+          "effects": {
+            "stage_up": true,
+            "militaryLoyalty": 40,
+            "abstractness": 100,
+            "civilianAnger": 20,
+            "obsession": 20,
+            "add_item": {
+              "id": "imperial_proclamation",
+              "name": "登基诏书",
+              "icon": "📜",
+              "type": "document",
+              "desc": "你宣布自己登基时递出去的那张诏书。它不能让联邦承认你，但足够让旧金山记住你。",
+              "passive": {
+                "militaryLoyalty": 1
+              }
+            }
+          },
+          "log": "命运的齿轮开始疯转。你不再准备回到正常生活，你决定改写现实的称呼。"
+        }
+      ]
+    },
+    {
+      "id": "imperial_patrols_begin",
+      "trigger_date": "1861-3",
+      "title": "皇帝巡视开始成了习惯",
+      "is_historical": true,
+      "description": "你开始固定在街头巡视，纠正路牌、训斥酒鬼、查看人行道。最荒唐的是，有些人真的听。",
+      "choices": [
+        {
+          "text": "把整座城市当成我的宫廷走廊。",
+          "effects": {
+            "civilianAnger": 8,
+            "militaryLoyalty": 5,
+            "obsession": 8,
+            "add_item": {
+              "id": "emperor_cane",
+              "name": "皇帝手杖",
+              "icon": "🦯",
+              "type": "regalia",
+              "desc": "一根旧金山街头人人认识的手杖。你握着它时，更像一个真的会下命令的人。",
+              "passive": {
+                "militaryLoyalty": 1
+              }
+            }
+          },
+          "log": "店主和路人开始把你的巡视当成日常景观，荒唐感正在变成城市习惯。"
+        }
+      ]
+    },
+    {
+      "id": "police_salute_order",
+      "trigger_date": "1867-9",
+      "title": "警察开始向皇帝敬礼",
+      "is_historical": true,
+      "description": "一名年轻警察曾把你当疯子抓走，事情闹大后，旧金山警察系统选择了更省事的做法：以后见到诺顿一世，直接敬礼放行。",
+      "choices": [
+        {
+          "text": "很好，帝国终于拿到了一份准官方礼遇。",
+          "effects": {
+            "militaryLoyalty": 14,
+            "eliteSupport": -4,
+            "obsession": 10,
+            "add_item": {
+              "id": "police_salute_order",
+              "name": "警局致歉令",
+              "icon": "🚨",
+              "type": "document",
+              "desc": "一份不算正式承认你的文件，却足够让街头制服们少找你一次麻烦。",
+              "passive": {
+                "eliteSupport": -1
+              }
+            }
+          },
+          "log": "从这一刻起，你在街上不再只是笑谈，而成了某种被默认维持的城市制度。"
+        }
+      ]
+    },
+    {
+      "id": "samuel_clemens_arrives",
+      "trigger_date": "1864-11",
+      "title": "记者看见了皇帝",
+      "is_historical": true,
+      "description": "一个叫塞缪尔·克莱门斯的记者盯着你看了很久。他没笑，只说旧金山需要你这种让现实失焦的人物。",
+      "choices": [
+        {
+          "text": "准许他记录帝国的荣光。",
+          "effects": {
+            "add_companion": "samuel_clemens",
+            "civilianAnger": 10,
+            "obsession": 8
+          },
+          "log": "从这一刻开始，你不再只活在街头，也活进了别人正在写下的城市记忆。"
+        }
+      ]
+    },
+    {
+      "id": "dissolve_congress",
+      "trigger_date": "1869-1",
+      "title": "敕令：解散国会",
+      "is_historical": true,
+      "description": "你公开发布敕令，要求美国国会立即解散，停止党争，并由你亲自修补这个国家的尊严。",
+      "choices": [
+        {
+          "text": "签发诏令，让报纸明天必须登出来。",
+          "effects": {
+            "civilianAnger": 10,
+            "militaryLoyalty": 10,
+            "eliteSupport": 4,
+            "obsession": 12
+          },
+          "log": "没人真的解散国会，但旧金山又多了一份流传很久的皇帝诏书。"
+        }
+      ]
+    },
+    {
+      "id": "bay_bridge_vision",
+      "trigger_date": "1872-8",
+      "title": "跨海大桥的疯想",
+      "is_historical": true,
+      "description": "你要求修建一座连接旧金山和奥克兰的大桥，同时还提到海底隧道。今天听起来像胡话，但这胡话明显比昨天更像计划了。",
+      "choices": [
+        {
+          "text": "发布工程敕令，让未来替我证明。",
+          "effects": {
+            "set_flag": "bay_bridge_vision",
+            "militaryLoyalty": 12,
+            "civilianAnger": 8,
+            "obsession": 12,
+            "add_item": {
+              "id": "bay_bridge_blueprint",
+              "name": "海湾桥梁草图",
+              "icon": "🌉",
+              "type": "plan",
+              "desc": "一卷被折来折去的草图。它本身没法造桥，但能让你每次发言时显得像个真的城市规划者。",
+              "passive": {
+                "civilianAnger": 1
+              }
+            }
+          },
+          "log": "围观者里有些人依旧把你当笑话，但已经有人开始低声讨论路线和费用。"
+        }
+      ]
+    },
+    {
+      "id": "reserved_seat_everywhere",
+      "trigger_date": "1874-6",
+      "title": "剧院和餐馆为皇帝留座",
+      "is_historical": true,
+      "description": "越来越多剧院、饭馆和酒馆默默为你留出固定位置。没人签过文件，但整座城市都默认诺顿一世不能没有座。",
+      "choices": [
+        {
+          "text": "把这当成帝国事实的一部分。",
+          "effects": {
+            "civilianAnger": 10,
+            "treasury": 20,
+            "obsession": 8,
+            "add_item": {
+              "id": "reserved_table_card",
+              "name": "常备座位卡",
+              "icon": "🪑",
+              "type": "token",
+              "desc": "几家店私下给你留位的默契证明。你未必有皇宫，但你确实有固定座位。",
+              "passive": {
+                "civilianAnger": 1
+              }
+            }
+          },
+          "log": "你意识到自己真正统治的不是美国，而是旧金山愿意陪你演下去的那部分公共生活。"
+        }
+      ]
+    },
+    {
+      "id": "frank_pixley_prints_you",
+      "trigger_date": "1877-5",
+      "title": "编辑把帝国印成铅字",
+      "is_historical": true,
+      "description": "弗兰克·M·皮克斯利愿意继续把你的敕令和风闻印进报纸。你的神话第一次获得了稳定扩音器。",
+      "choices": [
+        {
+          "text": "批准，他以后就是帝国的喉舌。",
+          "effects": {
+            "add_companion": "frank_pixley",
+            "civilianAnger": 8,
+            "eliteSupport": 3,
+            "obsession": 8
+          },
+          "log": "只要皮克斯利肯印，你的荒诞就能比昨天多活一天。"
+        }
+      ]
+    },
+    {
+      "id": "anti_chinese_riot_intervention",
+      "trigger_date": "1877-7",
+      "title": "排华骚乱前夜",
+      "is_historical": true,
+      "description": "街头的排华情绪越烧越高，有人准备把骚乱推向华埠。你知道自己管不了国家，但或许还能管住这一条街。",
+      "choices": [
+        {
+          "text": "亲自插进人群中央，下令立刻散开。",
+          "effects": {
+            "civilianAnger": 12,
+            "militaryLoyalty": 10,
+            "eliteSupport": 5,
+            "obsession": 10
+          },
+          "log": "你硬生生站进人群中央，重复念诵主祷文和皇帝命令，骚乱的锋头居然真的钝了下来。"
+        },
+        {
+          "text": "让卡洛克和我一起压场。",
+          "require_companion": "isaac_kalloch",
+          "effects": {
+            "civilianAnger": 10,
+            "militaryLoyalty": 12,
+            "eliteSupport": 2,
+            "obsession": 8
+          },
+          "log": "你的排场配上卡洛克的现实威望，这场本可能变大的乱子被当场摁了下去。"
+        }
+      ]
+    },
+    {
+      "id": "kalloch_acknowledges_you",
+      "trigger_date": "1879-9",
+      "title": "市长也不愿惹怒这位皇帝",
+      "is_historical": true,
+      "description": "艾萨克·S·卡洛克知道你在街头有多受欢迎。与其公开羞辱你，他更愿意把你视作一种城市缓冲器。",
+      "choices": [
+        {
+          "text": "把这位市长也纳入帝国礼仪。",
+          "effects": {
+            "add_companion": "isaac_kalloch",
+            "civilianAnger": 6,
+            "militaryLoyalty": 8,
+            "obsession": 6
+          },
+          "log": "从这一刻起，你不只是市民笑谈，你成了市政人物不得不认真对待的街头存在。"
+        }
+      ]
+    },
+    {
+      "id": "last_winter_patrol",
+      "trigger_date": "1880-1",
+      "title": "最后一次冬日巡视",
+      "is_historical": true,
+      "description": "这是个又冷又湿的夜晚。你照样准备出门巡视帝国，仿佛寒风也该向皇帝缴税。",
+      "choices": [
+        {
+          "text": "披上旧军大衣，继续巡视。",
+          "require": "obsessionProgress >= 85",
+          "effects": {
+            "civilianAnger": 8,
+            "militaryLoyalty": 8,
+            "dangerLevel": 10,
+            "obsession": 10
+          },
+          "log": "你把身体拖进寒夜，整座城市都像在看一个明知会倒下却非走到底的人。"
+        },
+        {
+          "text": "今晚收兵，皇帝也需要喘口气。",
+          "effects": {
+            "civilianAnger": -5,
+            "militaryLoyalty": -4
+          },
+          "log": "你第一次对自己的神话让步。帝国没塌，但你心里清楚，有些机会不会等第二次。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "free_lunch_for_emperor",
+      "title": "臣民请你吃午饭",
+      "description": "一家小餐馆老板说皇帝陛下今天不用掏钱，只要你肯在门口站一会儿替他招揽生意。",
+      "choices": [
+        {
+          "text": "准奏，帝国今天收广告费。",
+          "effects": {
+            "treasury": 18,
+            "civilianAnger": 4,
+            "obsession": 4
+          },
+          "log": "顾客比平时多了不少，老板笑得像真给宫廷供过膳。"
+        },
+        {
+          "text": "朕今天只赐福，不收钱。",
+          "effects": {
+            "civilianAnger": 6,
+            "treasury": -5
+          },
+          "log": "你体面地挥挥手离开，老板反而更愿意逢人便讲今天见过皇帝。"
+        }
+      ]
+    },
+    {
+      "id": "streetcar_inspection",
+      "title": "有轨电车例行抽查",
+      "conditions": "obsessionStageIndex >= 1",
+      "description": "你拦下电车，逐个检查车厢和票务，好像自己真有权力整顿公共交通。",
+      "choices": [
+        {
+          "text": "宣布今天这趟车代表帝国准点运行。",
+          "effects": {
+            "civilianAnger": 5,
+            "militaryLoyalty": 4,
+            "obsession": 5
+          },
+          "log": "乘客们被逗得很开心，而司机居然真的把车开得更规矩了。"
+        }
+      ]
+    },
+    {
+      "id": "mockery_in_saloon",
+      "title": "酒馆里的嘲笑",
+      "conditions": "obsessionStageIndex >= 1",
+      "description": "有人学着你的语气拿你取乐。全场都在看你是继续演下去，还是在这里把传说撕破。",
+      "choices": [
+        {
+          "text": "拿腔拿调地赦免这群无礼之徒。",
+          "effects": {
+            "civilianAnger": 5,
+            "militaryLoyalty": 3,
+            "obsession": 4
+          },
+          "log": "你没有生气，反而把那场嘲笑变成了观众以为自己也参与了的宫廷戏。"
+        },
+        {
+          "text": "拂袖而去，把怒气记在账上。",
+          "effects": {
+            "eliteSupport": 2,
+            "obsession": 6
+          },
+          "log": "你一言不发地离开，表面上体面，心里的帝国却又收紧了一圈。"
+        }
+      ]
+    },
+    {
+      "id": "imperial_scrip_rumor",
+      "title": "皇家钞票的流言",
+      "conditions": "obsessionProgress >= 20",
+      "description": "街头开始传你的私人票据能在几家饭馆和酒馆通用。真的假的，反而已经没那么重要。",
+      "choices": [
+        {
+          "text": "顺势再放出一批钞票。",
+          "effects": {
+            "treasury": 25,
+            "eliteSupport": 3,
+            "obsession": 5
+          },
+          "log": "这些票据不一定值钱，但它们在城里流通这件事本身就是你的胜利。"
+        },
+        {
+          "text": "先收着，等传说自己发酵。",
+          "effects": {
+            "civilianAnger": 3
+          },
+          "log": "你难得克制了一次，传闻因此显得更像半真半假的都市秘辛。"
+        }
+      ]
+    },
+    {
+      "id": "twain_serializes_you",
+      "title": "记者替你添油加醋",
+      "conditions": "companions contains 'samuel_clemens'",
+      "description": "塞缪尔·克莱门斯准备写一段关于你的街头见闻。他问你，是要更像喜剧，还是更像预言。",
+      "choices": [
+        {
+          "text": "写喜剧，但别忘了朕的尊严。",
+          "require_companion": "samuel_clemens",
+          "effects": {
+            "civilianAnger": 6,
+            "obsession": 4
+          },
+          "log": "文章刊出后，笑声并没有伤到你，反而把更多路人带到了你的脚边。"
+        },
+        {
+          "text": "写预言，让他们知道我不是玩笑。",
+          "require_companion": "samuel_clemens",
+          "effects": {
+            "militaryLoyalty": 6,
+            "eliteSupport": 2,
+            "obsession": 7
+          },
+          "log": "文风一转，城市里开始有人认真讨论你那些最像疯话的命令。"
+        }
+      ]
+    },
+    {
+      "id": "pixley_front_page",
+      "title": "编辑给了你头版角落",
+      "conditions": "companions contains 'frank_pixley'",
+      "description": "皮克斯利问你要不要把最新敕令压上版面。版面不大，但足够让更多人第二天早上看到。",
+      "choices": [
+        {
+          "text": "刊，越像真的越好。",
+          "require_companion": "frank_pixley",
+          "effects": {
+            "civilianAnger": 5,
+            "eliteSupport": 2,
+            "obsession": 5
+          },
+          "log": "一张报纸无法给你法律地位，却能继续喂养城市对你的好奇。"
+        }
+      ]
+    },
+    {
+      "id": "clergy_quarrel",
+      "title": "两派教众吵成一团",
+      "conditions": "obsessionStageIndex >= 1",
+      "description": "教堂门口两派争执越闹越大。你知道自己说一句话可能只是胡闹，也可能真的把局面压住。",
+      "choices": [
+        {
+          "text": "亲自下令停战。",
+          "effects": {
+            "civilianAnger": 5,
+            "militaryLoyalty": 4,
+            "eliteSupport": -1,
+            "obsession": 6
+          },
+          "log": "你靠气势强行抢走了所有人的注意力，冲突因此降温。"
+        },
+        {
+          "text": "让卡洛克替朕说人话。",
+          "require_companion": "isaac_kalloch",
+          "effects": {
+            "civilianAnger": 4,
+            "militaryLoyalty": 6,
+            "obsession": 4
+          },
+          "log": "卡洛克接住了你的气势，把一场街头闹剧处理成了一次像样的调停。"
+        }
+      ]
+    },
+    {
+      "id": "bridge_sidewalk_lecture",
+      "title": "又开始讲你的海湾大桥",
+      "conditions": "flags.bay_bridge_vision == true",
+      "description": "你摊开那卷草图，对着一群半懂不懂的听众讲桥、讲隧道、讲未来的旧金山。",
+      "choices": [
+        {
+          "text": "拿草图当帝国证据。",
+          "require_item": "bay_bridge_blueprint",
+          "effects": {
+            "militaryLoyalty": 8,
+            "civilianAnger": 4,
+            "obsession": 7
+          },
+          "log": "有些人依旧只是围观，但也有人第一次觉得这疯话或许不全是疯话。"
+        },
+        {
+          "text": "今天先不展开，让神谕继续发酵。",
+          "effects": {
+            "civilianAnger": 2
+          },
+          "log": "你故意收住了嘴，结果围观者反而替你补全了剩下的故事。"
+        }
+      ]
+    },
+    {
+      "id": "police_questioning",
+      "title": "便衣警察来盘问你",
+      "conditions": "eliteSupport >= 18",
+      "description": "两个便衣把你堵在街口，问你最近散发的钞票和敕令到底想干什么。",
+      "choices": [
+        {
+          "text": "拄着手杖，命令他们向皇帝立正。",
+          "require_item": "emperor_cane",
+          "effects": {
+            "militaryLoyalty": 6,
+            "eliteSupport": -3,
+            "obsession": 5
+          },
+          "log": "你把场面硬顶了回去，连便衣都不想在街头继续跟你纠缠。"
+        },
+        {
+          "text": "让皮克斯利明天在报上替我说话。",
+          "require_companion": "frank_pixley",
+          "effects": {
+            "civilianAnger": 4,
+            "eliteSupport": -2
+          },
+          "log": "你没有当场赢，但你把这场盘问变成了第二天更体面的舆论战。"
+        },
+        {
+          "text": "今天先撤，别跟制服硬碰。",
+          "effects": {
+            "eliteSupport": 1,
+            "militaryLoyalty": -3
+          },
+          "log": "你识相地后退了一步，但那一步也让帝王气势漏了些风。"
+        }
+      ]
+    },
+    {
+      "id": "citizens_blanket",
+      "title": "市民送来一条旧毯子",
+      "description": "夜里降温，有人把一条洗得发白的毯子塞到你手里，说皇帝也别冻死在街上。",
+      "choices": [
+        {
+          "text": "收下，这是民意。",
+          "effects": {
+            "civilianAnger": 5,
+            "obsession": 3,
+            "add_item": {
+              "id": "wool_blanket",
+              "name": "旧羊毛毯",
+              "icon": "🧣",
+              "type": "gear",
+              "desc": "不是皇冠也不是勋章，只是一条能证明这座城真的有人心疼你的毯子。",
+              "passive": {
+                "militaryLoyalty": 1
+              }
+            }
+          },
+          "log": "这东西不体面，却比任何空头头衔都更像真正的支持。"
+        }
+      ]
+    },
+    {
+      "id": "royal_autograph",
+      "title": "有人求你签名",
+      "conditions": "obsessionProgress >= 40",
+      "description": "一个年轻人拿出纸片，请你写下皇帝手谕。他说这东西将来一定会值钱。",
+      "choices": [
+        {
+          "text": "签，让未来自己来抬价。",
+          "effects": {
+            "treasury": 15,
+            "civilianAnger": 5,
+            "obsession": 4
+          },
+          "log": "你随手签下名字，围观者里有人忽然意识到这场戏已经演了很多年。"
+        }
+      ]
+    },
+    {
+      "id": "winter_fever",
+      "title": "寒夜让你发烧",
+      "conditions": "obsessionStageIndex >= 2",
+      "description": "最近你在外头待得太久，寒风开始从骨头里追债。帝国还在，但身体先开口了。",
+      "choices": [
+        {
+          "text": "撑着，皇帝不能躺。",
+          "effects": {
+            "dangerLevel": 8,
+            "obsession": 6
+          },
+          "log": "你嘴上说撑得住，脚步却已经不像从前那么稳了。"
+        },
+        {
+          "text": "裹紧毯子，少走一晚。",
+          "require_item": "wool_blanket",
+          "effects": {
+            "dangerLevel": -4,
+            "militaryLoyalty": -2
+          },
+          "log": "你保住了体温，但也错过了一晚能继续巩固街头神话的机会。"
+        }
+      ]
+    },
+    {
+      "id": "hotelier_credit",
+      "title": "旅馆老板给你赊了一晚",
+      "description": "一家小旅馆老板看你实在太冷，愿意先记账让皇帝睡一晚。他只要求你明天别忘了在街上夸他店里干净。",
+      "choices": [
+        {
+          "text": "准许赊账，帝国记你一次功。",
+          "effects": {
+            "treasury": -8,
+            "civilianAnger": 5,
+            "dangerLevel": -3
+          },
+          "log": "你总算在屋里过了一夜，第二天走出门时反而更像一个还撑得住场面的皇帝。"
+        },
+        {
+          "text": "不住，我要把冷风也当成帝国礼仪的一部分。",
+          "effects": {
+            "militaryLoyalty": 4,
+            "dangerLevel": 4,
+            "obsession": 5
+          },
+          "log": "你拒绝了暖和和体面之间最现实的一种妥协。"
+        }
+      ]
+    },
+    {
+      "id": "dockside_argument",
+      "title": "码头工和商贩顶起来了",
+      "conditions": "obsessionProgress >= 30",
+      "description": "码头边因为卸货顺序又吵翻了天。所有人都认出你来了，他们想看看皇帝今天能不能真把事情摆平。",
+      "choices": [
+        {
+          "text": "敲杖定次序，谁不服谁就算蔑视皇权。",
+          "require_item": "emperor_cane",
+          "effects": {
+            "civilianAnger": 5,
+            "militaryLoyalty": 5,
+            "obsession": 5
+          },
+          "log": "在一个根本没有法律效力的姿态里，你居然真把次序排了出来。"
+        },
+        {
+          "text": "让他们先请皇帝吃饭再说。",
+          "effects": {
+            "treasury": 12,
+            "civilianAnger": 3
+          },
+          "log": "争吵没完全平，但你至少把午饭问题先解决了。"
+        }
+      ]
+    },
+    {
+      "id": "charity_ball_invite",
+      "title": "慈善舞会的邀请函",
+      "conditions": "obsessionStageIndex >= 1",
+      "description": "有人半认真半玩笑地邀请你去慈善舞会露面。你知道自己一旦到场，所有人都会比平时更盯着你看。",
+      "choices": [
+        {
+          "text": "去，让上流社会也见识皇帝礼数。",
+          "effects": {
+            "civilianAnger": 6,
+            "eliteSupport": 3,
+            "obsession": 4
+          },
+          "log": "你像天生该在那种场合出现一样走了进去，尴尬全留给了别人。"
+        },
+        {
+          "text": "让皮克斯利先替我放风。",
+          "require_companion": "frank_pixley",
+          "effects": {
+            "civilianAnger": 5,
+            "eliteSupport": 1,
+            "obsession": 3
+          },
+          "log": "等报上先把气氛垫好后，你的出现就更像预告片之后的正片。"
+        }
+      ]
+    },
+    {
+      "id": "children_salute",
+      "title": "孩子们在街口喊陛下万岁",
+      "description": "几个孩子学着大人的样子向你敬礼，嘴里高喊皇帝陛下万岁，旁边的父母一边笑一边看你怎么接。",
+      "choices": [
+        {
+          "text": "赐他们铜板，让他们记住今天。",
+          "effects": {
+            "treasury": -6,
+            "civilianAnger": 6,
+            "obsession": 3
+          },
+          "log": "你给出去的钱不多，但换回来的是一种会在街坊间流传很久的温情。"
+        },
+        {
+          "text": "庄严赐福，不花钱也得有帝王气。",
+          "effects": {
+            "militaryLoyalty": 4,
+            "civilianAnger": 4
+          },
+          "log": "孩子们没拿到钱，但他们会把今天的场景讲得比真的还真。"
+        }
+      ]
+    },
+    {
+      "id": "federal_mockery_reaches_city",
+      "title": "东海岸报纸开始嘲你",
+      "conditions": "obsessionStageIndex >= 2",
+      "description": "远在东海岸的报纸开始拿你当旧金山特产写段子。它们并不认识你，但你知道这种嘲笑迟早会传回来。",
+      "choices": [
+        {
+          "text": "随它去，至少他们得提朕名字。",
+          "effects": {
+            "civilianAnger": 4,
+            "obsession": 4
+          },
+          "log": "你决定把远方的嘲笑也算成一种版图扩张。"
+        },
+        {
+          "text": "命皮克斯利在本地反击。",
+          "require_companion": "frank_pixley",
+          "effects": {
+            "eliteSupport": -2,
+            "civilianAnger": 5,
+            "obsession": 5
+          },
+          "log": "本地报纸很快回敬了一套更刻薄的文字，而你则稳稳站在风暴中心。"
+        }
+      ]
+    },
+    {
+      "id": "night_shelter_debate",
+      "title": "今夜到底睡屋里还是街上",
+      "conditions": "obsessionProgress >= 35",
+      "description": "你站在一个能避雨的屋檐下，心里却在衡量：今晚该保身体，还是保帝王风骨。",
+      "choices": [
+        {
+          "text": "睡屋里，明天还要继续演。",
+          "effects": {
+            "dangerLevel": -5,
+            "militaryLoyalty": -2
+          },
+          "log": "你留住了体力，但也清楚地感觉到那股让人敬畏的劲儿松了一点。"
+        },
+        {
+          "text": "睡街上，故事本来就该长在石板路上。",
+          "effects": {
+            "dangerLevel": 5,
+            "civilianAnger": 5,
+            "obsession": 5
+          },
+          "log": "你选择把自己的肉身继续扔给街头，像是在跟城市签一份更深的契约。"
+        }
+      ]
+    },
+    {
+      "id": "bridge_backer_whispers",
+      "title": "终于有人认真问你桥怎么修",
+      "conditions": "flags.bay_bridge_vision == true && obsessionStageIndex >= 2",
+      "description": "一个穿得像工程师的人站在你面前，第一次不是为了取笑，而是认真问你桥到底想怎么修。",
+      "choices": [
+        {
+          "text": "把草图摊开，像真的总工程师一样讲。",
+          "require_item": "bay_bridge_blueprint",
+          "effects": {
+            "militaryLoyalty": 9,
+            "civilianAnger": 4,
+            "obsession": 6
+          },
+          "log": "那人未必真信你，但他开始把你的胡话当作某种超前的城市想象。"
+        },
+        {
+          "text": "先记下他的名字，帝国日后再征用。",
+          "effects": {
+            "civilianAnger": 3,
+            "treasury": 6
+          },
+          "log": "你没有急着表演，反而让这次短暂交谈更像一次真正的筹备。"
+        }
+      ]
+    },
+    {
+      "id": "uniform_button_trade",
+      "title": "有人想卖你一颗旧军装铜扣",
+      "description": "一个小贩掏出一颗旧军装铜扣，说这东西别的不值钱，但别在你衣服上就够像回事。",
+      "choices": [
+        {
+          "text": "买，皇帝也得讲究行头。",
+          "effects": {
+            "treasury": -10,
+            "militaryLoyalty": 4,
+            "add_item": {
+              "id": "imperial_button",
+              "name": "军装铜扣",
+              "icon": "🟡",
+              "type": "regalia",
+              "desc": "一颗不起眼的旧铜扣，却能让你的旧军装比昨天多一点真正的威严。",
+              "passive": {
+                "militaryLoyalty": 1
+              }
+            }
+          },
+          "log": "你把它别上衣领的那一刻，整个人立刻更像那种不容置疑的街头皇帝。"
+        },
+        {
+          "text": "不买，帝国威严不靠这点小零件。",
+          "effects": {
+            "obsession": 2
+          },
+          "log": "你嘴上说得漂亮，但心里还是记住了那颗铜扣没买。"
+        }
+      ]
+    }
+  ],
+  "legendary_ending": {
+    "title": "城市承认了它自己的幻想",
+    "description": "你没有赢得联邦，没有征服华盛顿，也没有真的拥有军队。但你让一座城市在几十年里持续陪你认真扮演皇帝。",
+    "epilogue": "很多人后来会说你是疯子，也会有人说你是旧金山最温柔的政治寓言。真正重要的是，你把一个破产者的废墟，硬生生活成了别人愿意转述的神话。"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "scenario_id": "burkina_faso_revolution_and_coups",
+  "country_name": "布基纳法索",
+  "title": "革命禁欲与政变惯性",
+  "description": "从桑卡拉的禁欲革命到孔波雷的长期统治，再到民变后重回不稳，布基纳法索一直在廉洁理想与现实军营之间摆动。",
+  "start_year": 1983,
+  "start_month": 8,
+  "tags": ["革命禁欲", "西非陆锁", "棉花财政", "政变惯性", "青年军官"],
+  "map_area_name": "Burkina Faso",
+  "map_coords": [-1.5616, 12.2383],
+  "iso_code": "bf",
+  "initial_stats": {
+    "treasury": 700,
+    "swissBank": 50,
+    "militaryLoyalty": 58,
+    "eliteSupport": 35,
+    "civilianAnger": 42,
+    "usRelation": 20,
+    "suRelation": 18,
+    "abstractness": 16
+  },
+  "presidents": [
+    {
+      "id": "sankara",
+      "name": "托马斯·桑卡拉",
+      "title": "非洲切·革命禁欲者",
+      "buff_desc": "【清贫动员】你能把国家短时间拧成一台高理想机器，但你得罪人的速度和你改革的速度一样快。",
+      "theme_color": "#9a2f1f",
+      "next_president_id": "compaore",
+      "on_take_office": {
+        "effects": { "treasury": 700, "militaryLoyalty": 58, "eliteSupport": 35, "civilianAnger": 42 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "桑卡拉夺权成功，国家准备从上到下重新做人，先从干部不开奔驰开始。"
+      },
+      "active_skills": [
+        {
+          "id": "officials_on_bicycles",
+          "name": "官员骑自行车",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用领导人清贫示范压缩腐败空间。",
+          "effects": { "civilianAnger": -10, "eliteSupport": -6, "abstractness": 6 },
+          "log": "你让干部学会了节俭，也让很多人学会了记恨。"
+        },
+        {
+          "id": "mass_vaccination",
+          "name": "全民接种",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用高动员方式做真正有用的国家建设。",
+          "effects": { "civilianAnger": -12, "eliteSupport": 6, "treasury": -80 },
+          "log": "革命第一次在村庄里表现成针头、药箱和活下去。"
+        }
+      ]
+    },
+    {
+      "id": "compaore",
+      "name": "布莱斯·孔波雷",
+      "title": "微笑长跑者",
+      "buff_desc": "【长期稳定术】你比桑卡拉更会活，也更会做交易，但国家会在稳定表象下重新长出旧毛病。",
+      "theme_color": "#6b4a1b",
+      "next_president_id": "kabore",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 62, "eliteSupport": 50, "civilianAnger": 30, "abstractness": 12, "usRelation": 35 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "孔波雷终结了桑卡拉，也终结了那种过于锋利的革命节奏。国家会活得更久，但也会更圆滑。"
+      },
+      "active_skills": [
+        {
+          "id": "regional_mediator",
+          "name": "区域调停人",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把自己包装成西非事务不可缺少的调停者。",
+          "effects": { "usRelation": 8, "treasury": 120, "eliteSupport": 4 },
+          "log": "你未必最公正，但一定要让别人觉得没你不行。"
+        },
+        {
+          "id": "presidential_majority",
+          "name": "总统多数派",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "靠人事和资源把执政联盟持续拧在一起。",
+          "effects": { "eliteSupport": 12, "militaryLoyalty": 6, "treasury": -70 },
+          "log": "长期执政的秘诀很少神秘，通常只是长期分账。"
+        }
+      ]
+    },
+    {
+      "id": "kabore",
+      "name": "罗克·马克·卡博雷",
+      "title": "民选修补匠",
+      "buff_desc": "【民变后续】你接手的是民众赶走旧强人后的共和国，但政变惯性和安全危机会逼着你天天修补。",
+      "theme_color": "#24566c",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 42, "eliteSupport": 45, "civilianAnger": 25, "usRelation": 40, "abstractness": 10 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "街头把孔波雷请下台，民选共和国重新开始。但布基纳法索的军营从来没有真正离开政治。"
+      },
+      "active_skills": [
+        {
+          "id": "civilian_repair",
+          "name": "民政修补",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用地方服务和行政修复革命后裂口。",
+          "effects": { "civilianAnger": -8, "eliteSupport": 6, "treasury": -60 },
+          "log": "一个摆脱强人的国家，往往最先需要的是枯燥但可靠的行政。"
+        },
+        {
+          "id": "security_sector_help",
+          "name": "安全援助请求",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "向外部伙伴要装备、训练和反恐支持。",
+          "effects": { "treasury": 140, "militaryLoyalty": 8, "usRelation": 8 },
+          "log": "布基纳法索再一次发现，安全问题会把一切理想都往后排。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "bf_defense", "name": "吉尔贝·迪恩德雷", "title": "特种团老兵", "type": "defense", "ability": 7, "loyalty": 4, "abstractness": 5, "desc": "很能干，也很像下一次政变的预告片。" },
+    { "id": "bf_economy", "name": "阿黛勒·博博", "title": "棉花财政官", "type": "economy", "ability": 7, "loyalty": 6, "abstractness": 4, "desc": "懂得陆锁国家该怎样从棉花和转口里刮出收入。" },
+    { "id": "bf_foreign", "name": "苏莱曼·瓦加", "title": "西非斡旋者", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "擅长在西非各路政权间周旋。"}
+  ],
+  "fixed_events": [
+    {
+      "id": "sankara_1983",
+      "trigger_date": "1983-8",
+      "title": "革命青年军官上台",
+      "is_historical": true,
+      "description": "桑卡拉和盟友夺权成功，国家准备被重新命名、重新教育、重新节俭。",
+      "choices": [
+        {
+          "text": "让革命先从总统府开始。",
+          "effects": { "civilianAnger": -6, "eliteSupport": -4, "abstractness": 6 },
+          "log": "布基纳法索的革命，最开始真的像是在认真做减法。"
+        }
+      ]
+    },
+    {
+      "id": "rename_1984",
+      "trigger_date": "1984-8",
+      "title": "改名布基纳法索",
+      "is_historical": true,
+      "description": "上沃尔特改名为布基纳法索，国家试图把新人格直接写进名字里。",
+      "choices": [
+        {
+          "text": "让名字先变，命运再追。",
+          "effects": { "eliteSupport": 6, "abstractness": 8, "civilianAnger": -4 },
+          "log": "名字变得更有尊严，现实还得慢慢追上。"
+        }
+      ]
+    },
+    {
+      "id": "compaore_coup_1987",
+      "trigger_date": "1987-10",
+      "title": "朋友开枪了",
+      "is_historical": true,
+      "description": "孔波雷推翻并杀害桑卡拉，革命被按下暂停键。",
+      "choices": [
+        {
+          "text": "让更会活的人留下。",
+          "effects": { "trigger_exit": "coup", "next_president": "compaore", "militaryLoyalty": 10, "eliteSupport": 8, "civilianAnger": 10 },
+          "log": "革命理想死得很快，国家惯性活得很久。"
+        }
+      ]
+    },
+    {
+      "id": "popular_uprising_2014",
+      "trigger_date": "2014-10",
+      "title": "街头赶人",
+      "is_historical": true,
+      "description": "孔波雷试图延长执政寿命，街头直接把他赶下台。",
+      "choices": [
+        {
+          "text": "这次轮到街头裁决。",
+          "effects": { "eliteSupport": -10, "civilianAnger": -8, "militaryLoyalty": -8, "abstractness": 6 },
+          "log": "布基纳法索提醒所有强人：待太久也会变成问题本身。"
+        }
+      ]
+    },
+    {
+      "id": "kabore_elected_2015",
+      "trigger_date": "2015-11",
+      "title": "民选修补阶段",
+      "is_historical": true,
+      "description": "卡博雷当选，总统府重新回到投票程序里。",
+      "choices": [
+        {
+          "text": "让民选政府来擦地板。",
+          "effects": { "trigger_exit": "resignation", "next_president": "kabore", "civilianAnger": -6, "usRelation": 6, "eliteSupport": 4 },
+          "log": "民变成功后最难的部分，通常才刚开始。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "cotton_price_drop",
+      "title": "棉花价跌了",
+      "description": "陆锁国家最怕的事之一，就是出口品价格突然转脸。",
+      "conditions": "treasury < 900",
+      "choices": [
+        {
+          "text": "再压一次预算。",
+          "effects": { "treasury": -80, "civilianAnger": 6, "eliteSupport": -2 },
+          "log": "布基纳法索没有金融创新，只有更薄的财政。"
+        }
+      ]
+    },
+    {
+      "id": "revolutionary_cleanliness",
+      "title": "清洁城市日",
+      "description": "官员和学生被拉上街做义务劳动，革命再次以整洁和口号的形式出现。",
+      "conditions": "year <= 1987",
+      "choices": [
+        {
+          "text": "让理想先体现在街道上。",
+          "effects": { "civilianAnger": -6, "abstractness": 6, "eliteSupport": -2 },
+          "log": "布基纳法索最迷人的时刻，往往带着一点过度相信人的气味。"
+        }
+      ]
+    },
+    {
+      "id": "garrison_murmur_bf",
+      "title": "军营嘀咕",
+      "description": "首都军营里又有人开始计算自己是不是也能替国家做决定。",
+      "conditions": "militaryLoyalty < 50",
+      "choices": [
+        {
+          "text": "先加津贴，再查名单。",
+          "effects": { "treasury": -90, "militaryLoyalty": 8, "abstractness": 5 },
+          "log": "西非国家的稳定，很多时候只差一次发薪。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "austerity_revolution",
+      "name": "革命式清贫",
+      "description": "用领导干部节俭和群众动员压低国家运行成本。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 70, "civilianAnger": -3, "eliteSupport": -3 },
+      "require_tag": "革命禁欲",
+      "icon": "🚲",
+      "exclusive": true
+    },
+    {
+      "id": "cotton_republic",
+      "name": "棉花共和国",
+      "description": "让棉花出口继续担起这个陆锁国家最朴素的财政现实。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 90, "eliteSupport": 4, "abstractness": 3 },
+      "require_tag": "棉花财政",
+      "icon": "🧵",
+      "exclusive": true
+    },
+    {
+      "id": "young_officers_state",
+      "name": "青年军官共和国",
+      "description": "默认国家更新仍将首先来自军营而不是议会。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 2, "abstractness": 4 },
+      "require_tag": "青年军官",
+      "icon": "🎖️",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

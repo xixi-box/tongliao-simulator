@@ -1,0 +1,253 @@
+{
+  "scenario_id": "liechtenstein_princely_shell",
+  "country_name": "列支敦士登公国",
+  "title": "阿尔卑斯家族办公室",
+  "description": "从小公国到高净值避风港，列支敦士登靠王室、银行和低调税制把自己经营成一台极小而极稳的财富机器。",
+  "start_year": 1921,
+  "start_month": 10,
+  "tags": ["微型国家", "王室理财", "银行低调", "阿尔卑斯壳公司", "欧陆缓冲"],
+  "map_area_name": "Liechtenstein",
+  "map_coords": [9.5554, 47.166],
+  "iso_code": "li",
+  "initial_stats": {
+    "treasury": 1400,
+    "swissBank": 220,
+    "militaryLoyalty": 40,
+    "eliteSupport": 75,
+    "civilianAnger": 12,
+    "usRelation": 55,
+    "suRelation": 10,
+    "abstractness": 10
+  },
+  "presidents": [
+    {
+      "id": "franz_josef_ii",
+      "name": "弗朗茨·约瑟夫二世",
+      "title": "住在国内的亲王",
+      "buff_desc": "【王室驻场】你把王室真正放回瓦杜兹，低调、保守、会算账。",
+      "theme_color": "#1f4a6d",
+      "next_president_id": "hans_adam_ii",
+      "on_take_office": {
+        "effects": { "treasury": 1400, "eliteSupport": 75, "civilianAnger": 12, "usRelation": 55 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "亲王决定长期住在国内。列支敦士登从抽象封建遗存，开始变成真正会自我经营的小型国家。"
+      },
+      "active_skills": [
+        {
+          "id": "princely_mediation",
+          "name": "亲王调停",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用王室权威快速平息国内分歧。",
+          "effects": { "eliteSupport": 10, "civilianAnger": -6, "abstractness": 3 },
+          "log": "在这个国家，很多争议只要亲王出面，就能暂时像没发生过。"
+        },
+        {
+          "id": "rhein_customs",
+          "name": "莱茵口岸结算",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "和周边经济体重新核算关税和金融分工。",
+          "effects": { "treasury": 180, "usRelation": 4, "eliteSupport": 4 },
+          "log": "列支敦士登再次证明，小国能活得好，靠的不是体量，而是边界两边都算得清。"
+        }
+      ]
+    },
+    {
+      "id": "hans_adam_ii",
+      "name": "汉斯-亚当二世",
+      "title": "主权企业家亲王",
+      "buff_desc": "【君主公司化】你把国家当家族办公室升级版来经营，金融、税制和主权工具会更像业务组合。",
+      "theme_color": "#6a4c1f",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 1600, "swissBank": 260, "eliteSupport": 80, "civilianAnger": 10, "abstractness": 14 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "新亲王上台后，列支敦士登的国家经营风格更像一间极度克制、极度赚钱的家族企业。"
+      },
+      "active_skills": [
+        {
+          "id": "foundation_network",
+          "name": "基金会网络",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "扩大基金会、信托和壳公司服务。",
+          "effects": { "treasury": 140, "swissBank": 80, "abstractness": 6 },
+          "log": "世界各地的财富再次找到阿尔卑斯山脚这一处安静的法律容器。"
+        },
+        {
+          "id": "referendum_pressure",
+          "name": "公投施压",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用直接民主给谈判对象和国内派系加压。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -4, "abstractness": 5 },
+          "log": "在列支敦士登，公投不是情绪出口，而是精致的权力工具。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "li_defense", "name": "阿尔诺·瓦杜兹", "title": "宫廷总管", "type": "defense", "ability": 5, "loyalty": 9, "abstractness": 4, "desc": "没有真正军队，但很会处理王室与国内秩序。" },
+    { "id": "li_economy", "name": "马丁·特雷森", "title": "基金法专家", "type": "economy", "ability": 8, "loyalty": 7, "abstractness": 4, "desc": "知道怎么把法律条文写成利润来源。" },
+    { "id": "li_foreign", "name": "艾琳·沙恩", "title": "欧陆联络官", "type": "foreign", "ability": 7, "loyalty": 7, "abstractness": 5, "desc": "擅长让周边大国把你当成无害但有用的小国。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "constitution_1921",
+      "trigger_date": "1921-10",
+      "title": "1921年宪法",
+      "is_historical": true,
+      "description": "列支敦士登通过现代宪法，小公国开始拥有更稳定的制度骨架。",
+      "choices": [
+        {
+          "text": "让封建残影长成现代君主制。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -4, "abstractness": 3 },
+          "log": "王室保住了地位，国家也得到了可长期经营的形式。"
+        }
+      ]
+    },
+    {
+      "id": "customs_union",
+      "trigger_date": "1924-1",
+      "title": "与瑞士关税同盟",
+      "is_historical": true,
+      "description": "列支敦士登把经济命脉更多接到瑞士体系上。",
+      "choices": [
+        {
+          "text": "靠近更稳的邻居。",
+          "effects": { "treasury": 180, "usRelation": 5, "eliteSupport": 5 },
+          "log": "这个国家再次证明，小国有时最好的工业政策就是找对大腿。"
+        }
+      ]
+    },
+    {
+      "id": "franz_moves_in",
+      "trigger_date": "1938-3",
+      "title": "亲王常驻国内",
+      "is_historical": true,
+      "description": "亲王决定长期居住在列支敦士登国内，政治象征意义远大于地图大小。",
+      "choices": [
+        {
+          "text": "让王室真的住进国家。",
+          "effects": { "eliteSupport": 10, "civilianAnger": -4, "abstractness": 4 },
+          "log": "列支敦士登不再只是王室名下的地理概念。"
+        }
+      ]
+    },
+    {
+      "id": "tax_pressure_2008",
+      "trigger_date": "2008-2",
+      "title": "避税天堂被盯上",
+      "is_historical": true,
+      "description": "国际社会开始集中盯防保密金融和避税结构，小公国的低调赚钱方式受到审视。",
+      "choices": [
+        {
+          "text": "先做有限透明，保住大盘。",
+          "effects": { "treasury": -120, "usRelation": 8, "abstractness": 6 },
+          "log": "列支敦士登不是放弃生意，只是把生意做得更像合规。"
+        }
+      ]
+    },
+    {
+      "id": "monarchy_referendum_2003",
+      "trigger_date": "2003-3",
+      "title": "亲王权力公投",
+      "is_historical": true,
+      "description": "列支敦士登用公投确认了一个很本地也很奇怪的现实: 直接民主和强王室可以一起加强。",
+      "choices": [
+        {
+          "text": "让小国继续认真搞自己的混合制度。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -3, "abstractness": 6 },
+          "log": "别的国家拿公投削王权，列支敦士登选择拿公投加王权。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "art_storage_vault",
+      "title": "地下艺术金库",
+      "description": "更多家族希望把艺术品、财富证明和法律壳一起塞进阿尔卑斯山脚。",
+      "conditions": "treasury > 1200",
+      "choices": [
+        {
+          "text": "欢迎高净值沉默资产。",
+          "effects": { "treasury": 150, "swissBank": 70, "abstractness": 5 },
+          "log": "在列支敦士登，沉默本身就是高端服务。"
+        }
+      ]
+    },
+    {
+      "id": "microstate_referendum",
+      "title": "小国大公投",
+      "description": "人口不多，但谁都很认真。一个全国公投足以让外界看见你们并不只是银行牌照集合体。",
+      "conditions": "eliteSupport < 85",
+      "choices": [
+        {
+          "text": "让全国再投一次。",
+          "effects": { "eliteSupport": 6, "civilianAnger": -4, "abstractness": 4 },
+          "log": "这个小国依旧很认真地把自己当国家。"
+        }
+      ]
+    },
+    {
+      "id": "compliance_upgrade",
+      "title": "合规包装升级",
+      "description": "国际压力上来后，你把保密金融重新包装成高端、合法、低调的财富管理服务。",
+      "conditions": "swissBank > 180",
+      "choices": [
+        {
+          "text": "改招牌，不改生意。",
+          "effects": { "treasury": 120, "usRelation": 4, "abstractness": 5 },
+          "log": "列支敦士登并没有结束财富服务，它只是更会给财富服务起名字了。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "foundation_state",
+      "name": "基金会国家",
+      "description": "把基金会、信托和法律结构变成核心经济支柱。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 95, "swissBank": 30, "abstractness": 4 },
+      "require_tag": "阿尔卑斯壳公司",
+      "icon": "🏦",
+      "exclusive": true
+    },
+    {
+      "id": "princely_constitutionalism",
+      "name": "王室宪制平衡",
+      "description": "维持强王室与直接民主并存的奇特平衡。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 6, "civilianAnger": -3, "abstractness": 3 },
+      "require_tag": "王室理财",
+      "icon": "👑",
+      "exclusive": true
+    },
+    {
+      "id": "silent_banking",
+      "name": "安静银行业",
+      "description": "不求喧哗，只求资产一直流入。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 80, "usRelation": 2, "abstractness": 4 },
+      "require_tag": "银行低调",
+      "icon": "💼",
+      "exclusive": true
+    },
+    {
+      "id": "sovereign_family_office",
+      "name": "主权家族办公室",
+      "description": "把亲王、基金法、低税和政治稳定整合成一套只属于这个小国的国家产品。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 85, "swissBank": 35, "eliteSupport": 2 },
+      "require_tag": "微型国家",
+      "icon": "🏔️",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

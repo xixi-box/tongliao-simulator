@@ -1,0 +1,375 @@
+{
+  "scenario_id": "french_guiana_space_and_jungle",
+  "country_name": "法属圭亚那",
+  "title": "欧洲火箭发射场的热带外壳",
+  "description": "地理上在南美，制度上在法国，财政上吃欧盟，想象上又常被当成殖民残片。火箭、雨林、非法采金和高补贴，共同构成这个剧本的奇异稳定。",
+  "start_year": 1946,
+  "start_month": 3,
+  "tags": [
+    "法国海外省",
+    "库鲁航天中心",
+    "雨林边疆",
+    "高补贴",
+    "非法采金"
+  ],
+  "map_area_name": "French Guiana",
+  "map_coords": [
+    -53.1258,
+    3.9339
+  ],
+  "iso_code": "gf",
+  "initial_stats": {
+    "treasury": 1320,
+    "swissBank": 170,
+    "militaryLoyalty": 44,
+    "eliteSupport": 66,
+    "civilianAnger": 20,
+    "usRelation": 54,
+    "suRelation": 10,
+    "abstractness": 26
+  },
+  "presidents": [
+    {
+      "id": "prefect_rule",
+      "name": "巴黎派驻总督体系",
+      "title": "离本土很远的法国行政延伸",
+      "buff_desc": "【补贴行政】财政稳，自治感弱。每次有效治理都会提醒本地人谁在拍板。",
+      "theme_color": "#244a7c",
+      "next_president_id": "collective_assembly",
+      "on_take_office": {
+        "effects": {
+          "treasury": 1320,
+          "eliteSupport": 66,
+          "civilianAnger": 20,
+          "usRelation": 54
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "法属圭亚那被正式并入法国海外省体系。行政效率上来了，殖民感也没走远。"
+      },
+      "active_skills": [
+        {
+          "id": "request_paris_funds",
+          "name": "找巴黎要钱",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "treasury": 150,
+            "civilianAnger": 2,
+            "abstractness": 2
+          },
+          "result_text": "中央又拨了一笔钱下来。问题是钱和尊严通常不会同包邮。"
+        }
+      ]
+    },
+    {
+      "id": "collective_assembly",
+      "name": "地方议会联盟",
+      "title": "一边要自治一边要预算",
+      "buff_desc": "【自治拉扯】地方支持更好，但任何改革都要先考虑巴黎脸色。",
+      "theme_color": "#3a6b3f",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "eliteSupport": 70,
+          "civilianAnger": 18,
+          "treasury": 1280,
+          "abstractness": 30
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "地方力量学会了更熟练地跟巴黎讨价还价。"
+      },
+      "active_skills": [
+        {
+          "id": "autonomy_motion",
+          "name": "自治动议",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "eliteSupport": 7,
+            "usRelation": -2,
+            "abstractness": 4
+          },
+          "result_text": "你把自治问题重新抬上桌。巴黎说会研究，本地人说你至少提了。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "space_center_director",
+      "name": "库鲁航天中心主任",
+      "title": "欧洲火箭发射排期总管",
+      "loyalty": 68,
+      "monthly_effects": {
+        "treasury": 85,
+        "usRelation": 2
+      }
+    },
+    {
+      "id": "rainforest_gendarme",
+      "name": "雨林宪兵指挥官",
+      "title": "追采金者比追政客辛苦",
+      "loyalty": 64,
+      "monthly_effects": {
+        "militaryLoyalty": 2,
+        "civilianAnger": 1
+      }
+    },
+    {
+      "id": "welfare_administrator",
+      "name": "福利署协调员",
+      "title": "高补贴系统维护员",
+      "loyalty": 61,
+      "monthly_effects": {
+        "civilianAnger": -2,
+        "treasury": -20
+      }
+    },
+    {
+      "id": "creole_union_leader",
+      "name": "克里奥尔工会代表",
+      "title": "会罢工也会谈判",
+      "loyalty": 57,
+      "monthly_effects": {
+        "eliteSupport": 2,
+        "civilianAnger": -1
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "overseas_department_status",
+      "title": "改设法国海外省",
+      "trigger_date": "1946-3",
+      "description": "殖民地标签被换掉，但真正的权力结构没有一起消失。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 140,
+            "eliteSupport": 5,
+            "abstractness": 4
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "kourou_established",
+      "title": "库鲁航天中心开建",
+      "trigger_date": "1964-4",
+      "description": "雨林边上突然出现了欧洲的太空出口。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 180,
+            "usRelation": 6,
+            "abstractness": 8
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "social_protests_2017",
+      "title": "大罢工和大游行",
+      "trigger_date": "2017-3",
+      "description": "民众提醒巴黎: 补贴很多，不等于生活就真的稳。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 10,
+            "eliteSupport": -4,
+            "treasury": -120
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "ariane_transition",
+      "title": "阿丽亚娜新旧交替",
+      "trigger_date": "2023-7",
+      "description": "航天项目的窗口期让你再次感受到，太空也会有预算低潮。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": -80,
+            "usRelation": 3,
+            "abstractness": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "european_spaceport_rebound",
+      "title": "欧洲太空港回暖",
+      "trigger_date": "2024-7",
+      "description": "新一代发射任务恢复节奏。雨林边上的欧洲发射口重新热起来了。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 120,
+            "usRelation": 4,
+            "abstractness": 5
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "launch_success",
+      "title": "火箭发射成功",
+      "weight": 8,
+      "description": "欧洲又顺利从南美雨林里把东西送上天。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 110,
+            "usRelation": 3,
+            "abstractness": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "illegal_gold",
+      "title": "非法采金点扩散",
+      "weight": 7,
+      "description": "雨林深处的黄金和汞，总比预算文件跑得更快。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 4,
+            "treasury": -40,
+            "abstractness": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "paris_visit",
+      "title": "巴黎官员巡视",
+      "weight": 6,
+      "description": "他们来得很隆重，走后还是那几条老问题。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 50,
+            "eliteSupport": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "cross_border_pressure",
+      "title": "跨境移民压力",
+      "weight": 6,
+      "description": "法属圭亚那的高福利总会在周边显得过于耀眼。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 4,
+            "treasury": -30
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "european_outpost_bonus",
+      "title": "欧洲前哨站预算倾斜",
+      "weight": 5,
+      "description": "巴黎和布鲁塞尔忽然想起，这块雨林飞地对他们来说既是边界也是展示板。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 90,
+            "abstractness": 4
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "spaceport_budget",
+      "name": "航天港优先预算",
+      "tags": [
+        "航天",
+        "预算导向"
+      ],
+      "description": "把法国和欧洲的钱继续锁在库鲁。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 75,
+        "usRelation": 3,
+        "abstractness": 2
+      }
+    },
+    {
+      "id": "rainforest_security",
+      "name": "雨林治安行动",
+      "tags": [
+        "雨林",
+        "边疆执法"
+      ],
+      "description": "加强宪兵和边境巡逻，重点盯采金和走私。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "civilianAnger": 1,
+        "treasury": -20
+      }
+    },
+    {
+      "id": "autonomy_bargaining",
+      "name": "自治预算谈判",
+      "tags": [
+        "自治",
+        "预算政治"
+      ],
+      "description": "一边争更多地方权力，一边继续保住法国财政输血。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "eliteSupport": 3,
+        "treasury": 35,
+        "abstractness": 3
+      }
+    },
+    {
+      "id": "european_outpost_status",
+      "name": "欧洲前哨站身份",
+      "tags": [
+        "海外省",
+        "前哨站"
+      ],
+      "description": "把海外省身份、欧盟资金和南美地理位置一起变成长期谈判筹码。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 45,
+        "usRelation": 2,
+        "abstractness": 4
+      }
+    }
+  ],
+  "active_policies": []
+}

@@ -1,0 +1,291 @@
+{
+  "scenario_id": "equatorial_guinea_black_gold_family",
+  "country_name": "赤道几内亚共和国",
+  "title": "家族油井",
+  "description": "从马西亚斯的恐怖孤岛到奥比昂家族的石油王朝，国家在黑金和血缘之间完成了现代化。",
+  "start_year": 1968,
+  "start_month": 10,
+  "tags": ["家族王朝", "黑金油井", "西语非洲", "总统家产", "政变创伤"],
+  "map_area_name": "Equatorial Guinea",
+  "map_coords": [10.2679, 1.6508],
+  "iso_code": "gq",
+  "initial_stats": {
+    "treasury": 600,
+    "swissBank": 180,
+    "militaryLoyalty": 55,
+    "eliteSupport": 40,
+    "civilianAnger": 50,
+    "usRelation": 25,
+    "suRelation": 15,
+    "abstractness": 20
+  },
+  "presidents": [
+    {
+      "id": "macias",
+      "name": "弗朗西斯科·马西亚斯·恩圭马",
+      "title": "恐怖祖父",
+      "buff_desc": "【孤岛暴政】你能让全国失语，但你也会让学校、医院和城市一起失效。",
+      "theme_color": "#5b0f0f",
+      "next_president_id": "obiang",
+      "on_take_office": {
+        "effects": { "treasury": 600, "militaryLoyalty": 55, "eliteSupport": 40, "civilianAnger": 50 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "独立后的赤道几内亚没有迎来温和共和国，而是很快滑进一个越来越封闭的私人恐怖政权。"
+      },
+      "active_skills": [
+        {
+          "id": "purge_teachers",
+          "name": "清洗学校",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把知识分子和官僚一起赶跑。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 12, "abstractness": 10 },
+          "log": "全国更安静了，也更像一个被自己政府掏空的壳。"
+        },
+        {
+          "id": "ancestral_cult",
+          "name": "祖灵威权",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把个人统治与神秘权威混成一团。",
+          "effects": { "eliteSupport": 12, "abstractness": 15, "civilianAnger": -4 },
+          "log": "当国家只剩下总统意志时，任何荒诞都能被包装成秩序。"
+        }
+      ]
+    },
+    {
+      "id": "obiang",
+      "name": "特奥多罗·奥比昂",
+      "title": "家族总管·油井监护人",
+      "buff_desc": "【石油家产】你把国家从恐怖废墟拉进石油时代，但也把整个国家整理成了一套家族会计系统。",
+      "theme_color": "#7a4d1b",
+      "next_president_id": "teodorin",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 65, "eliteSupport": 55, "civilianAnger": 35, "abstractness": 18 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "你通过政变干掉了自己的叔叔，国家终于不再像大型精神病院，但仍旧像一份家族产业。"
+      },
+      "active_skills": [
+        {
+          "id": "family_budget",
+          "name": "家族分红",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "给亲族、将军和密友发油井分红。",
+          "effects": { "eliteSupport": 12, "treasury": -70, "militaryLoyalty": 5 },
+          "log": "在赤道几内亚，预算和遗产常常是同一张表。"
+        },
+        {
+          "id": "security_palace",
+          "name": "总统卫队改组",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "保证只有家族最信得过的人能靠近宫门。",
+          "effects": { "militaryLoyalty": 15, "civilianAnger": 5, "abstractness": 6 },
+          "log": "你对国家安全的理解，首先是家族安全。"
+        }
+      ]
+    },
+    {
+      "id": "teodorin",
+      "name": "特奥多林",
+      "title": "跑车太子",
+      "buff_desc": "【王储生活方式】你知道怎么花钱，不一定知道怎么治理，但这两件事在这个国家已经越来越接近了。",
+      "theme_color": "#2f4f6a",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "eliteSupport": 58, "militaryLoyalty": 55, "civilianAnger": 40, "swissBank": 260, "abstractness": 30 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "家族开始试探王储接班。全国人民还没投过票，但全世界已经见过你的跑车和豪宅了。"
+      },
+      "active_skills": [
+        {
+          "id": "malibu_lifestyle",
+          "name": "王储生活方式",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "继续把国家收入转化成豪宅、跑车和社交版面。",
+          "effects": { "swissBank": 120, "eliteSupport": 10, "abstractness": 12, "treasury": -80 },
+          "log": "你花出去的每一笔钱，都在提醒全国谁才是国家真正的继承人。"
+        },
+        {
+          "id": "heritage_campaign",
+          "name": "家族接班宣传",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "提前让全国接受国家也可以像家产一样传承。",
+          "effects": { "eliteSupport": 14, "civilianAnger": 6, "abstractness": 8 },
+          "log": "共和国没有消失，只是越来越像一份遗嘱。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "gq_defense", "name": "拉斐尔·恩东", "title": "总统卫队长", "type": "defense", "ability": 8, "loyalty": 8, "abstractness": 4, "desc": "忠于家族远胜忠于国家。" },
+    { "id": "gq_economy", "name": "巴西略·姆比亚", "title": "石油收入官", "type": "economy", "ability": 7, "loyalty": 6, "abstractness": 4, "desc": "懂得怎么把油井收入绕过公共预算。" },
+    { "id": "gq_foreign", "name": "孔查·恩苏埃", "title": "西语世界说客", "type": "foreign", "ability": 7, "loyalty": 6, "abstractness": 5, "desc": "能把家族统治讲成稳定与发展。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_1968",
+      "trigger_date": "1968-10",
+      "title": "独立与错觉",
+      "is_historical": true,
+      "description": "西班牙殖民结束，赤道几内亚正式独立，但国家能力几乎仍在殖民时代的起点。",
+      "choices": [
+        {
+          "text": "先把总统制演起来。",
+          "effects": { "eliteSupport": 8, "abstractness": 6, "usRelation": 4 },
+          "log": "独立带来主权，也带来没人会填的空白。"
+        }
+      ]
+    },
+    {
+      "id": "terror_state_1973",
+      "trigger_date": "1973-7",
+      "title": "恐怖国家成形",
+      "is_historical": true,
+      "description": "马西亚斯政权进入最黑暗阶段，教育、行政和医疗几乎全部凋零。",
+      "choices": [
+        {
+          "text": "让所有人闭嘴。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 14, "abstractness": 10 },
+          "log": "国家安静得像一座坟场。"
+        }
+      ]
+    },
+    {
+      "id": "obiang_coup_1979",
+      "trigger_date": "1979-8",
+      "title": "侄子动手了",
+      "is_historical": true,
+      "description": "奥比昂发动政变，结束马西亚斯统治，也开始家族版新秩序。",
+      "choices": [
+        {
+          "text": "让更能管理恐惧的人来接手。",
+          "effects": { "trigger_exit": "coup", "next_president": "obiang", "militaryLoyalty": 10, "civilianAnger": -8, "abstractness": -4 },
+          "log": "恐怖没有消失，只是换了一种更会记账的版本。"
+        }
+      ]
+    },
+    {
+      "id": "oil_boom_1995",
+      "trigger_date": "1995-6",
+      "title": "油井开了",
+      "is_historical": true,
+      "description": "海上石油改变了赤道几内亚的财政轨迹，也让家族统治获得了新燃料。",
+      "choices": [
+        {
+          "text": "让共和国长出油井。",
+          "effects": { "treasury": 500, "swissBank": 120, "eliteSupport": 10, "abstractness": 6 },
+          "log": "从这一刻起，国家终于有钱了，问题也因此更难解决。"
+        }
+      ]
+    },
+    {
+      "id": "coup_attempt_2004",
+      "trigger_date": "2004-3",
+      "title": "雇佣兵政变未遂",
+      "is_historical": true,
+      "description": "外部雇佣兵试图推翻政权，家族第一次发现油井也会让自己更值钱。",
+      "choices": [
+        {
+          "text": "把宫门守得更厚。",
+          "effects": { "militaryLoyalty": 12, "civilianAnger": 5, "abstractness": 6 },
+          "log": "油井不仅吸引投资，也吸引想来摘桃子的人。"
+        }
+      ]
+    },
+    {
+      "id": "teodorin_rises",
+      "trigger_date": "2016-6",
+      "title": "太子浮出水面",
+      "is_historical": true,
+      "description": "副总统特奥多林越来越像明确的接班人，国家的继承问题被正式搬上台面。",
+      "choices": [
+        {
+          "text": "让王储开始试着继承共和国。",
+          "effects": { "trigger_exit": "resignation", "next_president": "teodorin", "eliteSupport": 10, "abstractness": 10 },
+          "log": "共和国继续存在，但继承顺序越来越像王朝。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "paris_mansion_case",
+      "title": "巴黎豪宅官司",
+      "description": "欧洲法院开始追问这些豪宅、跑车和游艇到底是谁的钱。",
+      "conditions": "swissBank > 250",
+      "choices": [
+        {
+          "text": "先找律师，再找说法。",
+          "effects": { "swissBank": -80, "usRelation": -5, "abstractness": 10 },
+          "log": "你最贵的政治问题，往往停在海外停车场里。"
+        }
+      ]
+    },
+    {
+      "id": "malabo_showcase",
+      "title": "马拉博样板区",
+      "description": "首都海滨和会议中心修得越来越光鲜，问题是大部分国民根本进不去。",
+      "conditions": "treasury > 900",
+      "choices": [
+        {
+          "text": "先把样板做出来。",
+          "effects": { "treasury": -140, "eliteSupport": 10, "abstractness": 8 },
+          "log": "你打造的是一座能被外宾看见、但不需要被国民使用的首都。"
+        }
+      ]
+    },
+    {
+      "id": "spanish_language_diplomacy",
+      "title": "西语世界社交",
+      "description": "赤道几内亚继续试图把自己的存在感挂在西语世界网络上。",
+      "conditions": "year >= 1990",
+      "choices": [
+        {
+          "text": "先让大家记住我们还在。",
+          "effects": { "usRelation": 6, "eliteSupport": 4, "abstractness": 5 },
+          "log": "这是一个很小的国家，但它很努力地把自己说成一个不该被忽略的国家。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "family_state",
+      "name": "家族国家",
+      "description": "默认亲族就是国家机器的骨架。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 6, "militaryLoyalty": 3, "civilianAnger": 2 },
+      "require_tag": "家族王朝",
+      "icon": "👪",
+      "exclusive": true
+    },
+    {
+      "id": "offshore_oil_rent",
+      "name": "海上油井分租",
+      "description": "让油井成为财政、分赃和家产的三位一体。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 110, "swissBank": 35, "abstractness": 4 },
+      "require_tag": "黑金油井",
+      "icon": "🛢️",
+      "exclusive": true
+    },
+    {
+      "id": "palace_security_state",
+      "name": "宫门安全国家",
+      "description": "把国家安全的优先级定义为总统家族安全。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 3, "treasury": -60 },
+      "require_tag": "总统家产",
+      "icon": "🏰",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

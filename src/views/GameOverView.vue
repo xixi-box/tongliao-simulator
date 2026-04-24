@@ -65,8 +65,50 @@ const survival = computed(() => getSurvivalGrade())
 <template>
   <div class="min-h-screen bg-gradient-to-br from-gray-900 via-red-950/30 to-gray-900 flex items-center justify-center p-4">
     <div class="max-w-2xl w-full">
-      <!-- 游戏结束卡片 -->
-      <div class="bg-gray-800/90 rounded-2xl border border-red-600/30 shadow-2xl overflow-hidden">
+      <!-- Phase 35: 传奇结局卡片 -->
+      <div v-if="stats?.legendaryEnding" class="bg-gray-800/90 rounded-2xl border border-yellow-500/50 shadow-2xl overflow-hidden shadow-yellow-500/20">
+        <!-- 头部 -->
+        <div class="bg-gradient-to-r from-yellow-900/50 via-purple-900/50 to-yellow-900/50 p-8 text-center border-b border-yellow-500/30">
+          <div class="text-6xl mb-4 animate-bounce">👑</div>
+          <h1 class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 mb-2">{{ stats?.title || '传奇永恒' }}</h1>
+          <p class="text-yellow-200/70">你的执念战胜了现实</p>
+        </div>
+
+        <!-- 描述 -->
+        <div class="p-6 bg-gradient-to-r from-yellow-900/20 to-purple-900/20 border-b border-yellow-500/20">
+          <p class="text-center text-lg text-yellow-100 leading-relaxed">{{ stats?.description }}</p>
+        </div>
+
+        <!-- 结算数据 -->
+        <div class="p-8">
+          <!-- 评级 -->
+          <div class="text-center mb-8">
+            <div class="text-8xl font-black mb-2 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-400 to-red-500">LEGEND</div>
+            <div class="text-xl text-yellow-300">🌟 传奇结局 🌟</div>
+          </div>
+
+          <!-- 史诗后日谈 -->
+          <div class="bg-gradient-to-br from-yellow-900/30 to-purple-900/30 rounded-xl p-6 mb-8 border-2 border-yellow-500/30">
+            <h3 class="text-xl font-bold text-yellow-400 mb-4 text-center">📜 史诗后日谈</h3>
+            <p class="text-gray-200 leading-relaxed text-sm">{{ stats?.epilogue }}</p>
+          </div>
+
+          <!-- 按钮 -->
+          <div class="flex gap-4">
+            <button @click="handleRestart"
+              class="flex-1 py-4 bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 text-white rounded-xl font-bold text-lg transition shadow-lg shadow-yellow-900/30">
+              🔄 再次挑战
+            </button>
+            <button @click="handleBackHome"
+              class="flex-1 py-4 bg-gray-700 hover:bg-gray-600 text-white rounded-xl font-bold text-lg transition">
+              🏠 返回大厅
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 普通游戏结束卡片 -->
+      <div v-else class="bg-gray-800/90 rounded-2xl border border-red-600/30 shadow-2xl overflow-hidden">
         <!-- 头部 -->
         <div class="bg-gradient-to-r from-red-900/50 via-gray-800 to-red-900/50 p-8 text-center border-b border-red-600/20">
           <div class="text-6xl mb-4">💀</div>

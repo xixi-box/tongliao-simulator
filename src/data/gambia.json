@@ -388,6 +388,32 @@
           "log": "公务员们表面上对你感恩戴德，实际上这导致国家机器彻底瘫痪，经济连年倒退。"
         }
       ]
+    },
+    {
+      "id": "banjul_cosmic_capital",
+      "title": "班珠尔宇宙首都化",
+      "description": "你宣布冈比亚不是一个小国，而是宇宙文明的中心。总统府开始挂起星图，所有文件都必须盖上“宇宙强国”的章，谁敢质疑就直接下放去扫马路。",
+      "conditions": "president.id == 'jammeh' && !flags.gambia_cosmic_chain",
+      "choices":[
+        {
+          "text": "把国都改成宇宙总部！",
+          "effects": { "treasury": 800, "abstractness": 15, "usRelation": -8, "set_flag": "gambia_cosmic_chain", "next_event": "gambia_checkbook_cleanup" },
+          "log": "你把冈比亚包装成了整个西非的神秘中心，外面的人一边笑，一边继续掏钱。"
+        }
+      ]
+    },
+    {
+      "id": "gambia_checkbook_cleanup",
+      "title": "支票外交大清算",
+      "description": "当你开始向所有人同时要钱时，外交部发现他们已经把支票开到没地方写了。整个国家像一台快要爆缸的收款机。",
+      "conditions": "flags.gambia_cosmic_chain == true",
+      "choices":[
+        {
+          "text": "继续收，继续吹，继续要！",
+          "effects": { "treasury": -400, "civilianAnger": 12, "eliteSupport": -8, "abstractness": 20, "usRelation": -15 },
+          "log": "支票外交的账单越滚越大。冈比亚越来越像一场持续收费的政治表演。"
+        }
+      ]
     }
   ],
   "policies":[

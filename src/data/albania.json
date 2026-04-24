@@ -435,6 +435,32 @@
           "log": "虽然你烧了带子，但西方流行文化的种子已经在这个高压锅一样的国家里发芽了。"
         }
       ]
+    },
+    {
+      "id": "bunker_nation_drive",
+      "title": "地下祖国总动员",
+      "description": "全国清查发现，碉堡数量已经快超过人口。霍查却认为这说明路线正确，必须继续把国家整个埋进地下，连学校和菜市场都修成战斗工事。",
+      "conditions": "president.id == 'hoxha' && abstractness >= 40 && !flags.albania_bunker_chain",
+      "choices":[
+        {
+          "text": "把全国预算都拿去修碉堡！",
+          "effects": { "treasury": -500, "militaryLoyalty": 10, "abstractness": 15, "set_flag": "albania_bunker_chain", "next_event": "albania_bunker_autopsy" },
+          "log": "工程兵连夜开工。阿尔巴尼亚开始像一个有国家预算的巨型地下墓穴。"
+        }
+      ]
+    },
+    {
+      "id": "albania_bunker_autopsy",
+      "title": "碉堡体检与全国内卷",
+      "description": "新修的碉堡测试报告出来了：它们确实很坚固，但全国的路、学校和医院都被挤到了地下。老百姓一边骂娘，一边学会了在山洞里过日子。",
+      "conditions": "flags.albania_bunker_chain == true",
+      "choices":[
+        {
+          "text": "继续内卷，修到世界尽头！",
+          "effects": { "treasury": -300, "civilianAnger": 15, "eliteSupport": -8, "abstractness": 20, "usRelation": -5 },
+          "log": "你成功把阿尔巴尼亚变成了世界上最难以轰炸、也最难以居住的国家。"
+        }
+      ]
     }
   ],
   "policies":[

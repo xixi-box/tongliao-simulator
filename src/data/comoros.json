@@ -356,6 +356,32 @@
           "log": "国家穷得快要卖岛了，但雇佣兵的工资一天都不能拖欠，否则明天换的就是你的脑袋。"
         }
       ]
+    },
+    {
+      "id": "denard_power_grab",
+      "title": "德纳尔的合同续签",
+      "description": "雇佣兵老头要求重新签合同。他声称自己已经不是外包军头，而是“国家安全架构的一部分”，还顺手把总统办公室的钥匙拿走了。",
+      "conditions": "president.id == 'abdallah_2' && !flags.comoros_denard_chain",
+      "choices":[
+        {
+          "text": "给他预算和枪，让他继续看家！",
+          "effects": { "treasury": -400, "militaryLoyalty": 12, "abstractness": 12, "set_flag": "comoros_denard_chain", "next_event": "comoros_palace_check" },
+          "log": "你把国家安全完全托付给了雇佣兵。科摩罗开始像一座写着总统府的私人军营。"
+        }
+      ]
+    },
+    {
+      "id": "comoros_palace_check",
+      "title": "总统府夜巡失控",
+      "description": "夜里巡逻的雇佣兵开始自己决定谁是叛徒，谁该去蹲地牢。岛上居民发现，国家的实际统治权已经不在政府手里，而在几个端着冲锋枪的人手里。",
+      "conditions": "flags.comoros_denard_chain == true",
+      "choices":[
+        {
+          "text": "默认这一切，继续发军饷！",
+          "effects": { "treasury": -250, "militaryLoyalty": 15, "civilianAnger": 18, "eliteSupport": -10, "abstractness": 20 },
+          "log": "科摩罗进一步滑向军阀化。岛屿很小，戏剧张力却大得吓人。"
+        }
+      ]
     }
   ],
   "policies":[

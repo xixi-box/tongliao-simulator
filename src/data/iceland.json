@@ -1,0 +1,328 @@
+{
+  "scenario_id": "iceland_fish_and_finance",
+  "country_name": "冰岛",
+  "title": "鳕鱼、火山和银行外壳",
+  "description": "冰岛很小，但总能把事情做出大响动: 先和英国打鳕鱼战争，再把银行膨胀到离谱，最后让火山灰替全国登头条。",
+  "start_year": 1944,
+  "start_month": 6,
+  "tags": [
+    "北大西洋",
+    "鳕鱼战争",
+    "无军队北约国",
+    "银行膨胀",
+    "火山剧场"
+  ],
+  "map_area_name": "Iceland",
+  "map_coords": [
+    -19.0208,
+    64.9631
+  ],
+  "iso_code": "is",
+  "initial_stats": {
+    "treasury": 1180,
+    "swissBank": 200,
+    "militaryLoyalty": 35,
+    "eliteSupport": 69,
+    "civilianAnger": 14,
+    "usRelation": 58,
+    "suRelation": 12,
+    "abstractness": 18
+  },
+  "presidents": [
+    {
+      "id": "sveinn_bjornsson",
+      "name": "斯韦因·比约恩松",
+      "title": "共和国初代总统",
+      "buff_desc": "【独立冷静期】国家很小，但制度起步稳，外部保护伞也够厚。",
+      "theme_color": "#274b7a",
+      "next_president_id": "olafur_ragnar",
+      "on_take_office": {
+        "effects": {
+          "treasury": 1180,
+          "eliteSupport": 69,
+          "civilianAnger": 14,
+          "usRelation": 58
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "丹麦还在忙战争，你已经把共和国先立起来了。"
+      },
+      "active_skills": [
+        {
+          "id": "neutral_dignity",
+          "name": "小国体面",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "usRelation": 4,
+            "eliteSupport": 4,
+            "abstractness": 2
+          },
+          "result_text": "你再次提醒所有人，冰岛虽然小，但不是谁的仓库管理员。"
+        }
+      ]
+    },
+    {
+      "id": "olafur_ragnar",
+      "name": "奥拉维尔·拉格纳尔·格里姆松",
+      "title": "金融泡沫见证人",
+      "buff_desc": "【银行长太快】经济上限很高，摔下来也会很响。",
+      "theme_color": "#5c3d8b",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 1320,
+          "swissBank": 260,
+          "eliteSupport": 72,
+          "abstractness": 24
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "冰岛银行开始学会用远大于岛国体量的姿势讲话。"
+      },
+      "active_skills": [
+        {
+          "id": "banking_push",
+          "name": "银行外扩",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "treasury": 140,
+            "swissBank": 40,
+            "abstractness": 4,
+            "civilianAnger": 2
+          },
+          "result_text": "又一家银行把手伸向北大西洋之外。账面很好看，脆弱性也同步增长。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "fishery_minister",
+      "name": "渔业大臣",
+      "title": "鳕鱼边界执法总协调",
+      "loyalty": 74,
+      "monthly_effects": {
+        "treasury": 60,
+        "eliteSupport": 2
+      }
+    },
+    {
+      "id": "nordic_banker",
+      "name": "北欧银行经理",
+      "title": "每张报表都像会飞",
+      "loyalty": 61,
+      "monthly_effects": {
+        "treasury": 55,
+        "abstractness": 2
+      }
+    },
+    {
+      "id": "coast_guard_commander",
+      "name": "海岸警卫队长",
+      "title": "用小船追英国拖网船",
+      "loyalty": 70,
+      "monthly_effects": {
+        "militaryLoyalty": 2,
+        "usRelation": 1
+      }
+    },
+    {
+      "id": "geothermal_engineer",
+      "name": "地热工程总监",
+      "title": "火山旁边的正常人",
+      "loyalty": 66,
+      "monthly_effects": {
+        "treasury": 35,
+        "civilianAnger": -1
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "iceland_republic",
+      "title": "共和国成立",
+      "trigger_date": "1944-6",
+      "description": "冰岛正式脱离丹麦王国。旗子换了，鱼还得继续抓。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 8,
+            "treasury": 100
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "cod_wars",
+      "title": "第三次鳕鱼战争",
+      "trigger_date": "1972-9",
+      "description": "你没有军队，但你有海岸警卫队和足够执拗的渔业边界。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 7,
+            "usRelation": 5,
+            "treasury": 90,
+            "abstractness": 4
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "banking_collapse",
+      "title": "银行体系崩塌",
+      "trigger_date": "2008-10",
+      "description": "几家银行的资产一度比全国 GDP 大得离谱，最后一夜之间一起学会自由落体。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": -260,
+            "swissBank": -80,
+            "civilianAnger": 14,
+            "eliteSupport": -8
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "volcano_ash",
+      "title": "火山灰停飞欧洲",
+      "trigger_date": "2010-4",
+      "description": "你再次向世界证明，冰岛从不需要很大就能让全欧洲头疼。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "abstractness": 10,
+            "treasury": 40,
+            "usRelation": 2
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "fish_stock_good",
+      "title": "渔汛不错",
+      "weight": 8,
+      "description": "海里给了面子，财政就能喘得平稳一点。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 85,
+            "eliteSupport": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "northern_lights_tourism",
+      "title": "极光旅游旺季",
+      "weight": 6,
+      "description": "游客来追天光，你顺便卖酒店和热狗。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 65,
+            "civilianAnger": -1
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "referendum_mood",
+      "title": "全民公投情绪上头",
+      "weight": 6,
+      "description": "冰岛人对投票的热情，总让很多精英怀疑这个国家是不是过于民主。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": -2,
+            "civilianAnger": -2,
+            "abstractness": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "atlantic_base_issue",
+      "title": "北约基地争论",
+      "weight": 5,
+      "description": "没有军队不妨碍你卷入所有关于安全的讨论。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "usRelation": 3,
+            "civilianAnger": 2
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "exclusive_fishing_zone",
+      "name": "专属渔区执法",
+      "tags": [
+        "渔业",
+        "鳕鱼战争"
+      ],
+      "description": "继续扩大渔业边界，用小国倔强给财政续命。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 65,
+        "eliteSupport": 2,
+        "abstractness": 1
+      }
+    },
+    {
+      "id": "offshore_banking",
+      "name": "外向型银行扩张",
+      "tags": [
+        "金融膨胀",
+        "北大西洋外壳"
+      ],
+      "description": "让冰岛金融看起来比冰岛本身大很多。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 80,
+        "swissBank": 20,
+        "abstractness": 3
+      }
+    },
+    {
+      "id": "geothermal_model",
+      "name": "地热现代化模板",
+      "tags": [
+        "地热",
+        "现代化"
+      ],
+      "description": "把火山旁边的风险转成便宜能源和工业稳定器。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "treasury": 45,
+        "civilianAnger": -2,
+        "eliteSupport": 1
+      }
+    }
+  ],
+  "active_policies": []
+}

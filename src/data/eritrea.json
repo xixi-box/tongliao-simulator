@@ -1,0 +1,332 @@
+{
+  "scenario_id": "eritrea_garrison_state",
+  "country_name": "厄立特里亚国",
+  "title": "没有退伍季的国家",
+  "description": "从独立战争走出的厄立特里亚，把战时动员直接焊进了国家结构。边境、征兵、流亡和封闭统治，构成了这个红海小国的长期节奏。",
+  "start_year": 1993,
+  "start_month": 5,
+  "tags": [
+    "独立战争",
+    "无限兵役",
+    "红海封闭",
+    "边境紧张",
+    "全民动员"
+  ],
+  "map_area_name": "Eritrea",
+  "map_coords": [
+    39.7823,
+    15.1794
+  ],
+  "iso_code": "er",
+  "initial_stats": {
+    "treasury": 950,
+    "swissBank": 110,
+    "militaryLoyalty": 82,
+    "eliteSupport": 64,
+    "civilianAnger": 34,
+    "usRelation": 28,
+    "suRelation": 24,
+    "abstractness": 22
+  },
+  "presidents": [
+    {
+      "id": "isaias_afwerki",
+      "name": "伊萨亚斯·阿费沃尔基",
+      "title": "永不退场的解放阵线总司令",
+      "buff_desc": "【战时国家常态化】军队很听话，官僚也不敢磨洋工，但民间怨气会被长期积压。",
+      "theme_color": "#8b2f2f",
+      "next_president_id": "isaias_afwerki_late",
+      "on_take_office": {
+        "effects": {
+          "treasury": 950,
+          "militaryLoyalty": 82,
+          "eliteSupport": 64,
+          "civilianAnger": 34
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "独立庆典还没散场，战时组织已经准备好接管和平年代的一切。"
+      },
+      "active_skills": [
+        {
+          "id": "indefinite_service",
+          "name": "无限兵役",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "require": {
+            "militaryLoyalty_gte": 60
+          },
+          "effects": {
+            "militaryLoyalty": 10,
+            "treasury": 120,
+            "civilianAnger": 10
+          },
+          "result_text": "你把国防义务再延长一点。军队满意，年轻人开始想办法跑路。"
+        }
+      ]
+    },
+    {
+      "id": "isaias_afwerki_late",
+      "name": "伊萨亚斯·阿费沃尔基",
+      "title": "把临时状态过成制度的人",
+      "buff_desc": "【封闭耐压】制裁和谴责更难直接撬动你，但经济和人口都会慢慢变空。",
+      "theme_color": "#5f1d1d",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 880,
+          "militaryLoyalty": 84,
+          "eliteSupport": 58,
+          "civilianAnger": 42
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "国家开始像一座大型军营。外界批评很多，内部出口很少。"
+      },
+      "active_skills": [
+        {
+          "id": "close_the_border",
+          "name": "封边整肃",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "civilianAnger": 8,
+            "militaryLoyalty": 8,
+            "usRelation": -10,
+            "abstractness": 4
+          },
+          "result_text": "你把边境再收紧一点。人不好出去，消息也不好进来。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "security_chief",
+      "name": "内务保安总监",
+      "title": "口岸和征兵站都归他管",
+      "loyalty": 81,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "civilianAnger": 2
+      }
+    },
+    {
+      "id": "port_manager",
+      "name": "马萨瓦港务主任",
+      "title": "红海出入口收银员",
+      "loyalty": 67,
+      "monthly_effects": {
+        "treasury": 55,
+        "usRelation": 1
+      }
+    },
+    {
+      "id": "diaspora_broker",
+      "name": "侨汇事务联络官",
+      "title": "海外二厘税征收者",
+      "loyalty": 62,
+      "monthly_effects": {
+        "treasury": 45,
+        "abstractness": 1
+      }
+    },
+    {
+      "id": "front_veteran",
+      "name": "老游击队政委",
+      "title": "革命正统性批发商",
+      "loyalty": 76,
+      "monthly_effects": {
+        "eliteSupport": 3,
+        "suRelation": 1
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "eritrea_independence",
+      "title": "独立公投后的掌声",
+      "trigger_date": "1993-5",
+      "description": "全民公投几乎一边倒支持独立。胜利是真的，治理的苦差也是真的。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 8,
+            "militaryLoyalty": 6,
+            "treasury": 120
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "border_war_ethiopia",
+      "title": "巴德梅边境战争",
+      "trigger_date": "1998-5",
+      "description": "与埃塞俄比亚的争端全面升级。国家再次回到熟悉的战时状态。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": 12,
+            "treasury": -180,
+            "civilianAnger": 7,
+            "usRelation": -6
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "un_sanctions",
+      "title": "联合国制裁",
+      "trigger_date": "2009-12",
+      "description": "围绕地区武装和边境政策的争议，让你被钉上了地区麻烦制造者名单。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": -130,
+            "usRelation": -14,
+            "eliteSupport": -4,
+            "abstractness": 5
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "tigray_reentry",
+      "title": "提格雷战事外溢",
+      "trigger_date": "2020-11",
+      "description": "你又回到了邻国战场边缘。地缘机会和 reputational cost 一起到账。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": 10,
+            "usRelation": -10,
+            "treasury": -80,
+            "abstractness": 6
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "conscripts_escape",
+      "title": "征兵青年翻越边境",
+      "weight": 8,
+      "description": "又一批年轻人离开了村庄，军队说这是叛逃，家属说这是活路。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 5,
+            "eliteSupport": -3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "diaspora_tax_paid",
+      "title": "侨汇二厘税到账",
+      "weight": 7,
+      "description": "海外同胞一边骂你，一边还是把钱汇了回来。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 95,
+            "abstractness": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "massawa_repair",
+      "title": "马萨瓦港口修复",
+      "weight": 5,
+      "description": "红海口岸稍微顺畅了一点。国家终于有了不像军营的收入来源。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 70,
+            "usRelation": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "desertion_purge",
+      "title": "军中整肃",
+      "weight": 6,
+      "description": "上面担心有人想退伍，下面担心自己变成整肃名单。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": 5,
+            "civilianAnger": 4,
+            "eliteSupport": -2
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "national_service_state",
+      "name": "国家兵役总动员",
+      "tags": [
+        "强制动员",
+        "战时常态"
+      ],
+      "description": "把兵役和工程、农业、治安全部打包进同一套动员体系。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "militaryLoyalty": 4,
+        "treasury": 40,
+        "civilianAnger": 4
+      }
+    },
+    {
+      "id": "red_sea_port_rent",
+      "name": "红海港口收费",
+      "tags": [
+        "港口财政",
+        "地缘出租"
+      ],
+      "description": "用港口和地理位置换一些外汇和喘息空间。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 65,
+        "usRelation": 2
+      }
+    },
+    {
+      "id": "diaspora_collection",
+      "name": "侨汇征收体系",
+      "tags": [
+        "海外征收",
+        "长期抽血"
+      ],
+      "description": "把海外社群视作国家现金流的一部分。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "treasury": 50,
+        "abstractness": 2,
+        "eliteSupport": 1
+      }
+    }
+  ],
+  "active_policies": []
+}

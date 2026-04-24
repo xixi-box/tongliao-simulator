@@ -1,0 +1,1207 @@
+{
+  "scenario_id": "hero_hermann_lamm",
+  "mode": "hero",
+  "hero_name": "赫尔曼·拉姆",
+  "country_name": "美国银行体系",
+  "birth_year": 1890,
+  "start_year": 1919,
+  "start_month": 6,
+  "title": "从德国军官到银行抢劫之父",
+  "portrait": "/heroes/lamm.jpg",
+  "tags": [
+    "现代银行抢劫之父",
+    "系统化犯罪先驱",
+    "精确执行者"
+  ],
+  "stats_mapping": {
+    "treasury": { "key": "treasury", "name": "赃款储备 (美元)", "icon": "💰" },
+    "civilianAnger": { "key": "civilianAnger", "name": "劫匪声望", "icon": "🔥", "reverse_color": true },
+    "militaryLoyalty": { "key": "militaryLoyalty", "name": "团队忠诚度", "icon": "🤝" },
+    "eliteSupport": { "key": "eliteSupport", "name": "警方追缉度", "icon": "🚔", "reverse_color": false }
+  },
+  "initial_stats": {
+    "treasury": 150,
+    "civilianAnger": 5,
+    "militaryLoyalty": 30,
+    "eliteSupport": 8,
+    "abstractness": 0,
+    "obsession": {
+      "name": "完美主义执念",
+      "description": "你越执着于精确执行，每次行动就越像一场军事演习——但一次失误就能毁掉全部。",
+      "current": 0,
+      "max": 160,
+      "stages": [
+        {
+          "id": "survival",
+          "name": "生存期",
+          "min_percent": 0,
+          "description": "你刚从战壕爬出来，只想证明自己还能掌控些什么。抢劫只是活下去的手段。"
+        },
+        {
+          "id": "crafting",
+          "name": "工艺期",
+          "min_percent": 25,
+          "description": "你开始把抢劫当成一门技术。每家银行都是一道题，你要找出最优雅的解法。",
+          "monthly_effects": {
+            "civilianAnger": 1,
+            "eliteSupport": 1
+          }
+        },
+        {
+          "id": "mastery",
+          "name": "大师期",
+          "min_percent": 55,
+          "description": "同行开始研究你的方法。你不再只是抢银行的人，你是教别人怎么抢银行的人。",
+          "monthly_effects": {
+            "civilianAnger": 2,
+            "militaryLoyalty": 1,
+            "eliteSupport": 2
+          }
+        },
+        {
+          "id": "doom",
+          "name": "宿命期",
+          "min_percent": 85,
+          "description": "你已经无法接受任何瑕疵。一个错误、一个噪音、一次脱序——都会让你觉得整场行动已经失败。",
+          "monthly_effects": {
+            "civilianAnger": 2,
+            "militaryLoyalty": 2,
+            "eliteSupport": 3,
+            "dangerLevel": 1
+          }
+        }
+      ]
+    }
+  },
+  "life_stages": [
+    {
+      "stage_id": 0,
+      "name": "一战老兵",
+      "time_scale": "months",
+      "portrait": "/heroes/lamm_soldier.jpg",
+      "desc": "你从德国军队的战壕里活了下来，带着一身精确执行的本能和一份无法回到正常生活的绝望。"
+    },
+    {
+      "stage_id": 1,
+      "name": "拉姆团队首领",
+      "time_scale": "months",
+      "portrait": "/heroes/lamm_criminal.jpg",
+      "desc": "你把抢劫变成了一场军事行动。侦察、计划、分工、撤退——每一步都在表格上预先写好。"
+    }
+  ],
+  "companions": [
+    {
+      "id": "walter_dietrich",
+      "name": "沃尔特·迪特里希",
+      "icon": "🦅",
+      "desc": "老练的银行劫匪。他教你美国银行的结构，你教他什么叫系统化。你们互为彼此的升级补丁。",
+      "monthly_effects": {
+        "militaryLoyalty": 2
+      }
+    },
+    {
+      "id": "charles_fitzgerald",
+      "name": "查尔斯·J·菲茨杰拉德",
+      "icon": "🔑",
+      "desc": "爱尔兰裔保险箱专家。他能用耳朵听出锁芯的最后一道防线，你只需要告诉他时间窗口。",
+      "monthly_effects": {
+        "civilianAnger": 1,
+        "treasury": 15
+      }
+    },
+    {
+      "id": "james_wilson",
+      "name": "詹姆斯·威尔逊",
+      "icon": "🚗",
+      "desc": "团队司机。他开的不是车，是撤退窗口。你给他路线，他给你活着离开的机会。",
+      "monthly_effects": {
+        "eliteSupport": -1
+      }
+    },
+    {
+      "id": "g_j_mason",
+      "name": "G·J·梅森",
+      "icon": "👁️",
+      "desc": "侦察员。他能站在银行对面一整天，记下每个安保的换班时间和每个后门的锁。",
+      "monthly_effects": {
+        "eliteSupport": 1
+      }
+    },
+    {
+      "id": "matthew_kelly",
+      "name": "马修·凯利",
+      "icon": "🧰",
+      "desc": "武器与工具专家。你告诉他需要什么，第二天就能拿到——只要钱到位。",
+      "monthly_effects": {
+        "treasury": -20
+      }
+    }
+  ],
+  "presidents": [
+    {
+      "id": "lamm_leader",
+      "name": "赫尔曼·拉姆",
+      "title": "团队指挥官",
+      "active_skills": [
+        {
+          "id": "precision_reconnaissance",
+          "name": "精确侦察",
+          "cost_ap": 12,
+          "cooldown": 2,
+          "description": "亲自踩点目标银行。用手丈量每一条走廊，用耳朵记下每一个换班时间。",
+          "effects": {
+            "civilianAnger": 4,
+            "eliteSupport": 2
+          },
+          "obsession_gain": 5,
+          "log": "你把银行的布局刻进脑子里。当你离开时，你已经比经理更熟悉这栋楼。"
+        },
+        {
+          "id": "finger_measurement",
+          "name": "手指丈量法",
+          "cost_ap": 10,
+          "cooldown": 1,
+          "require_stage": 1,
+          "description": "用手指关节丈量银行内部结构。不需要图纸，你就是图纸。",
+          "effects": {
+            "civilianAnger": 5,
+            "militaryLoyalty": 3
+          },
+          "obsession_gain": 6,
+          "log": "你的手指沿着墙壁一寸一寸推进。这套动作后来被同行称作'拉姆丈量术'。"
+        },
+        {
+          "id": "timetable_drill",
+          "name": "时间表演练",
+          "cost_ap": 14,
+          "cooldown": 3,
+          "require_stage": 1,
+          "description": "给团队设定精确到秒的时间表。每个岗位、每个动作、每条撤退路线都有数字。",
+          "effects": {
+            "militaryLoyalty": 6,
+            "eliteSupport": 1
+          },
+          "obsession_gain": 7,
+          "log": "你在墙上贴出时间表，每个人盯着它看了很久。他们说这不像抢劫，像打仗。"
+        },
+        {
+          "id": "silent_entry",
+          "name": "无声入场",
+          "cost_ap": 16,
+          "cooldown": 3,
+          "unlock_condition": "obsession >= 25 && has_companion: 'charles_fitzgerald'",
+          "description": "菲茨杰拉德开锁，你负责让整个过程比心跳还安静。",
+          "effects": {
+            "treasury": 80,
+            "civilianAnger": 8,
+            "eliteSupport": 3
+          },
+          "obsession_gain": 8,
+          "log": "你们进门的声音比凌晨的风还轻。等到安保发现时，保险箱已经是空的。"
+        },
+        {
+          "id": "split_role_command",
+          "name": "分工指挥",
+          "cost_ap": 18,
+          "cooldown": 4,
+          "unlock_condition": "obsession >= 40 && militaryLoyalty >= 50",
+          "description": "把团队分成侦察、控制、取款、撤退四个岗位，每个岗位只做自己那一块。",
+          "effects": {
+            "treasury": 120,
+            "civilianAnger": 10,
+            "militaryLoyalty": 5,
+            "eliteSupport": 4
+          },
+          "obsession_gain": 10,
+          "log": "你站在中央像指挥一场战役。每个人只知道自己那一块，整场行动因此像机器运转。"
+        },
+        {
+          "id": "escape_route_backup",
+          "name": "双线撤退",
+          "cost_ap": 15,
+          "cooldown": 3,
+          "unlock_condition": "obsession >= 50 && has_companion: 'james_wilson'",
+          "description": "威尔逊准备两条撤退路线。如果第一条被堵，你能在三秒内切换到第二条。",
+          "effects": {
+            "eliteSupport": -4,
+            "militaryLoyalty": 8
+          },
+          "obsession_gain": 6,
+          "log": "你告诉威尔逊，没有备用路线的行动不是行动，是自杀。他记住了。"
+        },
+        {
+          "id": "lamm_method_reputation",
+          "name": "拉姆方法传播",
+          "cost_ap": 20,
+          "cooldown": 5,
+          "unlock_condition": "obsessionStageIndex >= 2 && civilianAnger >= 60",
+          "description": "其他劫匪开始打听你的方法。你可以选择传播，也可以选择垄断。",
+          "effects": {
+            "civilianAnger": 15,
+            "militaryLoyalty": -3,
+            "eliteSupport": 5
+          },
+          "obsession_gain": 12,
+          "log": "你成了同行口中的'那个人'。有些人开始模仿，有些人开始嫉妒。"
+        }
+      ]
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "wwi_survivor",
+      "trigger_date": "1919-6",
+      "title": "从战壕到美国",
+      "is_historical": true,
+      "description": "一战结束，你从德国军队活了下来。你不想回到那个已经被打碎的国家，你买了假证件，登上了一艘去美国的船。",
+      "choices": [
+        {
+          "text": "把战争留下的精确本能用在别的地方。",
+          "effects": {
+            "eliteSupport": 5,
+            "obsession": 8
+          },
+          "log": "你站在纽约码头上，口袋里只有几十美元。你不知道接下来干什么，但你知道自己能精确执行任何计划。"
+        }
+      ]
+    },
+    {
+      "id": "first_crime",
+      "trigger_date": "1920-3",
+      "title": "第一次犯罪",
+      "is_historical": true,
+      "description": "你试了几份正经工作，都不长久。有人告诉你，美国这地方，有钱人的保险箱比钱包还满。",
+      "choices": [
+        {
+          "text": "试试看自己能不能比他们更精确。",
+          "effects": {
+            "treasury": 50,
+            "eliteSupport": 3,
+            "obsession": 10
+          },
+          "log": "你第一次撬开保险箱时，发现这和战场上没什么不同——都是找弱点、算时间、执行动作。"
+        }
+      ]
+    },
+    {
+      "id": "meeting_dietrich",
+      "trigger_date": "1921-8",
+      "title": "遇到迪特里希",
+      "is_historical": true,
+      "description": "一个叫沃尔特·迪特里希的老劫匪看了你撬保险箱的手法。他说你太笨拙，但也说你有潜质。",
+      "choices": [
+        {
+          "text": "问他愿不愿意教你美国银行的结构。",
+          "effects": {
+            "add_companion": "walter_dietrich",
+            "militaryLoyalty": 10,
+            "obsession": 8
+          },
+          "log": "迪特里希教你怎么看银行，你教他什么叫系统化。你们成了彼此的升级补丁。"
+        }
+      ]
+    },
+    {
+      "id": "first_bank_job",
+      "trigger_date": "1922-5",
+      "title": "第一次银行抢劫",
+      "is_historical": true,
+      "description": "迪特里希带你进了第一家银行。你不是冲进去的，你是算好每个节点然后滑进去的。",
+      "choices": [
+        {
+          "text": "执行时间表：三分钟进场，五分钟取款，两分钟撤退。",
+          "effects": {
+            "stage_up": true,
+            "treasury": 2500,
+            "civilianAnger": 15,
+            "eliteSupport": 8,
+            "obsession": 15,
+            "add_item": {
+              "id": "first_timetable",
+              "name": "第一张时间表",
+              "icon": "📋",
+              "type": "document",
+              "desc": "你在这张纸上写下每个动作的时间。它后来成了拉姆方法的起点。",
+              "passive": {
+                "militaryLoyalty": 1
+              }
+            }
+          },
+          "log": "你们离开时，银行经理还没反应过来。迪特里希说这辈子没见过这么干净的活。"
+        }
+      ]
+    },
+    {
+      "id": "recruiting_fitzgerald",
+      "trigger_date": "1923-11",
+      "title": "招募菲茨杰拉德",
+      "is_historical": true,
+      "description": "迪特里希介绍了一个保险箱专家。查尔斯·菲茨杰拉德能用耳朵听出锁芯的最后一道防线。",
+      "choices": [
+        {
+          "text": "把他纳入团队，给他精确的时间窗口。",
+          "effects": {
+            "add_companion": "charles_fitzgerald",
+            "civilianAnger": 8,
+            "treasury": 40,
+            "obsession": 6
+          },
+          "log": "菲茨杰拉德说从未有人给他时间表。你说从此每场行动都有时间表。"
+        }
+      ]
+    },
+    {
+      "id": "recruiting_wilson",
+      "trigger_date": "1925-2",
+      "title": "招募威尔逊",
+      "is_historical": true,
+      "description": "你需要一个能在警报响起后把你们带出城市的司机。詹姆斯·威尔逊的速度在地下圈子里已经有名。",
+      "choices": [
+        {
+          "text": "问他愿不愿意只负责撤退路线，不负责开枪。",
+          "effects": {
+            "add_companion": "james_wilson",
+            "militaryLoyalty": 8,
+            "obsession": 5
+          },
+          "log": "威尔逊说分工清晰让他更安心。你说分工清晰是活下去的唯一方式。"
+        }
+      ]
+    },
+    {
+      "id": "finger_measurement_method",
+      "trigger_date": "1926-7",
+      "title": "发明手指丈量法",
+      "is_historical": true,
+      "description": "你发现用手指关节丈量银行内部比带图纸更安全。图纸可以被没收，手指永远长在你身上。",
+      "choices": [
+        {
+          "text": "把这套方法教给团队。",
+          "effects": {
+            "civilianAnger": 10,
+            "militaryLoyalty": 8,
+            "obsession": 12,
+            "add_item": {
+              "id": "finger_rule",
+              "name": "手指丈量规则",
+              "icon": "✋",
+              "type": "method",
+              "desc": "一套用关节丈量空间的规则。它让你的侦察比任何图纸都精确，也比任何证据都难以被搜出。",
+              "passive": {
+                "civilianAnger": 1
+              }
+            }
+          },
+          "log": "每个人开始用手指丈量自己的岗位范围。这套方法后来被同行称作'拉姆丈量术'。"
+        }
+      ]
+    },
+    {
+      "id": "recruiting_mason",
+      "trigger_date": "1927-4",
+      "title": "招募梅森",
+      "is_historical": true,
+      "description": "你需要一个能站在银行对面记下每个换班时间的侦察员。G·J·梅森说他愿意一整天只做这件事。",
+      "choices": [
+        {
+          "text": "把侦察岗位固定给他，不让他参与行动。",
+          "effects": {
+            "add_companion": "g_j_mason",
+            "eliteSupport": 3,
+            "obsession": 6
+          },
+          "log": "梅森成了团队的眼睛。他不拿枪，只拿笔记本，但这让每次行动更像是预定程序。"
+        }
+      ]
+    },
+    {
+      "id": "lamm_method_spread",
+      "trigger_date": "1928-9",
+      "title": "同行开始打听你的方法",
+      "is_historical": true,
+      "description": "你的抢劫记录太干净，干净到同行开始怀疑你是不是有什么秘密。有人开始打听拉姆方法。",
+      "choices": [
+        {
+          "text": "不传播。方法是我的生存工具，不是教科书。",
+          "effects": {
+            "civilianAnger": 8,
+            "militaryLoyalty": 5,
+            "eliteSupport": 2,
+            "obsession": 8
+          },
+          "log": "你拒绝了几次询问。你知道一旦方法流传，警方也会学会怎么破解它。"
+        },
+        {
+          "text": "透露一点。让同行知道精确执行能改变一切。",
+          "effects": {
+            "civilianAnger": 12,
+            "militaryLoyalty": -2,
+            "eliteSupport": 4,
+            "obsession": 10
+          },
+          "log": "你讲了时间表的概念。同行听完后说这辈子第一次觉得抢劫是一门手艺。"
+        }
+      ]
+    },
+    {
+      "id": "recruiting_kelly",
+      "trigger_date": "1929-1",
+      "title": "招募凯利",
+      "is_historical": true,
+      "description": "你需要武器和工具的稳定来源。马修·凯利说他能提供任何你需要的东西，只要你有钱。",
+      "choices": [
+        {
+          "text": "让他成为团队的后勤，不让他参与现场。",
+          "effects": {
+            "add_companion": "matthew_kelly",
+            "treasury": -100,
+            "obsession": 4
+          },
+          "log": "凯利成了团队的装备站。你告诉他需要什么，第二天就能拿到。"
+        }
+      ]
+    },
+    {
+      "id": "midwest_campaign",
+      "trigger_date": "1929-6",
+      "title": "中西部银行攻势",
+      "is_historical": true,
+      "description": "你和团队开始在中西部连续作案。每家银行都被侦察、丈量、时间表规划。成功率接近百分之百。",
+      "choices": [
+        {
+          "text": "维持节奏，不贪婪，不冒险。",
+          "effects": {
+            "treasury": 5000,
+            "civilianAnger": 20,
+            "eliteSupport": 10,
+            "obsession": 15,
+            "add_item": {
+              "id": "midwest_log",
+              "name": "中西部行动日志",
+              "icon": "📖",
+              "type": "document",
+              "desc": "记录了十几次银行抢劫的详细数据。每家银行的时间、金额、撤退路线都精确写下。",
+              "passive": {
+                "civilianAnger": 2
+              }
+            }
+          },
+          "log": "警方开始注意到一个奇怪的规律：这些银行抢劫都干净得像是同一个人在操作。"
+        }
+      ]
+    },
+    {
+      "id": "police_intelligence",
+      "trigger_date": "1930-8",
+      "title": "警方开始研究拉姆方法",
+      "is_historical": true,
+      "description": "警察局里开始有人在研究你们的时间表和分工。他们知道这不止是一个团伙，这是一种方法。",
+      "choices": [
+        {
+          "text": "加速节奏，让他们来不及分析。",
+          "effects": {
+            "treasury": 3000,
+            "civilianAnger": 12,
+            "eliteSupport": 8,
+            "obsession": 10
+          },
+          "log": "你加快了行动频率。警方手里的分析还没做完，下一家银行已经空了。"
+        },
+        {
+          "text": "暂停一阵，让风头降温。",
+          "effects": {
+            "eliteSupport": -3,
+            "civilianAnger": -5
+          },
+          "log": "你暂停了两个月。警方以为你们消失了，但你只是让他们先把分析做完——然后再证明分析是错的。"
+        }
+      ]
+    },
+    {
+      "id": "final_job_plan",
+      "trigger_date": "1930-12",
+      "title": "最后一次行动的计划",
+      "is_historical": true,
+      "description": "圣诞前，你计划了一次更大的行动。目标是伊利诺伊州的一家银行。梅森侦察过，威尔逊规划了撤退路线，时间表已经贴在墙上。",
+      "choices": [
+        {
+          "text": "执行。精确到秒，像往常一样。",
+          "effects": {
+            "set_flag": "final_job_ready",
+            "obsession": 12,
+            "dangerLevel": 10
+          },
+          "log": "所有人盯着时间表。他们说这次目标太大，你说只要精确，大小不重要。"
+        }
+      ]
+    },
+    {
+      "id": "the_final_robbery",
+      "trigger_date": "1930-12-16",
+      "title": "最后的银行：错误入口",
+      "is_historical": true,
+      "description": "行动开始。但侦察员给的入口信息有误——你从错误的位置进入了银行。警报提前响起，时间表崩了。",
+      "choices": [
+        {
+          "text": "强行执行。时间表已经错了，但团队还在。",
+          "effects": {
+            "treasury": 1500,
+            "eliteSupport": 15,
+            "dangerLevel": 20,
+            "obsession": 20
+          },
+          "log": "你意识到时间表已经失效。但你说不出撤退——你一生都在证明精确执行能赢，你无法接受现在放弃。"
+        }
+      ]
+    },
+    {
+      "id": "the_last_stand",
+      "trigger_date": "1930-12-16",
+      "trigger_offset_days": 1,
+      "title": "最后的枪战",
+      "is_historical": true,
+      "description": "警方封锁了所有撤退路线。威尔逊的车被堵，你和团队被困在银行外的街角。时间表已经不存在了。",
+      "choices": [
+        {
+          "text": "射击到最后一颗子弹。",
+          "require": "obsessionProgress >= 85",
+          "effects": {
+            "set_flag": "lamm_death",
+            "dangerLevel": 50
+          },
+          "log": "你无法接受不精确的结局。你决定把最后的时间用在一场你自己无法控制的战斗里。"
+        },
+        {
+          "text": "让团队分散逃跑，自己承担火力。",
+          "effects": {
+            "militaryLoyalty": 10,
+            "eliteSupport": 10,
+            "dangerLevel": 30
+          },
+          "log": "你给团队最后一次分工。你留下吸引火力，让他们有机会从错误中撤退。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "routine_reconnaissance",
+      "title": "日常侦察练习",
+      "description": "你站在一家银行对面，假装只是路人。你的手指沿着墙壁丈量，脑子记下每个换班时间。",
+      "choices": [
+        {
+          "text": "把侦察结果记在脑子里，不带任何纸质证据。",
+          "effects": {
+            "civilianAnger": 4,
+            "eliteSupport": 1,
+            "obsession": 4
+          },
+          "log": "你离开时，脑子里已经有了一整张布局图。警方就算搜身也找不到任何证据。"
+        }
+      ]
+    },
+    {
+      "id": "team_drill",
+      "title": "团队演练",
+      "conditions": "militaryLoyalty >= 40",
+      "description": "你召集团队进行一次模拟演练。迪特里希控制场地，菲茨杰拉德模拟开锁，威尔逊计算撤退时间。",
+      "choices": [
+        {
+          "text": "严格按时间表执行，任何人脱序就重来。",
+          "effects": {
+            "militaryLoyalty": 5,
+            "obsession": 5
+          },
+          "log": "演练重复了三次。每次有人脱序，你就让他们重新开始。团队开始理解什么叫精确。"
+        },
+        {
+          "text": "让菲茨杰拉德教其他人开锁基础。",
+          "require_companion": "charles_fitzgerald",
+          "effects": {
+            "militaryLoyalty": 4,
+            "civilianAnger": 3
+          },
+          "log": "菲茨杰拉德把开锁技术简化成三步。不是所有人都能学会，但至少每人知道保险箱的工作原理。"
+        }
+      ]
+    },
+    {
+      "id": "tool_maintenance",
+      "title": "工具检修",
+      "description": "凯利送来的工具需要检查。你要求每把枪、每把钳子都在行动前试一遍。",
+      "choices": [
+        {
+          "text": "亲自检查每个工具，确保不会在关键时刻卡壳。",
+          "effects": {
+            "militaryLoyalty": 3,
+            "eliteSupport": 1,
+            "obsession": 3
+          },
+          "log": "你花了整个下午检查工具。凯利说这是第一次有人这么仔细地验收他的货。"
+        }
+      ]
+    },
+    {
+      "id": "bank_structure_study",
+      "title": "银行结构研究",
+      "conditions": "obsessionProgress >= 20",
+      "description": "你拿到一家银行的结构图。不是偷来的，是公开的建筑档案。你开始研究哪些结构设计最容易被你利用。",
+      "choices": [
+        {
+          "text": "记下三种最常见的银行结构漏洞。",
+          "effects": {
+            "civilianAnger": 5,
+            "obsession": 6,
+            "add_item": {
+              "id": "bank_structure_notes",
+              "name": "银行结构漏洞笔记",
+              "icon": "📝",
+              "type": "knowledge",
+              "desc": "总结了几种银行结构的共同弱点。它让你能更快判断每家银行的最佳入口。",
+              "passive": {
+                "civilianAnger": 1
+              }
+            }
+          },
+          "log": "你发现大多数银行的设计都重复同样的错误。建筑师考虑的是防火和防盗，你考虑的是时间和路线。"
+        }
+      ]
+    },
+    {
+      "id": "crew_salary",
+      "title": "团队分红",
+      "conditions": "treasury >= 500",
+      "description": "赃款积累到一定程度，需要给团队分红。你决定按岗位精确分配。",
+      "choices": [
+        {
+          "text": "严格按时间表上的贡献比例分配。",
+          "effects": {
+            "treasury": -300,
+            "militaryLoyalty": 6
+          },
+          "log": "每个人拿到自己那份。他们说从未见过分赃这么精确，你说精确是活下去的前提。"
+        },
+        {
+          "text": "这次多给威尔逊，他的撤退路线救了我们。",
+          "require_companion": "james_wilson",
+          "effects": {
+            "treasury": -350,
+            "militaryLoyalty": 8
+          },
+          "log": "威尔逊拿到额外的份额。他说他只是开车，你说他开车的时间窗口决定了所有人能不能活着离开。"
+        }
+      ]
+    },
+    {
+      "id": "police_patrol_observation",
+      "title": "警方巡逻规律",
+      "conditions": "has_companion: 'g_j_mason'",
+      "description": "梅森记下了一家银行附近的警方巡逻规律。他说警察换班有两个空档。",
+      "choices": [
+        {
+          "text": "让梅森继续观察一周，确认规律稳定。",
+          "require_companion": "g_j_mason",
+          "effects": {
+            "eliteSupport": 2,
+            "obsession": 5
+          },
+          "log": "梅森说空档稳定。你把这两个时间窗口写进了时间表。"
+        }
+      ]
+    },
+    {
+      "id": "new_tool_request",
+      "title": "新工具需求",
+      "conditions": "has_companion: 'matthew_kelly'",
+      "description": "你发现一种新型保险箱。凯利说他能找到对应的工具，但需要一周时间。",
+      "choices": [
+        {
+          "text": "给凯利时间，等工具到位再行动。",
+          "require_companion": "matthew_kelly",
+          "effects": {
+            "treasury": -50,
+            "obsession": 3
+          },
+          "log": "你说行动不赶时间，工具不到位就不动。凯利点头，说他明白你的原则。"
+        },
+        {
+          "text": "换一家银行，不等新工具。",
+          "effects": {
+            "civilianAnger": 2
+          },
+          "log": "你决定绕过那家银行。精确执行的前提是工具匹配，没有匹配的工具就没有行动。"
+        }
+      ]
+    },
+    {
+      "id": "driver_route_test",
+      "title": "撤退路线测试",
+      "conditions": "has_companion: 'james_wilson'",
+      "description": "威尔逊说有一条新撤退路线可能更快，但需要测试。",
+      "choices": [
+        {
+          "text": "让他半夜测试路线，确认时间。",
+          "require_companion": "james_wilson",
+          "effects": {
+            "militaryLoyalty": 4,
+            "eliteSupport": 2
+          },
+          "log": "威尔逊测试后说这条路线比原路线快四十秒。你把四十秒写进了时间表。"
+        }
+      ]
+    },
+    {
+      "id": "other_crew_approach",
+      "title": "其他团伙的接触",
+      "conditions": "civilianAnger >= 40",
+      "description": "有人打听你的方法。一个外州团伙派人来问能不能合作或者学点东西。",
+      "choices": [
+        {
+          "text": "拒绝。方法只属于团队。",
+          "effects": {
+            "militaryLoyalty": 3,
+            "eliteSupport": 1,
+            "obsession": 4
+          },
+          "log": "你拒绝了。你知道方法一旦流传，警方也会学会怎么破解它。"
+        },
+        {
+          "text": "告诉他们时间表的概念，但不教细节。",
+          "effects": {
+            "civilianAnger": 6,
+            "eliteSupport": 2
+          },
+          "log": "你讲了时间表的概念。他们听完后说这辈子第一次觉得抢劫是一门手艺。"
+        }
+      ]
+    },
+    {
+      "id": "bank_selection",
+      "title": "目标银行选择",
+      "conditions": "obsessionProgress >= 30",
+      "description": "团队问下一家银行在哪。你有三个选项，都在不同城市。",
+      "choices": [
+        {
+          "text": "选侦察最充分的那个，不选金额最大的。",
+          "effects": {
+            "civilianAnger": 4,
+            "obsession": 5
+          },
+          "log": "你说金额不重要，重要的是确定性。团队点头，他们已经习惯你的逻辑。"
+        },
+        {
+          "text": "选金额最大的，让梅森加倍侦察。",
+          "require_companion": "g_j_mason",
+          "effects": {
+            "civilianAnger": 6,
+            "eliteSupport": 3,
+            "obsession": 6
+          },
+          "log": "梅森说他会侦察两周。你说两周不够，要三周。他点头。"
+        }
+      ]
+    },
+    {
+      "id": "safe_crack_practice",
+      "title": "保险箱练习",
+      "conditions": "has_companion: 'charles_fitzgerald'",
+      "description": "菲茨杰拉德找到一个废弃保险箱，让团队练习。",
+      "choices": [
+        {
+          "text": "让每个人都尝试开锁，理解时间窗口。",
+          "require_companion": "charles_fitzgerald",
+          "effects": {
+            "militaryLoyalty": 4,
+            "obsession": 4
+          },
+          "log": "每个人尝试开锁。菲茨杰拉德计时，说最快的人用了三分钟，最慢的人用了八分钟。"
+        }
+      ]
+    },
+    {
+      "id": "police_tip_avoidance",
+      "title": "警方线人警报",
+      "conditions": "eliteSupport >= 25",
+      "description": "有消息说警方在打听你的团队结构。你需要确认有没有线人渗透。",
+      "choices": [
+        {
+          "text": "让迪特里希检查团队的每个人。",
+          "require_companion": "walter_dietrich",
+          "effects": {
+            "militaryLoyalty": -2,
+            "eliteSupport": -3
+          },
+          "log": "迪特里希说团队目前干净。但你说以后每次行动前都要确认一遍。"
+        },
+        {
+          "text": "暂停行动两周，让风头降温。",
+          "effects": {
+            "civilianAnger": -5,
+            "eliteSupport": -2
+          },
+          "log": "你暂停了行动。警方以为你们消失了，但你知道这只是让线人失去追踪目标。"
+        }
+      ]
+    },
+    {
+      "id": "vehicle_switch",
+      "title": "车辆更换计划",
+      "conditions": "obsessionProgress >= 40",
+      "description": "威尔逊说撤退车辆需要换。警方已经记住了你们上次用的车牌。",
+      "choices": [
+        {
+          "text": "换两辆车，让撤退路线有备用。",
+          "require_companion": "james_wilson",
+          "effects": {
+            "treasury": -80,
+            "eliteSupport": -2
+          },
+          "log": "威尔逊拿到两辆新车。他说如果第一辆被堵，第二辆能在三分钟内接上。"
+        }
+      ]
+    },
+            {
+      "id": "escape_route_blocked",
+      "title": "撤退路线被堵",
+      "conditions": "obsessionStageIndex >= 1",
+      "description": "侦察时发现撤退路线的一条关键街道最近增加了巡逻。",
+      "choices": [
+        {
+          "text": "让威尔逊找替代路线。",
+          "require_companion": "james_wilson",
+          "effects": {
+            "eliteSupport": 2,
+            "obsession": 4
+          },
+          "log": "威尔逊花了一天找到替代路线。你说撤退路线必须有两套，这是原则。"
+        },
+        {
+          "text": "推迟行动，等巡逻规律变化。",
+          "effects": {
+            "civilianAnger": -3,
+            "eliteSupport": -1
+          },
+          "log": "你推迟了行动。你说精确执行的前提是撤退路线可靠，没有可靠路线就没有行动。"
+        }
+      ]
+    },
+    {
+      "id": "lock_type_change",
+      "title": "保险箱锁型变化",
+      "conditions": "obsessionProgress >= 35",
+      "description": "有银行开始换新型保险箱。菲茨杰拉德说他需要时间研究新锁。",
+      "choices": [
+        {
+          "text": "给他时间，不急。",
+          "require_companion": "charles_fitzgerald",
+          "effects": {
+            "obsession": 3,
+            "treasury": -30
+          },
+          "log": "菲茨杰拉德花了两周研究新锁。你说工具和方法必须匹配目标，不匹配就不行动。"
+        }
+      ]
+    },
+        {
+      "id": "crew_conflict",
+      "title": "团队内部冲突",
+      "conditions": "militaryLoyalty >= 50",
+      "description": "迪特里希和菲茨杰拉德因为分工问题吵了起来。一个说侦察更重要，一个说开锁更重要。",
+      "choices": [
+        {
+          "text": "你决定：每个岗位都重要，分工不讨论。",
+          "effects": {
+            "militaryLoyalty": 3,
+            "obsession": 3
+          },
+          "log": "你说分工是时间表决定的，不是个人决定的。两人点头，冲突被你压下。"
+        },
+        {
+          "text": "让迪特里希解释侦察如何决定开锁窗口。",
+          "require_companion": "walter_dietrich",
+          "effects": {
+            "militaryLoyalty": 5
+          },
+          "log": "迪特里希解释了侦察和开锁的关系。菲茨杰拉德点头，说他理解了。"
+        }
+      ]
+    },
+        {
+      "id": "method_refinement",
+      "title": "方法微调",
+      "conditions": "obsessionStageIndex >= 2",
+      "description": "你复盘了最近十次行动，发现有些环节可以更精确。",
+      "choices": [
+        {
+          "text": "调整时间表，减少每个环节的缓冲。",
+          "effects": {
+            "militaryLoyalty": 4,
+            "obsession": 8
+          },
+          "log": "你说缓冲是浪费。每个环节精确衔接才是拉姆方法的核心。"
+        }
+      ]
+    },
+    {
+      "id": "timetable_reference",
+      "title": "时间表参考",
+      "conditions": "obsessionProgress >= 25",
+      "description": "你在规划一次新行动。团队问你这次的时间表怎么设计。",
+      "choices": [
+        {
+          "text": "拿出第一张时间表作为模板。",
+          "require_item": "first_timetable",
+          "effects": {
+            "militaryLoyalty": 6,
+            "civilianAnger": 4,
+            "obsession": 5
+          },
+          "log": "你把第一张时间表摊开。每个新时间表都是这张纸的升级版。团队说这是拉姆方法的原点。"
+        },
+        {
+          "text": "从头设计，不参考旧模板。",
+          "effects": {
+            "obsession": 4
+          },
+          "log": "你说每家银行都不同，时间表不能套模板。从头设计才能保证精确。"
+        }
+      ]
+    },
+    {
+      "id": "finger_measurement_drill",
+      "title": "手指丈量训练",
+      "conditions": "obsessionProgress >= 40",
+      "description": "新成员需要学会用手指丈量空间。你准备带他们演练一遍。",
+      "choices": [
+        {
+          "text": "按手指丈量规则严格训练。",
+          "require_item": "finger_rule",
+          "effects": {
+            "militaryLoyalty": 8,
+            "civilianAnger": 5,
+            "obsession": 6
+          },
+          "log": "你让每个人用手指丈量一栋废弃建筑的布局。有人学了三遍才合格，你让他继续练。"
+        }
+      ]
+    },
+    {
+      "id": "structure_quick_reference",
+      "title": "结构漏洞速查",
+      "conditions": "obsessionStageIndex >= 1",
+      "description": "时间紧迫，你需要快速判断一家银行的入口选择。",
+      "choices": [
+        {
+          "text": "翻开笔记，快速匹配结构漏洞。",
+          "require_item": "bank_structure_notes",
+          "effects": {
+            "civilianAnger": 6,
+            "eliteSupport": 1,
+            "obsession": 5
+          },
+          "log": "你在笔记里找到了类似的银行结构。三分钟内，你已经判断出最佳入口。"
+        },
+        {
+          "text": "不用笔记，靠经验和直觉。",
+          "effects": {
+            "obsession": 3
+          },
+          "log": "你说笔记是辅助，经验才是核心。你凭直觉选择了入口，团队跟着你走。"
+        }
+      ]
+    },
+    {
+      "id": "past_log_review",
+      "title": "行动日志复盘",
+      "conditions": "obsessionStageIndex >= 2",
+      "description": "你在复盘整个中西部行动记录，寻找规律和问题。",
+      "choices": [
+        {
+          "text": "翻开行动日志，逐次分析。",
+          "require_item": "midwest_log",
+          "effects": {
+            "militaryLoyalty": 5,
+            "obsession": 10
+          },
+          "log": "你在日志里发现了几次微小的脱序。你说这些误差累积起来就是风险。"
+        }
+      ]
+    },
+    {
+      "id": "police_analysis_rumor",
+      "title": "警方分析的传言",
+      "conditions": "eliteSupport >= 20",
+      "description": "有消息说警方正在研究一套应对你们的方法。他们可能在学习你们的时间表逻辑。",
+      "choices": [
+        {
+          "text": "改变节奏，让他们的分析失效。",
+          "effects": {
+            "civilianAnger": 4,
+            "eliteSupport": 2,
+            "obsession": 5
+          },
+          "log": "你调整了行动间隔。警方手里的分析还没做完，你们的节奏已经变了。"
+        },
+        {
+          "text": "继续原节奏，证明他们的分析追不上。",
+          "effects": {
+            "civilianAnger": 6,
+            "eliteSupport": 4,
+            "obsession": 7
+          },
+          "log": "你说警方分析是静态的，你们是动态的。他们追不上，除非你们停下来。"
+        }
+      ]
+    },
+    {
+      "id": "backup_driver_needed",
+      "title": "备用司机需求",
+      "conditions": "militaryLoyalty >= 60 && has_companion: 'james_wilson'",
+      "description": "威尔逊说如果他被堵或出事，团队需要一个备用司机。",
+      "choices": [
+        {
+          "text": "让团队里有人学会撤退路线驾驶。",
+          "require_companion": "james_wilson",
+          "effects": {
+            "militaryLoyalty": 6,
+            "obsession": 4
+          },
+          "log": "威尔逊花了三天教另一个人撤退路线。你说分工备用是团队活下去的前提。"
+        }
+      ]
+    },
+    {
+      "id": "high_pressure_job",
+      "title": "高压目标",
+      "conditions": "obsessionProgress >= 60",
+      "description": "有人提议抢一家警方重点保护的银行。你说风险太高，但回报也最高。",
+      "choices": [
+        {
+          "text": "拒绝。精确执行的前提是确定性，不是赌。",
+          "effects": {
+            "obsession": 5
+          },
+          "log": "你说高压目标意味着不确定性增加。拉姆方法的核心是确定性，不是冒险。"
+        },
+        {
+          "text": "让梅森侦察三个月再决定。",
+          "require_companion": "g_j_mason",
+          "effects": {
+            "eliteSupport": 4,
+            "obsession": 6
+          },
+          "log": "梅森说三个月侦察能找到确定性。你说三个月不够，要六个月。他点头。"
+        }
+      ]
+    },
+        {
+      "id": "equipment_upgrade",
+      "title": "装备升级",
+      "conditions": "treasury >= 300",
+      "description": "凯利说他能拿到更好的武器和工具。价格比平时高，但质量也更高。",
+      "choices": [
+        {
+          "text": "升级。工具精确度决定行动精确度。",
+          "require_companion": "matthew_kelly",
+          "effects": {
+            "treasury": -200,
+            "civilianAnger": 4,
+            "obsession": 5,
+            "add_item": {
+              "id": "precision_tools",
+              "name": "精密工具套装",
+              "icon": "🔧",
+              "type": "gear",
+              "desc": "凯利提供的升级工具包。开锁钳、测量尺、计时器——每件都比市面货精确。",
+              "passive": {
+                "civilianAnger": 1
+              }
+            }
+          },
+          "log": "凯利送来新工具。你说精确工具是精确执行的一部分，不精确的工具会导致不精确的行动。"
+        }
+      ]
+    },
+    {
+      "id": "error_tolerance_check",
+      "title": "误差容忍检查",
+      "conditions": "obsessionStageIndex >= 3",
+      "description": "你发现自己在复盘时越来越容忍不了任何误差。五秒的脱序会让你重新演练十次。",
+      "choices": [
+        {
+          "text": "继续。精确是活下去的唯一方式。",
+          "effects": {
+            "militaryLoyalty": 3,
+            "obsession": 8,
+            "dangerLevel": 3
+          },
+          "log": "团队开始理解你的执念。他们说精确没问题，但也在问是否有一天精确会变成负担。"
+        },
+        {
+          "text": "告诉自己，有些误差是人力极限。",
+          "effects": {
+            "obsession": -5,
+            "militaryLoyalty": 5
+          },
+          "log": "你强迫自己接受一点误差。这让你不舒服，但你说这是现实。"
+        }
+      ]
+    },
+    {
+      "id": "final_plan_discussion",
+      "title": "最后一次大行动讨论",
+      "conditions": "flags.final_job_ready == true",
+      "description": "团队围着时间表看。有人说这次目标太大，你说只要精确，大小不重要。",
+      "choices": [
+        {
+          "text": "确认每个人都在时间表上签字。",
+          "effects": {
+            "militaryLoyalty": 5,
+            "obsession": 10,
+            "dangerLevel": 5
+          },
+          "log": "每个人在时间表上签字。你说签字意味着承诺，承诺意味着精确执行。"
+        },
+        {
+          "text": "让梅森再侦察一次，确认入口信息。",
+          "require_companion": "g_j_mason",
+          "effects": {
+            "eliteSupport": 2,
+            "obsession": 6
+          },
+          "log": "梅森说他已经侦察了三次。你说再侦察一次。他点头，没有问为什么。"
+        }
+      ]
+    },
+    {
+      "id": "tension_before_action",
+      "title": "行动前的紧张",
+      "conditions": "dangerLevel >= 10",
+      "description": "时间表贴在墙上，每个人盯着它。有人说这次节奏比平时紧，你说节奏紧是正常的。",
+      "choices": [
+        {
+          "text": "让团队休息一晚，明天精确执行。",
+          "effects": {
+            "militaryLoyalty": 4,
+            "dangerLevel": -2
+          },
+          "log": "你说休息是精确执行的一部分。疲惫的人会脱序，脱序意味着失败。"
+        },
+        {
+          "text": "继续演练，直到每个人不需要看时间表。",
+          "effects": {
+            "militaryLoyalty": 3,
+            "obsession": 8,
+            "dangerLevel": 2
+          },
+          "log": "演练重复了五次。你说时间表要在脑子里，不是在纸上。纸上会被没收，脑子不会被搜。"
+        }
+      ]
+    }
+  ],
+  "legendary_ending": {
+    "title": "精确的代价",
+    "description": "你把抢劫变成了一门手艺。时间表、分工、撤退路线、手指丈量——这些后来被称作'拉姆方法'。同行学习它，警方研究它，你用它活了十年。",
+    "epilogue": "一次错误的入口，一次崩坏的时间表。你无法接受不精确的结局，所以你选择了一场你自己无法控制的战斗。警方后来承认，他们花了十年才理解你的方法，而你只花了最后一分钟证明它的边界。精确能让你赢十年，但一次误差就能让你输一辈子。"
+  }
+}

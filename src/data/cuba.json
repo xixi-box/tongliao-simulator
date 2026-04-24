@@ -1,0 +1,291 @@
+{
+  "scenario_id": "cuba_sugar_revolution",
+  "country_name": "古巴共和国",
+  "title": "糖、导弹与配给簿",
+  "description": "从卡斯特罗革命到特殊时期，再到旅游双轨和有限开门，古巴一直在封锁与动员之间找生路。",
+  "start_year": 1959,
+  "start_month": 1,
+  "tags": ["加勒比革命", "美帝封锁", "糖与烟", "医疗外交", "配给国家"],
+  "map_area_name": "Cuba",
+  "map_coords": [-77.7812, 21.5218],
+  "iso_code": "cu",
+  "initial_stats": {
+    "treasury": 1200,
+    "swissBank": 0,
+    "militaryLoyalty": 65,
+    "eliteSupport": 55,
+    "civilianAnger": 28,
+    "usRelation": 20,
+    "suRelation": 40,
+    "abstractness": 18
+  },
+  "presidents": [
+    {
+      "id": "fidel",
+      "name": "菲德尔·卡斯特罗",
+      "title": "胡子司令",
+      "buff_desc": "【革命动员】你能把古巴压成一台高动员国家，但封锁、糖价和大国博弈会一直卡着你的喉咙。",
+      "theme_color": "#8b0000",
+      "next_president_id": "raul",
+      "on_take_office": {
+        "effects": { "treasury": 1200, "militaryLoyalty": 65, "eliteSupport": 55, "civilianAnger": 28, "suRelation": 40 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "革命成功了。现在，古巴必须把游击队、甘蔗田和国家机器缝成一整块。"
+      },
+      "active_skills": [
+        {
+          "id": "revolutionary_speech",
+          "name": "长篇讲话",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用领袖讲话重新校准全国政治气候。",
+          "effects": { "eliteSupport": 10, "civilianAnger": -6, "abstractness": 8 },
+          "log": "在古巴，讲话本身就是一种治理工具。"
+        },
+        {
+          "id": "send_doctors_abroad",
+          "name": "输出医生",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用医疗队换外汇和外交空间。",
+          "effects": { "treasury": 180, "usRelation": 4, "suRelation": 6 },
+          "log": "古巴最好的出口，既不是糖也不是雪茄，而是白大褂。"
+        }
+      ]
+    },
+    {
+      "id": "raul",
+      "name": "劳尔·卡斯特罗",
+      "title": "账本司令",
+      "buff_desc": "【有限松动】你愿意承认国家需要一点市场和旅游现金，但你不会让这个国家真变成另一个样子。",
+      "theme_color": "#2a5d34",
+      "next_president_id": "diaz_canel",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 62, "eliteSupport": 52, "civilianAnger": 30, "abstractness": 14 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "劳尔接班了。古巴准备在不承认自己变了的前提下，做一点必要的改变。"
+      },
+      "active_skills": [
+        {
+          "id": "small_market_opening",
+          "name": "小市场放风",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "给个体户和家庭餐馆一点空间。",
+          "effects": { "treasury": 120, "civilianAnger": -5, "abstractness": 4 },
+          "log": "你没有放弃革命，只是允许它卖一点三明治。"
+        },
+        {
+          "id": "military_enterprises",
+          "name": "军方企业化",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "让军队接管旅游和外汇行业，保证改革钱先经过可靠的人。",
+          "effects": { "militaryLoyalty": 10, "treasury": 150, "eliteSupport": 6 },
+          "log": "古巴最会做生意的，常常是穿军装的人。"
+        }
+      ]
+    },
+    {
+      "id": "diaz_canel",
+      "name": "迪亚斯-卡内尔",
+      "title": "后卡斯特罗经理",
+      "buff_desc": "【后神话治理】你不再拥有革命光环，只能用行政、互联网和危机公关硬扛一个越来越现实的古巴。",
+      "theme_color": "#1f4d7a",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "eliteSupport": 45, "militaryLoyalty": 55, "civilianAnger": 35, "abstractness": 12 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "古巴进入后卡斯特罗时代。革命还在，但现在它更多靠制度惯性而不是领袖神话。"
+      },
+      "active_skills": [
+        {
+          "id": "internet_management",
+          "name": "互联网降速",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "控制线上舆情与线下动员速度。",
+          "effects": { "civilianAnger": 5, "militaryLoyalty": 6, "abstractness": 6 },
+          "log": "新时代的街头控制，有时先从网速开始。"
+        },
+        {
+          "id": "tourism_reboot",
+          "name": "旅游重启",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "努力把外汇、酒店和游客重新拉回岛上。",
+          "effects": { "treasury": 200, "eliteSupport": 5, "civilianAnger": -4 },
+          "log": "古巴再次向世界出售阳光、海滩和一种被包装好的旧时代。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "cu_defense", "name": "拉米罗·巴尔德斯", "title": "革命老卫士", "type": "defense", "ability": 8, "loyalty": 8, "abstractness": 4, "desc": "对革命老得不能再老，也硬得不能再硬。" },
+    { "id": "cu_economy", "name": "马里娜·阿维拉", "title": "糖业计划官", "type": "economy", "ability": 7, "loyalty": 6, "abstractness": 4, "desc": "知道糖、旅游和外汇该怎么凑在一起过日子。" },
+    { "id": "cu_foreign", "name": "布鲁诺·罗德里格斯", "title": "封锁答辩人", "type": "foreign", "ability": 8, "loyalty": 7, "abstractness": 5, "desc": "擅长在联合国和记者会上一遍遍解释古巴为什么还在。"}
+  ],
+  "fixed_events": [
+    {
+      "id": "revolution_1959",
+      "trigger_date": "1959-1",
+      "title": "革命赢了",
+      "is_historical": true,
+      "description": "巴蒂斯塔走了，革命政府接管哈瓦那。古巴必须决定怎样把游击队变成国家。",
+      "choices": [
+        {
+          "text": "让国家开始穿橄榄绿。",
+          "effects": { "militaryLoyalty": 10, "eliteSupport": 8, "abstractness": 6 },
+          "log": "旧古巴一夜之间过时了。"
+        }
+      ]
+    },
+    {
+      "id": "bay_of_pigs",
+      "trigger_date": "1961-4",
+      "title": "猪湾登陆",
+      "is_historical": true,
+      "description": "美国支持的入侵失败，革命政权反而借机巩固自己。",
+      "choices": [
+        {
+          "text": "把失败的入侵变成永恒宣传片。",
+          "effects": { "militaryLoyalty": 12, "usRelation": -12, "eliteSupport": 10 },
+          "log": "古巴第一次用胜利证明，小岛也能在后院里顶嘴。"
+        }
+      ]
+    },
+    {
+      "id": "missile_crisis",
+      "trigger_date": "1962-10",
+      "title": "导弹危机",
+      "is_historical": true,
+      "description": "古巴突然站到了核战争地图中央，革命国家成了超级大国对峙的前线。",
+      "choices": [
+        {
+          "text": "先活下来，再继续讲革命。",
+          "effects": { "usRelation": -10, "suRelation": 12, "abstractness": 10 },
+          "log": "古巴差一点就不是历史问题，而是世界终点。"
+        }
+      ]
+    },
+    {
+      "id": "special_period",
+      "trigger_date": "1991-12",
+      "title": "特殊时期",
+      "is_historical": true,
+      "description": "苏联没了，古巴突然失去最大输血管。灯熄了，公交停了，配给本变得比任何演讲都更重要。",
+      "choices": [
+        {
+          "text": "让全国一起勒紧裤腰带。",
+          "effects": { "treasury": -250, "civilianAnger": 18, "suRelation": -20, "abstractness": 8 },
+          "log": "古巴进入一种靠自行车、黑市和纪律撑住的生活。"
+        }
+      ]
+    },
+    {
+      "id": "raul_transition",
+      "trigger_date": "2008-2",
+      "title": "劳尔接班",
+      "is_historical": true,
+      "description": "卡斯特罗兄弟完成交班，古巴开始进入更像管理而不像史诗的时代。",
+      "choices": [
+        {
+          "text": "让账本派上来。",
+          "effects": { "trigger_exit": "resignation", "next_president": "raul", "eliteSupport": -4, "civilianAnger": 4, "abstractness": -2 },
+          "log": "革命没有结束，只是从长篇演讲切换成了内务会议。"
+        }
+      ]
+    },
+    {
+      "id": "post_castro_age",
+      "trigger_date": "2018-4",
+      "title": "后卡斯特罗时代",
+      "is_historical": true,
+      "description": "迪亚斯-卡内尔上台，古巴第一次由不姓卡斯特罗的人执政。",
+      "choices": [
+        {
+          "text": "让经理人接手神话遗产。",
+          "effects": { "trigger_exit": "resignation", "next_president": "diaz_canel", "eliteSupport": -4, "civilianAnger": 5, "abstractness": 4 },
+          "log": "没有神话光环的古巴，终于得学着像一个普通国家那样处理麻烦。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "sugar_harvest_shortfall",
+      "title": "甘蔗收成不如广播稿",
+      "description": "糖业部门的口号很响，但产量总没有口号高。",
+      "conditions": "treasury < 1300",
+      "choices": [
+        {
+          "text": "先把报表写得像丰收。",
+          "effects": { "treasury": 100, "abstractness": 6, "civilianAnger": 3 },
+          "log": "计划经济里最顽强的作物，往往是统计表。"
+        }
+      ]
+    },
+    {
+      "id": "miami_family_remittance",
+      "title": "迈阿密包裹",
+      "description": "封锁没能阻止亲戚关系。美元、药品和洗发水还是会从佛州漂回来。",
+      "conditions": "year >= 1995",
+      "choices": [
+        {
+          "text": "让亲情替国家输血。",
+          "effects": { "treasury": 140, "civilianAnger": -4, "usRelation": 4 },
+          "log": "古巴和迈阿密最牢固的桥，从来不是外交，而是家人。"
+        }
+      ]
+    },
+    {
+      "id": "hotel_dual_currency",
+      "title": "双轨货币酒店",
+      "description": "游客花一种钱，本国人用另一种钱。古巴越来越熟悉两套现实并行的生活。",
+      "conditions": "year >= 1993",
+      "choices": [
+        {
+          "text": "先赚外汇，再解释平等。",
+          "effects": { "treasury": 130, "eliteSupport": 5, "civilianAnger": 6 },
+          "log": "革命并没有取消等级，只是给等级换了外汇柜台。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "ration_book_state",
+      "name": "配给簿国家",
+      "description": "用配给和纪律保证没人彻底饿死，也保证没人真正自由消费。",
+      "cost_ap": 2,
+      "monthly_effects": { "civilianAnger": -4, "treasury": -60, "abstractness": 4 },
+      "require_tag": "配给国家",
+      "icon": "📒",
+      "exclusive": true
+    },
+    {
+      "id": "doctor_diplomacy",
+      "name": "医生外交",
+      "description": "把医生变成古巴最稳定的外交和外汇工具。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 85, "usRelation": 4, "suRelation": 4 },
+      "require_tag": "医疗外交",
+      "icon": "🩺",
+      "exclusive": true
+    },
+    {
+      "id": "embargo_resilience",
+      "name": "封锁韧性工程",
+      "description": "默认美国封锁不会消失，于是把整个国家都建成长期应急模式。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 2, "usRelation": -4 },
+      "require_tag": "美帝封锁",
+      "icon": "🚫",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

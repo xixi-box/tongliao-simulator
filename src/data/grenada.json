@@ -1,0 +1,1145 @@
+{
+  "scenario_id": "grenada_revolution_and_rescue",
+  "country_name": "格林纳达",
+  "title": "加勒比小岛的大国空投点",
+  "description": "格林纳达不大，但足够让冷战、社会主义、党内清洗和美国入侵在几年内全部落地。香料岛的政治密度，远超岛的面积。从盖里强人到毕晓普革命，再到科尔德政变和美国入侵，小岛演绎了整个冷战的压缩版。",
+  "start_year": 1974,
+  "start_month": 2,
+  "tags": ["加勒比小国", "左翼政变", "党内清洗", "美国入侵", "香料经济", "革命施工", "冷战压缩版"],
+  "map_area_name": "Grenada",
+  "map_coords": [-61.679, 12.1165],
+  "iso_code": "gd",
+  "initial_stats": {
+    "treasury": 760,
+    "swissBank": 90,
+    "militaryLoyalty": 58,
+    "eliteSupport": 54,
+    "civilianAnger": 28,
+    "usRelation": 42,
+    "suRelation": 30,
+    "abstractness": 18
+  },
+  "presidents": [
+    {
+      "id": "gairy",
+      "name": "埃里克·盖里",
+      "title": "独立后的强人总理",
+      "buff_desc": "【私家打手治岛】威慑有效，但每一次粗暴维稳都在给反对派攒口实。你的猫鼬帮是岛上的另一种政府。",
+      "theme_color": "#7a3d1c",
+      "portrait": "/presidents/gairy.jpg",
+      "tags": ["强人统治", "私家打手"],
+      "next_president_id": "bishop",
+      "on_take_office": {
+        "effects": { "treasury": 760, "militaryLoyalty": 58, "civilianAnger": 28, "eliteSupport": 54 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "格林纳达独立了，治理方式还是很像私人地盘。猫鼬帮是你的另一种政府。"
+      },
+      "active_skills": [
+        {
+          "id": "mongoose_gang",
+          "name": "猫鼬帮出动",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "description": "用私家打手在街头制造安静。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 8, "eliteSupport": -2 },
+          "result_text": "街头暂时安静了，反对派名单变长了。"
+        },
+        {
+          "id": "spice_export_push",
+          "name": "香料出口推动",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "让肉豆蔻和可可继续支撑财政。",
+          "effects": { "treasury": 80, "eliteSupport": 4 },
+          "result_text": "香料岛的财政，仍然靠香料说话。"
+        },
+        {
+          "id": "foreign_tourism_pitch",
+          "name": "外国旅游推介",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把小岛包装成加勒比阳光目的地。",
+          "effects": { "treasury": 60, "usRelation": 3, "civilianAnger": -2 },
+          "result_text": "旅游收入继续，但岛上工人开始问谁在拿大头。"
+        }
+      ]
+    },
+    {
+      "id": "bishop",
+      "name": "莫里斯·毕晓普",
+      "title": "新宝石运动领袖",
+      "buff_desc": "【革命施工队】群众热情和对外援助都能拉起来，但你得先压住内部路线斗争。革命需要热情，也需要资金。",
+      "theme_color": "#b22222",
+      "portrait": "/presidents/bishop.jpg",
+      "tags": ["革命施工", "左翼政变"],
+      "next_president_id": "coard_junta",
+      "on_take_office": {
+        "effects": { "treasury": 820, "suRelation": 48, "eliteSupport": 68, "civilianAnger": 20, "usRelation": 35, "abstractness": 25 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "革命政府上台。机场、学校和群众大会一起开工。小岛进入冷战高密度模式。"
+      },
+      "active_skills": [
+        {
+          "id": "mass_mobilization",
+          "name": "群众动员",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用群众大会和口号制造革命热情。",
+          "effects": { "eliteSupport": 8, "treasury": -70, "suRelation": 5 },
+          "result_text": "岛上到处都是口号和工地。热情是真的，资金缺口也是真的。"
+        },
+        {
+          "id": "cuba_aid_request",
+          "name": "古巴援助请求",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "description": "向哈瓦那请求工程和教育援助。",
+          "effects": { "treasury": 100, "suRelation": 8, "usRelation": -6, "abstractness": 5 },
+          "result_text": "古巴工程队来了，跑道在变长，美国疑心也在变长。"
+        },
+        {
+          "id": "international_solidarity",
+          "name": "国际团结宣传",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用革命语言争取国际左翼支持。",
+          "effects": { "suRelation": 6, "abstractness": 8, "treasury": 40 },
+          "result_text": "小岛学会了用革命语言换取另一种外部支持。"
+        }
+      ]
+    },
+    {
+      "id": "coard_junta",
+      "name": "科尔德军政集团",
+      "title": "把革命开成内斗的人",
+      "buff_desc": "【路线斗争失控】军队表面服从，民间和外部都在迅速离心。你的政变把革命变成了美国的借口。",
+      "theme_color": "#4b1f1f",
+      "portrait": "/presidents/coard.jpg",
+      "tags": ["党内清洗", "路线斗争"],
+      "next_president_id": "post_invasion_governor",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 64, "eliteSupport": 40, "civilianAnger": 44, "usRelation": 20, "abstractness": 30 },
+        "clear_policies": false,
+        "clear_cabinet": true,
+        "message": "党内路线之争发展成武装夺权。岛上的革命开始吞自己。外部雷达对准了小岛。"
+      },
+      "active_skills": [
+        {
+          "id": "curfew_rule",
+          "name": "全岛宵禁",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "description": "用军队和宵禁控制岛上的恐惧。",
+          "effects": { "militaryLoyalty": 7, "civilianAnger": 7, "usRelation": -6 },
+          "result_text": "街上安静下来，外部雷达也对准了你。"
+        },
+        {
+          "id": "internal_purge",
+          "name": "内部清洗",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "清理党内异见者，巩固路线斗争成果。",
+          "effects": { "eliteSupport": -8, "militaryLoyalty": 4, "abstractness": 5 },
+          "result_text": "清洗巩固了政权，但也制造了更多敌人。"
+        }
+      ]
+    },
+    {
+      "id": "post_invasion_governor",
+      "name": "战后过渡政府",
+      "title": "美国占领后的重建者",
+      "buff_desc": "【占领遗产】你得在美军撤退后，把小岛重新包装成正常的加勒比国家。但革命的记忆不会消失。",
+      "theme_color": "#3d5c8a",
+      "portrait": "/presidents/post_invasion.jpg",
+      "tags": ["战后重建", "占领遗产"],
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 600, "militaryLoyalty": 50, "eliteSupport": 55, "civilianAnger": 30, "usRelation": 70, "abstractness": 20 },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "美军撤退后，过渡政府开始重建小岛。但革命的遗产不会消失。"
+      },
+      "active_skills": [
+        {
+          "id": "reconstruction_fund",
+          "name": "重建基金",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用美国和国际援助重建基础设施。",
+          "effects": { "treasury": 120, "usRelation": 6, "abstractness": -4 },
+          "result_text": "重建基金把小岛恢复成正常的加勒比目的地。"
+        },
+        {
+          "id": "democratic_transition_pitch",
+          "name": "民主转型推介",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把小岛包装成民主转型的成功案例。",
+          "effects": { "usRelation": 8, "abstractness": 5, "civilianAnger": -4 },
+          "result_text": "民主转型的叙事，掩盖了入侵的遗产。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "tourism_officer",
+      "name": "旅游与香料推广官",
+      "title": "让革命岛也有明信片收入",
+      "type": "economy",
+      "ability": 6,
+      "loyalty": 6,
+      "abstractness": 5,
+      "desc": "擅长把加勒比阳光和肉豆蔻翻译成预算。",
+      "monthly_effects": { "treasury": 45, "civilianAnger": -1 }
+    },
+    {
+      "id": "cadre_trainer",
+      "name": "群众组织教官",
+      "title": "会写横幅也会点名批评",
+      "type": "foreign",
+      "ability": 7,
+      "loyalty": 7,
+      "abstractness": 6,
+      "desc": "擅长动员群众和制造革命语言。",
+      "monthly_effects": { "eliteSupport": 3, "abstractness": 2 }
+    },
+    {
+      "id": "airport_engineer",
+      "name": "机场工程总管",
+      "title": "每一袋水泥都有国际含义",
+      "type": "economy",
+      "ability": 8,
+      "loyalty": 6,
+      "abstractness": 7,
+      "desc": "管理机场扩建，知道跑道长度和外交含义的关系。",
+      "monthly_effects": { "treasury": 30, "suRelation": 2 }
+    },
+    {
+      "id": "coast_guard_chief",
+      "name": "海岸警备负责人",
+      "title": "负责看见美国军舰之前的最后一道岗",
+      "type": "defense",
+      "ability": 6,
+      "loyalty": 6,
+      "abstractness": 5,
+      "desc": "小岛的海防线，看见美国军舰是最后一道岗。",
+      "monthly_effects": { "militaryLoyalty": 2, "usRelation": -1 }
+    },
+    {
+      "id": "revolutionary_cadre",
+      "name": "革命干部",
+      "title": "新宝石运动核心成员",
+      "type": "foreign",
+      "ability": 7,
+      "loyalty": 8,
+      "abstractness": 8,
+      "desc": "革命的忠实执行者，但也可能成为路线斗争的参与者。",
+      "monthly_effects": { "eliteSupport": 4, "abstractness": 3 }
+    },
+    {
+      "id": "spice_trade_master",
+      "name": "香料贸易总管",
+      "title": "肉豆蔻与可可的财政翻译官",
+      "type": "economy",
+      "ability": 7,
+      "loyalty": 6,
+      "abstractness": 4,
+      "desc": "熟悉国际香料市场和出口收入。",
+      "monthly_effects": { "treasury": 50, "eliteSupport": 2 }
+    },
+    {
+      "id": "defense_militia_coord",
+      "name": "民兵协调官",
+      "title": "人民民兵的组织者",
+      "type": "defense",
+      "ability": 6,
+      "loyalty": 7,
+      "abstractness": 6,
+      "desc": "负责组织革命民兵和自卫力量。",
+      "monthly_effects": { "militaryLoyalty": 3, "civilianAnger": 1 }
+    },
+    {
+      "id": "education_reformer",
+      "name": "教育改革官",
+      "title": "革命学校的建设者",
+      "type": "foreign",
+      "ability": 6,
+      "loyalty": 6,
+      "abstractness": 6,
+      "desc": "用教育改革制造革命合法性。",
+      "monthly_effects": { "civilianAnger": -2, "abstractness": 3 }
+    },
+    {
+      "id": "post_invasion_admin",
+      "name": "战后行政官",
+      "title": "重建过渡的执行者",
+      "type": "economy",
+      "ability": 6,
+      "loyalty": 5,
+      "abstractness": 4,
+      "desc": "管理战后重建和过渡政府的日常。",
+      "monthly_effects": { "treasury": 25, "abstractness": -2 }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_grenada",
+      "title": "独立日",
+      "trigger_date": "1974-2",
+      "is_historical": true,
+      "description": "格林纳达从英国独立，岛变成了国家，但国内政治没有因此自动文明起来。盖里的强人统治延续。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "继续用私家打手治岛。",
+          "effects": { "eliteSupport": 6, "treasury": 90, "abstractness": 4 },
+          "log": "独立的格林纳达，治理方式还是私人地盘。"
+        }
+      ]
+    },
+    {
+      "id": "mongoose_gang_incident",
+      "title": "猫鼬帮暴力事件",
+      "trigger_date": "1974-6",
+      "is_historical": true,
+      "description": "盖里的私家打手猫鼬帮镇压反对派示威，暴力引发国际关注。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "继续让猫鼬帮维持秩序。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 10, "eliteSupport": -4 },
+          "log": "猫鼬帮的暴力在给反对派攒口实。"
+        }
+      ]
+    },
+    {
+      "id": "spice_price_drop",
+      "title": "香料价格下跌",
+      "trigger_date": "1975-9",
+      "is_historical": true,
+      "description": "国际肉豆蔻价格下跌，香料岛财政压力上升。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "调整预算，继续出口。",
+          "effects": { "treasury": -80, "eliteSupport": -4 },
+          "log": "香料岛的财政，绑在看不见的市场线上。"
+        }
+      ]
+    },
+    {
+      "id": "opposition_growth",
+      "title": "反对派壮大",
+      "trigger_date": "1976-3",
+      "is_historical": true,
+      "description": "新宝石运动在地下壮大，革命语言开始在岛上传播。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用猫鼬帮压制新宝石。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 8, "abstractness": 6 },
+          "log": "压制让反对派更隐蔽，也更激进。"
+        }
+      ]
+    },
+    {
+      "id": "election_rigging",
+      "title": "选举舞弊",
+      "trigger_date": "1976-12",
+      "is_historical": true,
+      "description": "盖里在选举中舞弊，确保自己继续执政。反对派愤怒积累。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "用舞弊保住政权。",
+          "effects": { "eliteSupport": 6, "civilianAnger": 12, "abstractness": 6 },
+          "log": "舞弊可以保住选举，但保不住政治稳定。"
+        }
+      ]
+    },
+    {
+      "id": "labor_strike",
+      "title": "劳工罢工",
+      "trigger_date": "1977-6",
+      "is_historical": true,
+      "description": "港口和农业工人罢工，抗议低工资和盖里的强人统治。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用猫鼬帮清理罢工。",
+          "effects": { "militaryLoyalty": 5, "civilianAnger": 12, "treasury": -40 },
+          "log": "罢工被压住了，但罢工的记忆还在。"
+        },
+        {
+          "text": "妥协，提高工资。",
+          "effects": { "treasury": -60, "civilianAnger": -6, "eliteSupport": -4 },
+          "log": "妥协缓解了罢工，但也承认了工人力量。"
+        }
+      ]
+    },
+    {
+      "id": "new_jewel_growth",
+      "title": "新宝石运动扩张",
+      "trigger_date": "1978-6",
+      "is_historical": true,
+      "description": "毕晓普的新宝石运动在民间和知识分子中扩张，革命组织成熟。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "继续压制，但地下组织已经成熟。",
+          "effects": { "abstractness": 8, "civilianAnger": 6 },
+          "log": "压制不会消除革命，只会推迟爆发。"
+        }
+      ]
+    },
+    {
+      "id": "new_jewel_coup",
+      "title": "新宝石运动政变",
+      "trigger_date": "1979-3-13",
+      "is_historical": true,
+      "description": "毕晓普推翻盖里，小岛瞬间切进冷战高密度模式。革命政府上台，国际目光聚焦。",
+      "weight": 10,
+      "choices": [
+        {
+          "text": "革命成功，开始施工。",
+          "effects": { "next_president": "bishop", "eliteSupport": 10, "suRelation": 10, "usRelation": -6, "abstractness": 8 },
+          "log": "格林纳达进入革命时代，冷战雷达开始对准小岛。"
+        }
+      ]
+    },
+    {
+      "id": "revolution_first_months",
+      "title": "革命初期动员",
+      "trigger_date": "1979-4",
+      "is_historical": true,
+      "description": "革命政府开始群众动员，免费教育和医疗，小岛进入施工高潮。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "用群众动员制造革命热情。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -8, "treasury": -60, "abstractness": 6 },
+          "log": "岛上到处都是口号和工地。革命的热情是真的，资金的缺口也是真的。"
+        }
+      ]
+    },
+    {
+      "id": "cuba_relation_open",
+      "title": "古巴关系开启",
+      "trigger_date": "1979-8",
+      "is_historical": true,
+      "description": "毕晓普与卡斯特罗建立密切关系，古巴开始提供工程和教育援助。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "接受古巴援助，走社会主义路。",
+          "effects": { "suRelation": 12, "usRelation": -8, "treasury": 80, "abstractness": 8 },
+          "log": "古巴工程队来了，跑道在变长，美国疑心也在变长。"
+        }
+      ]
+    },
+    {
+      "id": "airport_construction_start",
+      "title": "机场扩建启动",
+      "trigger_date": "1980-1",
+      "is_historical": true,
+      "description": "革命政府启动国际机场扩建，工程由古巴和苏联援助支持。美国开始关注跑道用途。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "让机场成为革命象征。",
+          "effects": { "treasury": -100, "suRelation": 6, "usRelation": -4, "abstractness": 8 },
+          "log": "每一袋水泥都有国际含义。跑道的长度，决定了外交的含义。"
+        }
+      ]
+    },
+    {
+      "id": "us_pressure_start",
+      "title": "美国施压开始",
+      "trigger_date": "1980-6",
+      "is_historical": true,
+      "description": "华盛顿开始公开批评格林纳达革命政府，威胁经济制裁。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用革命语言回应美国。",
+          "effects": { "usRelation": -6, "suRelation": 4, "abstractness": 6 },
+          "log": "革命的修辞，可以换取另一种外部支持。"
+        },
+        {
+          "text": "低调处理，避免对抗。",
+          "effects": { "usRelation": 2, "abstractness": -2 },
+          "log": "低调可以缓解压力，但也会损害革命形象。"
+        }
+      ]
+    },
+    {
+      "id": "people_militia_creation",
+      "title": "人民民兵成立",
+      "trigger_date": "1980-10",
+      "is_historical": true,
+      "description": "革命政府成立人民民兵，用群众武装补充正规军。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "让民兵成为革命保卫力量。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 4, "abstractness": 6 },
+          "log": "民兵是革命的另一种象征，也是另一种风险。"
+        }
+      ]
+    },
+    {
+      "id": "soviet_aid_arrival",
+      "title": "苏联援助到达",
+      "trigger_date": "1981-3",
+      "is_historical": true,
+      "description": "苏联提供更多援助，军事装备和经济支持。冷战对小岛的密度继续上升。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "接受苏联援助，加深冷战站队。",
+          "effects": { "suRelation": 10, "usRelation": -8, "treasury": 100, "militaryLoyalty": 4 },
+          "log": "小岛越来越像一个冷战压缩版，所有大国都在看着。"
+        }
+      ]
+    },
+    {
+      "id": "internal_tension_start",
+      "title": "内部张力开始",
+      "trigger_date": "1981-10",
+      "is_historical": true,
+      "description": "革命政府内部出现路线斗争，毕晓普与科尔德之间的分歧加剧。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用妥协缓解内部张力。",
+          "effects": { "eliteSupport": -4, "abstractness": 4 },
+          "log": "妥协可以缓解张力，但也会暴露分歧。"
+        },
+        {
+          "text": "压制异议，巩固路线。",
+          "effects": { "eliteSupport": 4, "abstractness": 6, "civilianAnger": 4 },
+          "log": "压制巩固了路线，但也制造了敌人。"
+        }
+      ]
+    },
+    {
+      "id": "reagan_pressure",
+      "title": "里根施压升级",
+      "trigger_date": "1982-3",
+      "is_historical": true,
+      "description": "里根政府公开把格林纳达列为安全问题，威胁干预。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "用革命语言对抗里根。",
+          "effects": { "usRelation": -10, "suRelation": 8, "abstractness": 10 },
+          "log": "里根的威胁，成为革命动员的另一种资源。"
+        }
+      ]
+    },
+    {
+      "id": "education_reform_push",
+      "title": "教育改革推进",
+      "trigger_date": "1982-9",
+      "is_historical": true,
+      "description": "革命政府推进免费教育和识字运动，提高民间支持。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "让教育成为革命成果。",
+          "effects": { "civilianAnger": -8, "abstractness": 6, "treasury": -50 },
+          "log": "教育改革制造了革命合法性，也制造了预算压力。"
+        }
+      ]
+    },
+    {
+      "id": "internal_coup_plot",
+      "title": "内部政变阴谋",
+      "trigger_date": "1983-7",
+      "is_historical": true,
+      "description": "科尔德开始策划内部政变，路线斗争进入武装阶段。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "察觉阴谋，但来不及阻止。",
+          "effects": { "militaryLoyalty": -4, "eliteSupport": -6, "abstractness": 8 },
+          "log": "路线斗争从会议室进入军营。"
+        }
+      ]
+    },
+    {
+      "id": "coard_coup",
+      "title": "科尔德政变",
+      "trigger_date": "1983-10-12",
+      "is_historical": true,
+      "description": "科尔德发动党内政变，软禁毕晓普。革命开始吞自己。",
+      "weight": 9,
+      "choices": [
+        {
+          "text": "政变成功，但恐惧开始。",
+          "effects": { "next_president": "coard_junta", "eliteSupport": -10, "civilianAnger": 16, "militaryLoyalty": 8 },
+          "log": "党内枪口把革命变成了美国的借口。"
+        }
+      ]
+    },
+    {
+      "id": "bishop_killed",
+      "title": "毕晓普遇害",
+      "trigger_date": "1983-10-19",
+      "is_historical": true,
+      "description": "毕晓普在政变混乱中被杀，革命在党内枪口下自爆。外部世界看见的是一个可以被接管的小岛。",
+      "weight": 10,
+      "choices": [
+        {
+          "text": "革命的悲剧，美国的借口。",
+          "effects": { "eliteSupport": -12, "civilianAnger": 12, "militaryLoyalty": -5, "abstractness": 8 },
+          "log": "毕晓普的死，让入侵有了理由。"
+        }
+      ]
+    },
+    {
+      "id": "operation_urgent_fury",
+      "title": "美国入侵",
+      "trigger_date": "1983-10-25",
+      "is_historical": true,
+      "description": "美军、加勒比盟友和大量镜头一起登陆。你的主权被快速整理成新闻素材。7天的入侵结束了革命。",
+      "weight": 10,
+      "choices": [
+        {
+          "text": "入侵结束，革命终结。",
+          "effects": { "next_president": "post_invasion_governor", "militaryLoyalty": -10, "usRelation": 12, "treasury": -150, "civilianAnger": 6, "suRelation": -20 },
+          "log": "美军用7天整理了一个小岛，革命的遗产被镜头整理成新闻。"
+        }
+      ]
+    },
+    {
+      "id": "post_invasion_occupation",
+      "title": "占领期",
+      "trigger_date": "1983-11",
+      "is_historical": true,
+      "description": "美军占领小岛，过渡政府开始筹备。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "让占领成为过渡。",
+          "effects": { "usRelation": 8, "treasury": -80, "abstractness": -4 },
+          "log": "占领期把革命遗产整理成占领遗产。"
+        }
+      ]
+    },
+    {
+      "id": "transition_government_1984",
+      "title": "过渡政府选举",
+      "trigger_date": "1984-11",
+      "is_historical": true,
+      "description": "过渡政府举行选举，小岛回归文人政治但革命的记忆不会消失。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "用选举包装过渡。",
+          "effects": { "civilianAnger": -4, "usRelation": 6, "abstractness": 4 },
+          "log": "选举把入侵的遗产包装成民主转型。"
+        }
+      ]
+    },
+    {
+      "id": "spice_recovery",
+      "title": "香料出口恢复",
+      "trigger_date": "1985-6",
+      "is_historical": true,
+      "description": "战后香料出口恢复，小岛财政开始正常化。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "让香料继续支撑财政。",
+          "effects": { "treasury": 80, "eliteSupport": 4 },
+          "log": "香料岛恢复了香料岛的节奏，但革命的记忆还在。"
+        }
+      ]
+    },
+    {
+      "id": "tourism_recovery",
+      "title": "旅游恢复",
+      "trigger_date": "1986-3",
+      "is_historical": true,
+      "description": "加勒比旅游恢复，小岛重新成为阳光目的地。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "用旅游收入重建财政。",
+          "effects": { "treasury": 70, "civilianAnger": -4, "usRelation": 4 },
+          "log": "旅游把入侵的记忆包装成加勒比阳光。"
+        }
+      ]
+    },
+    {
+      "id": "revolution_memory_tension",
+      "title": "革命记忆张力",
+      "trigger_date": "1988-10",
+      "is_historical": true,
+      "description": "革命五周年，岛上的左翼记忆开始重新浮现。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "用民主叙事压制革命记忆。",
+          "effects": { "abstractness": -4, "civilianAnger": 4 },
+          "log": "压制不会消除记忆，只会让记忆更隐蔽。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "spice_exports",
+      "title": "香料出口旺季",
+      "weight": 8,
+      "description": "肉豆蔻和可可总算提醒大家，这里本来是个会做生意的小岛。",
+      "choices": [
+        {
+          "text": "让香料继续支撑财政。",
+          "effects": { "treasury": 75, "eliteSupport": 2 },
+          "log": "香料岛的财政，仍然靠香料说话。"
+        }
+      ]
+    },
+    {
+      "id": "student_scholarship",
+      "title": "学生奖学金团出海",
+      "weight": 5,
+      "description": "年轻人被送出去学习，也顺便学会别的制度可以怎么运作。",
+      "choices": [
+        {
+          "text": "让教育成为出口。",
+          "effects": { "usRelation": 2, "civilianAnger": -1, "abstractness": 3 },
+          "log": "学生出国，学会了另一种制度语言。"
+        }
+      ]
+    },
+    {
+      "id": "cuban_builders",
+      "title": "古巴工程队到场",
+      "weight": 6,
+      "description": "跑道在变长，美国疑心也在变长。",
+      "require": "suRelation > 40",
+      "choices": [
+        {
+          "text": "让古巴工程队继续施工。",
+          "effects": { "treasury": 50, "suRelation": 4, "usRelation": -3 },
+          "log": "古巴工程队来了，跑道在变长，美国疑心也在变长。"
+        }
+      ]
+    },
+    {
+      "id": "island_rumor",
+      "title": "岛上传言满天飞",
+      "weight": 7,
+      "description": "在足够小的岛上，流言的传播速度接近行政命令。",
+      "choices": [
+        {
+          "text": "用宣传控制传言。",
+          "effects": { "civilianAnger": 4, "abstractness": 2 },
+          "log": "小岛的传言，比官方广播更快。"
+        }
+      ]
+    },
+    {
+      "id": "tourism_season",
+      "title": "旅游旺季",
+      "weight": 6,
+      "description": "加勒比阳光继续吸引游客，收入缓解财政压力。",
+      "choices": [
+        {
+          "text": "用旅游收入缝补财政。",
+          "effects": { "treasury": 60, "civilianAnger": -2 },
+          "log": "旅游把革命的外衣缝成明信片。"
+        }
+      ]
+    },
+    {
+      "id": "hurricane_warning",
+      "title": "飓风预警",
+      "weight": 5,
+      "description": "加勒比海的飓风季节让小岛紧张。",
+      "choices": [
+        {
+          "text": "准备应急，减少损失。",
+          "effects": { "treasury": -40, "civilianAnger": 2 },
+          "log": "飓风是小岛的另一种不确定。"
+        }
+      ]
+    },
+    {
+      "id": "internal_debate",
+      "title": "内部路线辩论",
+      "weight": 6,
+      "require": "abstractness > 20",
+      "description": "革命政府内部再次出现路线分歧。",
+      "choices": [
+        {
+          "text": "用妥协缓解分歧。",
+          "effects": { "eliteSupport": -4, "abstractness": 3 },
+          "log": "妥协可以缓解分歧，但也暴露分歧。"
+        },
+        {
+          "text": "压制异议，巩固路线。",
+          "effects": { "eliteSupport": 4, "abstractness": 6, "civilianAnger": 4 },
+          "log": "压制巩固了路线，但也制造了敌人。"
+        }
+      ]
+    },
+    {
+      "id": "us_threat_event",
+      "title": "美国威胁",
+      "weight": 6,
+      "require": "usRelation < 40",
+      "description": "华盛顿再次公开威胁干预。",
+      "choices": [
+        {
+          "text": "用革命语言对抗威胁。",
+          "effects": { "usRelation": -6, "suRelation": 6, "abstractness": 6 },
+          "log": "美国的威胁，成为革命动员的资源。"
+        },
+        {
+          "text": "低调处理，避免激化。",
+          "effects": { "usRelation": 2, "abstractness": -2 },
+          "log": "低调可以缓解压力，但也会损害革命形象。"
+        }
+      ]
+    },
+    {
+      "id": "mass_rally",
+      "title": "群众大会",
+      "weight": 6,
+      "require": "eliteSupport > 60",
+      "description": "群众大会再次在广场举行，口号和热情一起高涨。",
+      "choices": [
+        {
+          "text": "让群众大会制造热情。",
+          "effects": { "eliteSupport": 6, "treasury": -30, "abstractness": 4 },
+          "log": "群众大会的热情，是革命最直接的表达。"
+        }
+      ]
+    },
+    {
+      "id": "international_media",
+      "title": "国际媒体聚焦",
+      "weight": 5,
+      "description": "外国记者来到小岛，报道革命或入侵后的重建。",
+      "choices": [
+        {
+          "text": "用媒体制造革命或重建叙事。",
+          "effects": { "abstractness": 5, "treasury": 20 },
+          "log": "小岛的国际曝光，决定外部支持的方向。"
+        }
+      ]
+    },
+    {
+      "id": "soviet_aid_event",
+      "title": "苏联援助事件",
+      "weight": 5,
+      "require": "suRelation > 45",
+      "description": "苏联提供更多援助，冷战站队继续加深。",
+      "choices": [
+        {
+          "text": "接受援助，加深站队。",
+          "effects": { "suRelation": 6, "usRelation": -4, "treasury": 60 },
+          "log": "苏联援助加深了冷战密度，也加深了美国疑心。"
+        }
+      ]
+    },
+    {
+      "id": "labor_dispute",
+      "title": "劳工争议",
+      "weight": 5,
+      "require": "civilianAnger > 25",
+      "description": "工人再次提出工资和待遇问题。",
+      "choices": [
+        {
+          "text": "妥协，提高待遇。",
+          "effects": { "treasury": -40, "civilianAnger": -4 },
+          "log": "妥协可以缓解争议，但也承认工人力量。"
+        },
+        {
+          "text": "用革命语言压制争议。",
+          "effects": { "civilianAnger": 6, "abstractness": 4 },
+          "log": "压制争议不会消除争议，只会推迟争议。"
+        }
+      ]
+    },
+    {
+      "id": "militia_tension",
+      "title": "民兵张力",
+      "weight": 5,
+      "require": "militaryLoyalty < 60",
+      "description": "人民民兵与正规军之间出现协调问题。",
+      "choices": [
+        {
+          "text": "协调民兵和军队。",
+          "effects": { "militaryLoyalty": 4, "treasury": -20 },
+          "log": "民兵和军队的协调，是革命保卫的核心。"
+        }
+      ]
+    },
+    {
+      "id": "tourism_boom",
+      "title": "旅游繁荣",
+      "weight": 6,
+      "require": "usRelation > 50",
+      "description": "战后旅游繁荣，小岛财政受益。",
+      "choices": [
+        {
+          "text": "让旅游成为财政支柱。",
+          "effects": { "treasury": 80, "civilianAnger": -4, "usRelation": 4 },
+          "log": "旅游把入侵的遗产包装成加勒比阳光。"
+        }
+      ]
+    },
+    {
+      "id": "revolution_memory_event",
+      "title": "革命记忆事件",
+      "weight": 5,
+      "description": "革命的记忆在小岛上再次浮现。",
+      "choices": [
+        {
+          "text": "用民主叙事压制记忆。",
+          "effects": { "abstractness": -3, "civilianAnger": 3 },
+          "log": "压制不会消除记忆，只会让记忆更隐蔽。"
+        },
+        {
+          "text": "承认历史，但不让它主导。",
+          "effects": { "abstractness": 4, "civilianAnger": -2 },
+          "log": "承认历史可以缓解张力，但也承认了遗产。"
+        }
+      ]
+    },
+    {
+      "id": "chain_us_pressure_buildup",
+      "title": "美国压力积累链",
+      "weight": 6,
+      "require": "usRelation < 35",
+      "description": "美国压力持续积累，入侵的可能性上升。",
+      "choices": [
+        {
+          "text": "用苏联关系对冲。",
+          "effects": { "suRelation": 4, "usRelation": -4, "abstractness": 5 },
+          "log": "对冲不会消除压力，只会加深站队。"
+        }
+      ]
+    },
+    {
+      "id": "chain_internal_tension_buildup",
+      "title": "内部张力积累链",
+      "weight": 6,
+      "require": "abstractness > 25",
+      "description": "内部路线斗争继续积累，政变风险上升。",
+      "choices": [
+        {
+          "text": "用妥协缓解张力。",
+          "effects": { "eliteSupport": -4, "abstractness": 2 },
+          "log": "妥协可以缓解张力，但也会暴露分歧。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "airport_revolution",
+      "name": "革命机场工程",
+      "description": "修国际机场，顺便让每个大国都来猜它到底干什么用。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 45, "suRelation": 3, "usRelation": -2, "abstractness": 4 },
+      "tags": ["基建", "冷战误读"],
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 7,
+          "base_effects": { "treasury": 20 },
+          "effects_per_ability": { "suRelation": 1 }
+        }
+      },
+      "triggers": {
+        "event": "airport_construction_start",
+        "delay": 6,
+        "activate_flag": "airport_active"
+      }
+    },
+    {
+      "id": "people_militias",
+      "name": "人民民兵体系",
+      "description": "把支持者组织成革命自卫力量。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 2, "abstractness": 2 },
+      "tags": ["民兵", "岛上革命"],
+      "exclusive": false,
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 6,
+          "min_loyalty": 6,
+          "base_effects": { "militaryLoyalty": 2 },
+          "effects_per_ability": { "militaryLoyalty": 1 }
+        }
+      },
+      "triggers": {
+        "event": "people_militia_creation",
+        "delay": 3,
+        "activate_flag": "militia_active"
+      }
+    },
+    {
+      "id": "tourism_patch",
+      "name": "旅游缝补财政",
+      "description": "一边喊革命口号，一边继续卖加勒比阳光。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 55, "civilianAnger": -1, "usRelation": 2 },
+      "tags": ["旅游", "小岛续命"],
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 6,
+          "base_effects": { "treasury": 15 },
+          "effects_per_ability": { "civilianAnger": -1 }
+        }
+      }
+    },
+    {
+      "id": "spice_export_policy",
+      "name": "香料出口政策",
+      "description": "让肉豆蔻和可可继续支撑财政。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 50, "eliteSupport": 2 },
+      "tags": ["香料", "财政支柱"],
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 6,
+          "base_effects": { "treasury": 20 },
+          "effects_per_ability": { "eliteSupport": 1 }
+        }
+      },
+      "triggers": {
+        "delay": 12,
+        "activate_flag": "spice_policy_active"
+      }
+    },
+    {
+      "id": "revolutionary_education",
+      "name": "革命教育政策",
+      "description": "用免费教育和识字运动制造革命合法性。",
+      "cost_ap": 1,
+      "monthly_effects": { "civilianAnger": -4, "abstractness": 4, "treasury": -25 },
+      "tags": ["教育", "革命成果"],
+      "exclusive": false,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "abstractness": 2 },
+          "effects_per_ability": { "civilianAnger": -1 }
+        }
+      },
+      "triggers": {
+        "event": "education_reform_push",
+        "delay": 3,
+        "activate_flag": "education_active"
+      }
+    },
+    {
+      "id": "cuba_relation_policy",
+      "name": "古巴关系政策",
+      "description": "深化与古巴的工程和教育合作。",
+      "cost_ap": 1,
+      "monthly_effects": { "suRelation": 5, "treasury": 40, "usRelation": -3, "abstractness": 4 },
+      "tags": ["古巴", "冷战站队"],
+      "exclusive": false,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 7,
+          "min_loyalty": 6,
+          "base_effects": { "suRelation": 3 },
+          "effects_per_ability": { "abstractness": 2 }
+        }
+      },
+      "triggers": {
+        "event": "cuba_relation_open",
+        "delay": 6,
+        "activate_flag": "cuba_active"
+      }
+    },
+    {
+      "id": "mass_mobilization_policy",
+      "name": "群众动员政策",
+      "description": "用群众大会和口号制造革命热情。",
+      "cost_ap": 1,
+      "monthly_effects": { "eliteSupport": 4, "treasury": -20, "abstractness": 3 },
+      "tags": ["动员", "革命热情"],
+      "exclusive": false,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "eliteSupport": 2 },
+          "effects_per_ability": { "abstractness": 1 }
+        }
+      }
+    },
+    {
+      "id": "strongman_security",
+      "name": "强人安全政策",
+      "description": "用私家打手和暴力维稳确保政权。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 3, "abstractness": 2 },
+      "tags": ["强人", "私家打手"],
+      "exclusive": true,
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 5,
+          "base_effects": { "militaryLoyalty": 2 }
+        }
+      }
+    },
+    {
+      "id": "post_invasion_reconstruction",
+      "name": "战后重建政策",
+      "description": "用美国和国际援助重建基础设施。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 40, "usRelation": 4, "abstractness": -2 },
+      "tags": ["重建", "占领遗产"],
+      "exclusive": false,
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 6,
+          "base_effects": { "treasury": 15 },
+          "effects_per_ability": { "usRelation": 1 }
+        }
+      },
+      "triggers": {
+        "event": "operation_urgent_fury",
+        "delay": 3,
+        "activate_flag": "reconstruction_active"
+      }
+    },
+    {
+      "id": "democratic_transition_policy",
+      "name": "民主转型政策",
+      "description": "把小岛包装成民主转型的成功案例。",
+      "cost_ap": 1,
+      "monthly_effects": { "usRelation": 4, "abstractness": 3, "civilianAnger": -2 },
+      "tags": ["民主", "过渡叙事"],
+      "exclusive": false,
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "usRelation": 2 },
+          "effects_per_ability": { "abstractness": 1 }
+        }
+      },
+      "triggers": {
+        "event": "transition_government_1984",
+        "delay": 3,
+        "activate_flag": "democratic_transition_active"
+      }
+    }
+  ],
+  "active_policies": []
+}

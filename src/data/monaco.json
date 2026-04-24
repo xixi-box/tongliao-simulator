@@ -1,0 +1,253 @@
+{
+  "scenario_id": "monaco_casino_dynasty",
+  "country_name": "摩纳哥公国",
+  "title": "赌场王朝",
+  "description": "从里维埃拉赌场到全球富豪码头，摩纳哥把王室、地产和金融包装成了一整套高端景观国家。",
+  "start_year": 1949,
+  "start_month": 5,
+  "tags": ["赌场国家", "王室秀场", "游艇港财政", "税务招牌", "豪门婚礼"],
+  "map_area_name": "Monaco",
+  "map_coords": [7.4246, 43.7384],
+  "iso_code": "mc",
+  "initial_stats": {
+    "treasury": 1800,
+    "swissBank": 260,
+    "militaryLoyalty": 35,
+    "eliteSupport": 80,
+    "civilianAnger": 10,
+    "usRelation": 60,
+    "suRelation": 5,
+    "abstractness": 12
+  },
+  "presidents": [
+    {
+      "id": "rainier_iii",
+      "name": "兰尼埃三世",
+      "title": "现代化亲王",
+      "buff_desc": "【王室品牌化】你把摩纳哥从赌场标签升级成可长期经营的豪门国家品牌。",
+      "theme_color": "#213f6b",
+      "next_president_id": "albert_ii",
+      "on_take_office": {
+        "effects": { "treasury": 1800, "eliteSupport": 80, "civilianAnger": 10, "usRelation": 60 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "新亲王上台。摩纳哥准备把地中海边的一小块石头，经营成全世界都知道的豪门符号。"
+      },
+      "active_skills": [
+        {
+          "id": "palace_protocol",
+          "name": "王室礼仪秀",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "让国家继续像一场精致演出。",
+          "effects": { "eliteSupport": 10, "civilianAnger": -4, "abstractness": 5 },
+          "log": "摩纳哥的国家能力，一部分就是让每件事都看起来值更多钱。"
+        },
+        {
+          "id": "casino_restructuring",
+          "name": "赌场重整",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把老赌场收入重新导入地产和金融网络。",
+          "effects": { "treasury": 180, "swissBank": 60, "abstractness": 4 },
+          "log": "摩纳哥不再只靠赌桌赚钱，而是靠整个环境像赌桌一样运转。"
+        }
+      ]
+    },
+    {
+      "id": "albert_ii",
+      "name": "阿尔贝二世",
+      "title": "环保外衣亲王",
+      "buff_desc": "【富豪城市2.0】你继续守住税务与地产核心，同时给公国加一点现代、绿色、国际组织化的外衣。",
+      "theme_color": "#6a4c1f",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 1900, "swissBank": 300, "eliteSupport": 82, "civilianAnger": 8, "abstractness": 14 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "摩纳哥进入阿尔贝二世时代。富豪和媒体依旧在，但你希望公国看起来比单纯有钱更多一点。"
+      },
+      "active_skills": [
+        {
+          "id": "superyacht_docking",
+          "name": "超级游艇泊位",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "继续把港口变成高净值社交平台。",
+          "effects": { "treasury": 160, "eliteSupport": 8, "abstractness": 4 },
+          "log": "码头上的每一米，都像是一种定价权。"
+        },
+        {
+          "id": "green_luxury_brand",
+          "name": "绿色奢华品牌",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "给超富国家加上环保和现代治理的标签。",
+          "effects": { "usRelation": 8, "eliteSupport": 6, "abstractness": 5 },
+          "log": "摩纳哥很会把新价值观做成旧生意的外包装。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "mc_defense", "name": "让-吕克·宫门", "title": "宫廷秩序官", "type": "defense", "ability": 5, "loyalty": 9, "abstractness": 4, "desc": "摩纳哥的治安不像军队，更像高端物业管理。" },
+    { "id": "mc_economy", "name": "阿兰·蒙特卡洛", "title": "地产财政官", "type": "economy", "ability": 8, "loyalty": 7, "abstractness": 4, "desc": "最懂一平方米海景该怎么变成国家收入。" },
+    { "id": "mc_foreign", "name": "卡米耶·格里马尔迪", "title": "礼宾外交官", "type": "foreign", "ability": 7, "loyalty": 8, "abstractness": 5, "desc": "会把公国的一切问题处理成一场社交活动。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "rainier_accession",
+      "trigger_date": "1949-5",
+      "title": "兰尼埃三世继位",
+      "is_historical": true,
+      "description": "摩纳哥迎来一位打算认真经营国家品牌的亲王。",
+      "choices": [
+        {
+          "text": "让公国看起来更像一门生意。",
+          "effects": { "eliteSupport": 8, "abstractness": 4, "treasury": 120 },
+          "log": "摩纳哥正式开始走上品牌化王室国家路线。"
+        }
+      ]
+    },
+    {
+      "id": "grace_wedding",
+      "trigger_date": "1956-4",
+      "title": "世纪婚礼",
+      "is_historical": true,
+      "description": "兰尼埃与格蕾丝·凯利成婚，摩纳哥突然得到全球媒体级别的免费广告。",
+      "choices": [
+        {
+          "text": "让王室和电影工业一起发光。",
+          "effects": { "eliteSupport": 12, "treasury": 160, "abstractness": 8 },
+          "log": "摩纳哥从公国变成了豪门想象力的一部分。"
+        }
+      ]
+    },
+    {
+      "id": "french_pressure_1962",
+      "trigger_date": "1962-10",
+      "title": "法国施压",
+      "is_historical": true,
+      "description": "法国提醒摩纳哥，税务独立和主权姿态不是无限额度。",
+      "choices": [
+        {
+          "text": "让步一点，保住整体。",
+          "effects": { "treasury": -100, "usRelation": 6, "eliteSupport": 4 },
+          "log": "小国的独立，从来都带着一点尺度管理。"
+        }
+      ]
+    },
+    {
+      "id": "albert_accession",
+      "trigger_date": "2005-4",
+      "title": "阿尔贝二世继位",
+      "is_historical": true,
+      "description": "摩纳哥王室更新一代，公国也开始寻找新世纪的话术。",
+      "choices": [
+        {
+          "text": "让豪门国家继续升级。",
+          "effects": { "trigger_exit": "resignation", "next_president": "albert_ii", "eliteSupport": 8, "abstractness": 4 },
+          "log": "摩纳哥再次证明，继承本身就是国家连续性的一部分。"
+        }
+      ]
+    },
+    {
+      "id": "mareterra_expansion",
+      "trigger_date": "2024-12",
+      "title": "向海里再挤出一点国家",
+      "is_historical": true,
+      "description": "摩纳哥继续通过填海扩展可用土地。这个国家最缺的不是钱，是平方米。",
+      "choices": [
+        {
+          "text": "让领土按地产逻辑长一点。",
+          "effects": { "treasury": 120, "eliteSupport": 5, "abstractness": 5 },
+          "log": "在摩纳哥，国土扩张和高端地产开发几乎是同一个词。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "formula_one_weekend",
+      "title": "大奖赛周末",
+      "description": "F1来到蒙特卡洛，整个公国再次被包装成速度、财富和海景的联合展示厅。",
+      "conditions": "treasury > 1600",
+      "choices": [
+        {
+          "text": "让城市继续做展台。",
+          "effects": { "treasury": 170, "eliteSupport": 6, "abstractness": 5 },
+          "log": "摩纳哥的赛道不是交通设施，是国家广告位。"
+        }
+      ]
+    },
+    {
+      "id": "residency_queue",
+      "title": "富豪排队落户",
+      "description": "更多高净值人士希望住进这个税务和海景一起值钱的地方。",
+      "conditions": "eliteSupport > 70",
+      "choices": [
+        {
+          "text": "继续把户籍卖成稀缺品。",
+          "effects": { "treasury": 150, "swissBank": 60, "abstractness": 4 },
+          "log": "在摩纳哥，地址本身就是一种资产等级。"
+        }
+      ]
+    },
+    {
+      "id": "harbor_waitlist",
+      "title": "泊位候补名单比街道还长",
+      "description": "游艇港排队本身已经成了财富等级的秀场，稀缺性又一次替国家赚钱。",
+      "conditions": "swissBank > 220",
+      "choices": [
+        {
+          "text": "把等待本身也做成溢价。",
+          "effects": { "treasury": 130, "eliteSupport": 4, "abstractness": 4 },
+          "log": "摩纳哥最懂的一件事，就是怎样把短缺包装成尊贵。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "casino_brand_state",
+      "name": "赌场品牌国家",
+      "description": "保留蒙特卡洛的经典招牌，把娱乐转成长期国格资产。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 90, "eliteSupport": 4, "abstractness": 4 },
+      "require_tag": "赌场国家",
+      "icon": "🎰",
+      "exclusive": true
+    },
+    {
+      "id": "harbor_wealth_machine",
+      "name": "游艇港财政",
+      "description": "让泊位、海景和服务业共同承担国家现金流。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 95, "swissBank": 25, "abstractness": 4 },
+      "require_tag": "游艇港财政",
+      "icon": "🛥️",
+      "exclusive": true
+    },
+    {
+      "id": "royal_publicity",
+      "name": "王室公关国家",
+      "description": "把王室日常、婚礼和礼仪变成国家传播工具。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 6, "civilianAnger": -2, "abstractness": 5 },
+      "require_tag": "豪门婚礼",
+      "icon": "📸",
+      "exclusive": true
+    },
+    {
+      "id": "one_square_meter_sovereignty",
+      "name": "平方米主权定价",
+      "description": "把填海、楼面、户籍和服务费统一看成同一套领土金融工程。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 85, "swissBank": 35, "abstractness": 5 },
+      "require_tag": "税务招牌",
+      "icon": "🏗️",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

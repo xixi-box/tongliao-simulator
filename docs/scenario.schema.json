@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tongliao-simulator.local/scenario.schema.json",
+  "title": "Tongliao Scenario Schema",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/countryScenario" },
+    { "$ref": "#/$defs/heroScenario" }
+  ],
+  "$defs": {
+    "stats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["text", "effects", "log"],
+      "properties": {
+        "text": { "type": "string" },
+        "effects": { "$ref": "#/$defs/stats" },
+        "log": { "type": "string" },
+        "require": { "type": "string" },
+        "time_jump": {
+          "type": "object",
+          "required": ["year", "month"],
+          "properties": {
+            "year": { "type": "integer" },
+            "month": { "type": "integer", "minimum": 1, "maximum": 12 }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "eventBase": {
+      "type": "object",
+      "required": ["id", "title", "description", "choices"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "is_historical": { "type": "boolean" },
+        "weight": { "type": "number" },
+        "require": { "type": "string" },
+        "deadline": { "type": "integer" },
+        "requirement": { "$ref": "#/$defs/stats" },
+        "failure_effect": { "$ref": "#/$defs/stats" },
+        "failure_log": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "fixedEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/eventBase" },
+        {
+          "required": ["trigger_date"],
+          "properties": {
+            "trigger_date": {
+              "type": "string",
+              "pattern": "^[0-9]{1,4}-[0-9]{1,2}$"
+            }
+          }
+        }
+      ]
+    },
+    "randomEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/eventBase" },
+        {
+          "properties": {
+            "weight": { "type": "number" }
+          }
+        }
+      ]
+    },
+    "skill": {
+      "type": "object",
+      "required": ["id", "name", "cost_ap", "cooldown", "effects"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "cost_ap": { "type": "integer", "minimum": 0 },
+        "cooldown": { "type": "integer", "minimum": 0 },
+        "effects": { "$ref": "#/$defs/stats" },
+        "result_text": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "president": {
+      "type": "object",
+      "required": ["id", "name", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "buff_desc": { "type": "string" },
+        "theme_color": { "type": "string" },
+        "next_president_id": { "type": ["string", "null"] },
+        "portrait": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "on_take_office": {
+          "type": "object",
+          "properties": {
+            "effects": { "$ref": "#/$defs/stats" },
+            "clear_policies": { "type": "boolean" },
+            "clear_cabinet": { "type": "boolean" },
+            "message": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "active_skills": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skill" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "minister": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["defense", "economy", "foreign"]
+        },
+        "ability": { "type": "integer" },
+        "loyalty": { "type": "integer" },
+        "abstractness": { "type": "integer" },
+        "desc": { "type": "string" },
+        "monthly_effects": { "$ref": "#/$defs/stats" }
+      },
+      "additionalProperties": true
+    },
+    "policy": {
+      "type": "object",
+      "required": ["id", "name", "description", "cost_ap"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "cost_ap": { "type": "integer", "minimum": 0 },
+        "monthly_effects": { "$ref": "#/$defs/stats" },
+        "immediate_effects": { "$ref": "#/$defs/stats" },
+        "special_effects": { "type": "object" },
+        "exclusive": { "type": "boolean" },
+        "require_tag": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "triggers": {
+          "type": "object",
+          "properties": {
+            "event": { "type": "string" },
+            "delay": { "type": "integer", "minimum": 0 },
+            "activate_flag": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "minister_synergy": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "min_ability": { "type": "integer" },
+              "min_loyalty": { "type": "integer" },
+              "base_effects": { "$ref": "#/$defs/stats" },
+              "effects_per_ability": { "$ref": "#/$defs/stats" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "commonScenario": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "title",
+        "description",
+        "start_year",
+        "start_month",
+        "tags",
+        "initial_stats",
+        "presidents"
+      ],
+      "properties": {
+        "scenario_id": { "type": "string" },
+        "mode": { "type": "string", "enum": ["country", "hero"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "start_year": { "type": "integer" },
+        "start_month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "map_area_name": { "type": "string" },
+        "map_coords": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "iso_code": { "type": "string" },
+        "initial_stats": { "$ref": "#/$defs/stats" },
+        "presidents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/president" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "countryScenario": {
+      "allOf": [
+        { "$ref": "#/$defs/commonScenario" },
+        {
+          "required": [
+            "country_name",
+            "ministers_pool",
+            "fixed_events",
+            "random_events",
+            "policies"
+          ],
+          "properties": {
+            "mode": { "const": "country" },
+            "country_name": { "type": "string" },
+            "ministers_pool": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/minister" }
+            },
+            "fixed_events": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/fixedEvent" }
+            },
+            "random_events": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/randomEvent" }
+            },
+            "policies": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/policy" }
+            },
+            "active_policies": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    "heroScenario": {
+      "allOf": [
+        { "$ref": "#/$defs/commonScenario" },
+        {
+          "required": ["hero_name", "birth_year", "life_stages", "stats_mapping"],
+          "properties": {
+            "mode": { "const": "hero" },
+            "hero_name": { "type": "string" },
+            "hero_title": { "type": "string" },
+            "birth_year": { "type": "integer" },
+            "portrait": { "type": "string" },
+            "life_stages": {
+              "type": "array",
+              "items": { "type": "object" }
+            },
+            "stats_mapping": {
+              "type": "object"
+            },
+            "prologue_events": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/randomEvent" }
+            },
+            "legendary_ending": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

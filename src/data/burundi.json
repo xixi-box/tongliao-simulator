@@ -1,0 +1,1107 @@
+{
+  "scenario_id": "burundi_high_pressure_loop",
+  "country_name": "布隆迪共和国",
+  "title": "胡图、图西与安全机器的紧绷循环",
+  "description": "从独立到内战，再到恩库伦齐扎的长期高压统治，布隆迪一直在族群结构、军事政变和国际干预之间维持一种随时可能断裂的平衡。",
+  "start_year": 1966,
+  "start_month": 11,
+  "tags": ["胡图-图西张力", "政变循环", "阿鲁沙协议", "民兵体系", "选举争议", "高压稳定"],
+  "map_area_name": "Burundi",
+  "map_coords": [29.9189, -3.3731],
+  "iso_code": "bi",
+  "initial_stats": {
+    "treasury": 620,
+    "swissBank": 80,
+    "militaryLoyalty": 72,
+    "eliteSupport": 55,
+    "civilianAnger": 38,
+    "usRelation": 25,
+    "suRelation": 18,
+    "abstractness": 12
+  },
+  "presidents": [
+    {
+      "id": "micombero",
+      "name": "米歇尔·米孔贝罗",
+      "title": "图西军头·第一共和国",
+      "buff_desc": "【图西安全机器】你用军队和精英网络压住胡图多数，但每一场压制都在积累下一次爆发的燃料。",
+      "theme_color": "#1a3a5c",
+      "next_president_id": "buyoya",
+      "on_take_office": {
+        "effects": {
+          "treasury": 620,
+          "militaryLoyalty": 72,
+          "eliteSupport": 55,
+          "civilianAnger": 38,
+          "usRelation": 25,
+          "suRelation": 18
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "布隆迪进入米孔贝罗时代。图西精英和军队构成统治核心，胡图多数被压在底层。这种结构看似稳定，实则像一根越绷越紧的弦。"
+      },
+      "active_skills": [
+        {
+          "id": "tutsi_network_mobilize",
+          "name": "图西网络动员",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "利用精英关系网、军官团和教育体系稳住统治核心。",
+          "effects": { "eliteSupport": 12, "militaryLoyalty": 8, "civilianAnger": 6, "treasury": -50 },
+          "result_text": "你再次确认了谁才是这个国家的主人，但墙外的人也在确认仇恨。"
+        },
+        {
+          "id": "border_watch",
+          "name": "边境警戒",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "盯着卢旺达和邻国流亡者，防止外部煽动。",
+          "effects": { "militaryLoyalty": 6, "usRelation": -3, "suRelation": 2, "abstractness": 3 },
+          "result_text": "边境不一定安全，但至少看起来有人在看。"
+        }
+      ]
+    },
+    {
+      "id": "buyoya",
+      "name": "皮埃尔·布约亚",
+      "title": "温和军头·阿鲁沙推手",
+      "buff_desc": "【权力分享试探】你试图在军人和族群之间切出一条新路，但每一份让步都会被旧网络视为背叛。",
+      "theme_color": "#3d6b4f",
+      "next_president_id": "ndayizeye",
+      "on_take_office": {
+        "effects": {
+          "treasury": 580,
+          "militaryLoyalty": 65,
+          "eliteSupport": 48,
+          "civilianAnger": 32,
+          "usRelation": 32,
+          "suRelation": 22,
+          "abstractness": 15
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "布约亚通过政变上台，但他试图用权力分享协议和谈判换取某种长期稳定。布隆迪第一次有人敢承认，压住所有人是不可能的。"
+      },
+      "active_skills": [
+        {
+          "id": "arusha_push",
+          "name": "阿鲁沙推进",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "推动族群权力分享协议，换取国际认可和内部缓和。",
+          "effects": { "usRelation": 12, "suRelation": 8, "civilianAnger": -8, "eliteSupport": -6, "abstractness": 8 },
+          "result_text": "你把权力分享的纸签了，但签完之后，所有人都开始算自己到底分到了多少。"
+        },
+        {
+          "id": "army_bridge",
+          "name": "军人桥接",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "在旧军官团和新政治结构之间维持最低信任。",
+          "effects": { "militaryLoyalty": 8, "eliteSupport": 4, "civilianAnger": 2 },
+          "result_text": "军人暂时没动，但他们看着你时眼神已经不一样了。"
+        }
+      ]
+    },
+    {
+      "id": "ndayizeye",
+      "name": "多米蒂安·恩达伊泽耶",
+      "title": "胡图总统·过渡期",
+      "buff_desc": "【过渡试验】你是胡图多数第一次真正掌权的象征，但军人随时可能让试验中止。",
+      "theme_color": "#7a5c1c",
+      "next_president_id": "nkurunziza",
+      "on_take_office": {
+        "effects": {
+          "treasury": 520,
+          "militaryLoyalty": 55,
+          "eliteSupport": 42,
+          "civilianAnger": 28,
+          "usRelation": 38,
+          "suRelation": 25,
+          "abstractness": 20
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "过渡政府选出第一位胡图总统。这是布隆迪历史的一个转折点，但转折不等于安全。军队、民兵和旧精英都在等着看你能撑多久。"
+      },
+      "active_skills": [
+        {
+          "id": " Hutu_mobilization",
+          "name": "胡图动员",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "动员胡图多数支持过渡政府，但也会刺激图西网络。",
+          "effects": { "civilianAnger": -10, "eliteSupport": -8, "militaryLoyalty": -4, "abstractness": 6 },
+          "result_text": "你让胡图多数第一次感觉政府是自己人，但墙外的人也开始换一种方式盯着你了。"
+        },
+        {
+          "id": "international_plea",
+          "name": "国际求援",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "向非洲联盟和联合国请求保护和观察。",
+          "effects": { "usRelation": 8, "suRelation": 8, "treasury": 80, "abstractness": 5 },
+          "result_text": "国际观察员进场了，但他们只能看，不能替你挡子弹。"
+        }
+      ]
+    },
+    {
+      "id": "nkurunziza",
+      "name": "皮埃尔·恩库伦齐扎",
+      "title": "胡图强人·第三任期之王",
+      "buff_desc": "【高压稳定术】你把民兵、军人和执政党缝成一个安全机器，代价是把国家变成一个长期紧绷的笼子。",
+      "theme_color": "#4a2c2a",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 480,
+          "militaryLoyalty": 75,
+          "eliteSupport": 52,
+          "civilianAnger": 42,
+          "usRelation": 28,
+          "suRelation": 30,
+          "abstractness": 35
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "恩库伦齐扎赢得大选，结束了过渡期。胡图多数第一次拥有一个真正属于自己的强势总统，但这个强势也意味着，反对者的空间将急剧压缩。"
+      },
+      "active_skills": [
+        {
+          "id": "imbonerakure_mobilize",
+          "name": "伊姆博内拉库雷动员",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "让执政党青年民兵成为街头和乡村的眼睛。",
+          "effects": { "militaryLoyalty": 6, "civilianAnger": 10, "eliteSupport": 4, "abstractness": 8 },
+          "result_text": "民兵遍地，反对派沉默。布隆迪稳定了，但也像一座所有人都不敢说话的监狱。"
+        },
+        {
+          "id": "third_term_push",
+          "name": "第三任期强推",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用宪法解释和街头力量强推第三任期。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 15, "usRelation": -10, "abstractness": 12 },
+          "result_text": "你把任期限制变成了纸上的一个可重写条款。外部批评很多，但你在国内的位置更稳了。"
+        },
+        {
+          "id": "repression_cycle",
+          "name": "镇压循环",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用安全机器制造高压稳定，代价是国际关系和内部仇恨同步上升。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 12, "usRelation": -6, "suRelation": 3, "abstractness": 10 },
+          "result_text": "稳定有时候就是让所有人不敢动。但这不是和平，只是高压。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "bi_defense_tutsi",
+      "name": "加斯东·恩达伊鲁基耶",
+      "title": "图西军头派代表",
+      "type": "defense",
+      "ability": 8,
+      "loyalty": 5,
+      "abstractness": 6,
+      "desc": "代表旧军官团和图西安全网络。只要他在，军人不会轻易翻脸，但胡图多数也会持续警惕。",
+      "monthly_effects": { "militaryLoyalty": 3, "civilianAnger": 2 }
+    },
+    {
+      "id": "bi_defense_hutu",
+      "name": "阿道夫·恩希姆伊鲁米纳纳",
+      "title": "胡图民兵联络官",
+      "type": "defense",
+      "ability": 7,
+      "loyalty": 8,
+      "abstractness": 7,
+      "desc": "代表执政党民兵和胡图草根力量。他会让恩库伦齐扎的权力基础更厚，也会让反对派更沉默。",
+      "monthly_effects": { "militaryLoyalty": 2, "civilianAnger": 3, "eliteSupport": -2 }
+    },
+    {
+      "id": "bi_economy",
+      "name": "让-巴蒂斯特·马尼翁巴",
+      "title": "财政止血官",
+      "type": "economy",
+      "ability": 6,
+      "loyalty": 6,
+      "abstractness": 4,
+      "desc": "在咖啡、茶叶和援助之间勉强维持财政运转。",
+      "monthly_effects": { "treasury": 35, "eliteSupport": 1 }
+    },
+    {
+      "id": "bi_foreign",
+      "name": "阿兰·尼永巴",
+      "title": "非洲联盟联络人",
+      "type": "foreign",
+      "ability": 7,
+      "loyalty": 6,
+      "abstractness": 5,
+      "desc": "擅长在区域组织和大国之间换取一点点外部缓冲。",
+      "monthly_effects": { "usRelation": 1, "suRelation": 1 }
+    },
+    {
+      "id": "bi_intelligence",
+      "name": "情报总局协调官",
+      "title": "安全机器的眼睛",
+      "type": "defense",
+      "ability": 9,
+      "loyalty": 7,
+      "abstractness": 8,
+      "desc": "监视反对派、流亡者和一切可能威胁执政结构的人。",
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 4, "abstractness": 2 }
+    },
+    {
+      "id": "bi_coffee",
+      "name": "咖啡出口总管",
+      "title": "把豆子变成外汇",
+      "type": "economy",
+      "ability": 6,
+      "loyalty": 5,
+      "abstractness": 3,
+      "desc": "咖啡是布隆迪最稳定的外汇来源，也是最容易被忽视的政治基础。",
+      "monthly_effects": { "treasury": 25 }
+    },
+    {
+      "id": "bi_tea_export",
+      "name": "茶叶出口官",
+      "title": "把茶叶变成预算",
+      "type": "economy",
+      "ability": 5,
+      "loyalty": 5,
+      "abstractness": 3,
+      "desc": "茶叶是布隆迪第二大出口产品，财政的第二条腿。",
+      "monthly_effects": { "treasury": 20, "eliteSupport": 1 }
+    },
+    {
+      "id": "bi_refugee_coord",
+      "name": "难民事务协调官",
+      "title": "处理逃亡者留下的空洞",
+      "type": "foreign",
+      "ability": 6,
+      "loyalty": 6,
+      "abstractness": 6,
+      "desc": "难民逃亡让布隆迪人口结构出现危险空洞，这个官负责处理后果。",
+      "monthly_effects": { "usRelation": 2, "abstractness": 2 }
+    },
+    {
+      "id": "bi_education_control",
+      "name": "教育控制官",
+      "title": "让学校不变成反对派摇篮",
+      "type": "foreign",
+      "ability": 7,
+      "loyalty": 7,
+      "abstractness": 6,
+      "desc": "学校是高压稳定最容易失守的地方，这个官负责让学校不变成抗议起点。",
+      "monthly_effects": { "civilianAnger": 2, "abstractness": 3 }
+    },
+    {
+      "id": "bi_media_control",
+      "name": "媒体控制官",
+      "title": "让信息不变成威胁",
+      "type": "foreign",
+      "ability": 7,
+      "loyalty": 8,
+      "abstractness": 7,
+      "desc": "独立媒体是高压稳定的敌人，这个官负责让媒体沉默或消失。",
+      "monthly_effects": { "civilianAnger": 3, "abstractness": 4 }
+    },
+    {
+      "id": "bi_nkurunziza_loyalist",
+      "name": "恩库伦齐扎忠诚派",
+      "title": "高压机器的核心支持者",
+      "type": "defense",
+      "ability": 6,
+      "loyalty": 9,
+      "abstractness": 7,
+      "desc": "恩库伦齐扎15年建立的忠诚网络，是高压稳定的核心支柱。",
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 3 }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "micombero_coup",
+      "trigger_date": "1966-11",
+      "title": "米孔贝罗政变",
+      "is_historical": true,
+      "description": "图西军官米孔贝罗推翻君主制，建立第一共和国。布隆迪从此进入军人主导的族群高压时代。",
+      "choices": [
+        {
+          "text": "让图西安全机器接管国家。",
+          "effects": { "militaryLoyalty": 12, "eliteSupport": 8, "civilianAnger": 8, "abstractness": 5 },
+          "log": "王国消失了，但族群结构的紧绷开始了。米孔贝罗时代是布隆迪高压统治的原型。"
+        }
+      ]
+    },
+    {
+      "id": "1972_genocide_wave",
+      "trigger_date": "1972-4",
+      "title": "1972年胡图起义与屠杀",
+      "is_historical": true,
+      "description": "胡图武装在布琼布拉发起起义，杀死大量图西官员。图西军方迅速反击，在全国范围内系统性屠杀胡图精英和知识分子，死亡人数估计在十万以上。",
+      "choices": [
+        {
+          "text": "让图西军方完成报复性清洗。",
+          "effects": { "militaryLoyalty": 15, "eliteSupport": 10, "civilianAnger": 25, "usRelation": -15, "abstractness": 15 },
+          "log": "这场屠杀几乎消灭了胡图受过教育的阶层。布隆迪的族群仇恨被血写进了土地，三十年后还会重新发芽。"
+        },
+        {
+          "text": "试图限制清洗范围，保住部分胡图精英。",
+          "effects": { "militaryLoyalty": -8, "eliteSupport": -5, "civilianAnger": 18, "abstractness": 10 },
+          "log": "你试图控制局势，但清洗的惯性一旦启动就很难停下。胡图的仇恨被削弱了一点，但军方的信任也在下降。"
+        }
+      ]
+    },
+    {
+      "id": "buyoya_coup_1987",
+      "trigger_date": "1987-9",
+      "title": "布约亚政变",
+      "is_historical": true,
+      "description": "图西军官布约亚推翻巴加扎政权，但他没有延续高压路线，而是开始试探权力分享的可能性。",
+      "choices": [
+        {
+          "text": "让温和军头上台，开始试探新路。",
+          "effects": { "trigger_exit": "coup", "next_president": "buyoya", "militaryLoyalty": 10, "civilianAnger": -5, "abstractness": 8 },
+          "log": "布约亚是第一个承认高压不能永远持续的人。但他能不能把这条路走下去，取决于他能不能控制自己的军队。"
+        }
+      ]
+    },
+    {
+      "id": "arusha_negotiations_start",
+      "trigger_date": "1998-6",
+      "title": "阿鲁沙谈判启动",
+      "is_historical": true,
+      "description": "在坦桑尼亚阿鲁沙，布隆迪各方开始漫长的权力分享谈判。这是布隆迪第一次尝试用协议而不是枪炮解决族群结构。",
+      "choices": [
+        {
+          "text": "推进谈判，换取国际缓冲。",
+          "effects": { "usRelation": 10, "suRelation": 10, "civilianAnger": -8, "eliteSupport": -4, "abstractness": 8 },
+          "log": "谈判桌摆开了，但没人敢说枪已经放下。阿鲁沙是布隆迪的第一次严肃尝试，也是第一次被所有人怀疑的尝试。"
+        },
+        {
+          "text": "拖延谈判，保持控制力。",
+          "effects": { "militaryLoyalty": 6, "eliteSupport": 4, "civilianAnger": 4, "usRelation": -5 },
+          "log": "你嘴上答应谈判，实际让进程慢慢拖。稳定保留了，但信任消耗了。"
+        }
+      ]
+    },
+    {
+      "id": "arusha_agreement_signed",
+      "trigger_date": "2000-8",
+      "title": "阿鲁沙协议签署",
+      "is_historical": true,
+      "description": "布隆迪各方在阿鲁沙签署权力分享协议。胡图和图西同意在政府和军队中按比例分配席位。协议签了，但执行还没开始。",
+      "choices": [
+        {
+          "text": "签署协议，开始过渡。",
+          "effects": { "usRelation": 15, "suRelation": 12, "civilianAnger": -12, "eliteSupport": -8, "abstractness": 12 },
+          "log": "协议签了，但纸上的承诺能不能变成地上的权力，取决于你能不能同时压住军人和民兵。"
+        }
+      ]
+    },
+    {
+      "id": "civil_war_ends",
+      "trigger_date": "2005-11",
+      "title": "内战正式结束",
+      "is_historical": true,
+      "description": "最后一支主要反叛武装FDD同意停火并入政府军。布隆迪的十年内战终于有了形式上的终点。",
+      "choices": [
+        {
+          "text": "结束内战，把反叛者变成执政者。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": -15, "eliteSupport": -6, "usRelation": 10, "abstractness": 10 },
+          "log": "内战结束了，但结束不等于和解。反叛者变成执政者，意味着权力结构必须重新洗牌。"
+        }
+      ]
+    },
+    {
+      "id": "ndayizeye_elected",
+      "trigger_date": "2005-8",
+      "title": "恩达伊泽耶当选",
+      "is_historical": true,
+      "description": "过渡期结束，第一位胡图总统恩达伊泽耶正式当选。这是布隆迪族群结构的一次历史性翻转。",
+      "choices": [
+        {
+          "text": "让胡图多数第一次真正掌权。",
+          "effects": { "trigger_exit": "election", "next_president": "ndayizeye", "civilianAnger": -10, "eliteSupport": -8, "abstractness": 12 },
+          "log": "胡图多数第一次感觉政府是自己的。但图西精英和旧军官团并没有消失，只是暂时沉默了。"
+        }
+      ]
+    },
+    {
+      "id": "nkurunziza_elected",
+      "trigger_date": "2005-8",
+      "title": "恩库伦齐扎当选",
+      "is_historical": true,
+      "description": "恩库伦齐扎代表胡图武装力量FDD赢得大选。布隆迪从过渡期进入强势胡图总统时代。",
+      "choices": [
+        {
+          "text": "让反叛武装领袖变成总统。",
+          "effects": { "trigger_exit": "election", "next_president": "nkurunziza", "militaryLoyalty": 12, "civilianAnger": -8, "eliteSupport": -4, "abstractness": 15 },
+          "log": "从反叛者到总统，恩库伦齐扎的路径本身就是布隆迪内战结局的一个缩影。但他上台后，高压稳定也同步开始。"
+        }
+      ]
+    },
+    {
+      "id": "third_term_crisis",
+      "trigger_date": "2015-4",
+      "title": "第三任期危机",
+      "is_historical": true,
+      "description": "恩库伦齐扎宣布将竞选第三任期，引发大规模街头抗议和一场失败政变。布隆迪从高压稳定进入高压危机。",
+      "choices": [
+        {
+          "text": "强推第三任期，用安全机器压住反对。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 20, "usRelation": -15, "suRelation": -5, "abstractness": 20 },
+          "log": "你把宪法解释成可以重写的条款。政变失败了，街头沉默了，但国际关系和内部仇恨都爬到了新高度。"
+        },
+        {
+          "text": "妥协让步，放弃第三任期。",
+          "effects": { "militaryLoyalty": -10, "civilianAnger": -15, "eliteSupport": 8, "usRelation": 10, "abstractness": -5 },
+          "log": "你选择遵守宪法。但你放弃第三任期的那一刻，你的安全机器也开始怀疑你是不是真的在掌权。"
+        }
+      ]
+    },
+    {
+      "id": "failed_coup_2015",
+      "trigger_date": "2015-5",
+      "title": "2015年失败政变",
+      "is_historical": true,
+      "description": "高级军官在首都发起政变，试图阻止第三任期。政变两天内失败，清洗随即开始。",
+      "choices": [
+        {
+          "text": "镇压政变，清洗军官团。",
+          "effects": { "militaryLoyalty": 15, "eliteSupport": 5, "civilianAnger": 12, "abstractness": 15 },
+          "log": "政变失败了，但你清洗掉的不只是叛乱者，还有整个军官团里可能不忠诚的人。军队从此更听话，也更像一个私人工具。"
+        }
+      ]
+    },
+    {
+      "id": "refugee_wave",
+      "trigger_date": "2015-6",
+      "title": "难民潮",
+      "is_historical": true,
+      "description": "第三任期危机后，超过二十万人逃往邻国。布隆迪的人口结构开始出现一个危险的空洞。",
+      "choices": [
+        {
+          "text": "让不稳定的人口离开。",
+          "effects": { "treasury": -60, "civilianAnger": 8, "usRelation": -8, "abstractness": 10 },
+          "log": "逃亡的人不只是难民，也包括反对派、知识分子和一切可能威胁高压稳定的人。布隆迪变得更安静了，也更空洞了。"
+        }
+      ]
+    },
+    {
+      "id": "imbonerakure_expansion",
+      "trigger_date": "2016-3",
+      "title": "伊姆博内拉库雷扩张",
+      "is_historical": true,
+      "description": "执政党青年民兵成为街头和乡村的常态化力量。他们不是正式警察，但所有人都知道他们能做什么。",
+      "choices": [
+        {
+          "text": "让民兵变成安全机器的一部分。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 12, "eliteSupport": 6, "abstractness": 12 },
+          "log": "民兵遍地意味着执政党的眼睛遍地。布隆迪的高压稳定从军队延伸到每一个村庄。"
+        }
+      ]
+    },
+    {
+      "id": "election_2020",
+      "trigger_date": "2020-5",
+      "title": "2020年大选",
+      "is_historical": true,
+      "description": "恩库伦齐扎再次以高票当选，但选举过程被国际观察员质疑。高压稳定继续，国际关系继续恶化。",
+      "choices": [
+        {
+          "text": "继续高压选举，保持稳定优先。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 10, "usRelation": -10, "abstractness": 10 },
+          "log": "选举结束了，但没人敢说这是公平的。稳定是真实的，但代价是布隆迪在国际舞台上的位置越来越边缘。"
+        }
+      ]
+    },
+    {
+      "id": "nkurunziza_death_2020",
+      "trigger_date": "2020-6",
+      "title": "恩库伦齐扎猝逝",
+      "is_historical": true,
+      "description": "恩库伦齐扎在选举后不久猝逝，结束了他15年的高压统治。布隆迪进入新的不确定性。",
+      "weight": 9,
+      "choices": [
+        {
+          "text": "政权过渡，高压遗产继续。",
+          "effects": { "militaryLoyalty": -5, "eliteSupport": -8, "civilianAnger": -5, "abstractness": 8 },
+          "log": "恩库伦齐扎的死让高压机器出现短暂真空。但他15年建立的安全体系不会一夜消失。"
+        }
+      ]
+    },
+    {
+      "id": "ndayishimiye_transition",
+      "trigger_date": "2020-6-18",
+      "title": "恩达伊希米耶接任",
+      "is_historical": true,
+      "description": "恩达伊希米耶迅速接任总统，承诺继续恩库伦齐扎路线。高压稳定的继承人上位。",
+      "weight": 7,
+      "choices": [
+        {
+          "text": "让高压稳定的继承人继续。",
+          "effects": { "militaryLoyalty": 6, "eliteSupport": 4, "abstractness": 5 },
+          "log": "新总统承诺继续旧路线。高压稳定的机器没有改变，只是换了操作者。"
+        }
+      ]
+    },
+    {
+      "id": "economic_pressure_2021",
+      "trigger_date": "2021-3",
+      "title": "经济压力上升",
+      "is_historical": true,
+      "description": "长期高压和制裁让经济状况恶化，财政压力加剧。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "接受压力，继续高压优先。",
+          "effects": { "treasury": -80, "civilianAnger": 8, "abstractness": 6 },
+          "log": "经济压力是高压稳定的长期代价。你选择继续，代价是让民众的生活更艰难。"
+        }
+      ]
+    },
+    {
+      "id": "regional_integration_attempt",
+      "trigger_date": "2021-11",
+      "title": "区域一体化尝试",
+      "is_historical": true,
+      "description": "布隆迪尝试重新参与东非共同体，换取一些外部缓冲。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "用区域外交换取缓冲。",
+          "effects": { "usRelation": 6, "suRelation": 4, "abstractness": 4 },
+          "log": "区域一体化可以缓解制裁压力，但也会让高压稳定的逻辑更明显。"
+        }
+      ]
+    },
+    {
+      "id": "opposition_silence_2022",
+      "trigger_date": "2022-6",
+      "title": "反对派沉默加深",
+      "is_historical": true,
+      "description": "高压机器让反对派几乎完全沉默，布隆迪进入更深的安静时代。",
+      "weight": 5,
+      "choices": [
+        {
+          "text": "继续压制，保持安静。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 6, "abstractness": 8 },
+          "log": "反对派沉默意味着高压稳定更成功。但沉默不等于认同，只是不敢说话。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "coffee_price_drop",
+      "title": "咖啡价格下跌",
+      "weight": 8,
+      "description": "国际咖啡市场价格波动，布隆迪最稳定的外汇来源突然变薄。",
+      "choices": [
+        {
+          "text": "接受收入下降，维持出口。",
+          "effects": { "treasury": -80, "eliteSupport": -4, "civilianAnger": 4 },
+          "log": "咖啡是布隆迪的经济命脉，价格下跌意味着财政必须收紧，也意味着对精英和民众的让步空间更小。"
+        }
+      ]
+    },
+    {
+      "id": "border_tension_rwanda",
+      "title": "卢旺达边境紧张",
+      "weight": 6,
+      "description": "邻国卢旺达的动向总是牵动布隆迪的神经。边境摩擦、流亡者活动和双方情报战随时可能升级。",
+      "choices": [
+        {
+          "text": "加强边境警戒，防止外部煽动。",
+          "effects": { "militaryLoyalty": 6, "usRelation": -4, "abstractness": 4 },
+          "log": "卢旺达和布隆迪的关系总是带着族群记忆和历史仇恨。边境加强了，但仇恨也在边境两侧继续发酵。"
+        }
+      ]
+    },
+    {
+      "id": "imbonerakure_incident",
+      "title": "民兵街头事件",
+      "weight": 7,
+      "description": "伊姆博内拉库雷民兵在街头或乡村制造了一起引人注目的暴力事件。",
+      "choices": [
+        {
+          "text": "把事件压下去，保护民兵网络。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 8, "abstractness": 6 },
+          "log": "民兵是执政党的手，偶尔也会变成执政党的麻烦。你选择压下去，代价是让民众更恐惧也更仇恨。"
+        },
+        {
+          "text": "公开处理事件，暂时安抚舆论。",
+          "effects": { "civilianAnger": -4, "eliteSupport": -4, "abstractness": 4 },
+          "log": "你选择公开处理，但民兵网络会记住这次让步。下次他们可能更激进，也可能更沉默。"
+        }
+      ]
+    },
+    {
+      "id": "exile_opposition_activity",
+      "title": "流亡反对派活动",
+      "weight": 6,
+      "description": "逃亡的反对派和知识分子在邻国开始组织新的行动。",
+      "choices": [
+        {
+          "text": "加强情报监控，防止外部渗透。",
+          "effects": { "militaryLoyalty": 4, "usRelation": -4, "abstractness": 5 },
+          "log": "流亡者暂时不能直接威胁政权，但他们的存在本身就是高压稳定的反面证据。"
+        }
+      ]
+    },
+    {
+      "id": "international_sanction_warning",
+      "title": "国际制裁警告",
+      "weight": 5,
+      "description": "欧盟或非洲联盟发出制裁警告，针对选举过程或人权问题。",
+      "choices": [
+        {
+          "text": "暂时缓和姿态，换取缓冲。",
+          "effects": { "usRelation": 4, "suRelation": 4, "abstractness": 6 },
+          "log": "制裁威胁不一定落实，但每次威胁都会让国际关系更紧张，也会让国内高压的代价更明显。"
+        },
+        {
+          "text": "无视警告，继续高压。",
+          "effects": { "militaryLoyalty": 4, "usRelation": -8, "abstractness": 8 },
+          "log": "你选择无视。国际关系恶化了，但国内控制力更强了。"
+        }
+      ]
+    },
+    {
+      "id": "army_faction_tension",
+      "title": "军官团内部张力",
+      "weight": 6,
+      "description": "军队内部出现派系摩擦，可能是图西-胡图结构的遗留，也可能是个人权力的争夺。",
+      "choices": [
+        {
+          "text": "用安全机器压住派系摩擦。",
+          "effects": { "militaryLoyalty": 8, "eliteSupport": -4, "abstractness": 6 },
+          "log": "军官团的每一次摩擦都是高压稳定的潜在裂缝。你压住了，但裂缝还在墙里。"
+        }
+      ]
+    },
+    {
+      "id": "aid_reduction",
+      "title": "援助减少",
+      "weight": 5,
+      "description": "国际援助因为政治原因开始减少。布隆迪的财政必须学会更依赖自己。",
+      "choices": [
+        {
+          "text": "接受援助减少，收紧财政。",
+          "effects": { "treasury": -100, "eliteSupport": -4, "civilianAnger": 6 },
+          "log": "援助减少意味着高压稳定的成本必须重新计算。你选择收紧，代价是让精英和民众都更不满。"
+        }
+      ]
+    },
+    {
+      "id": "student_protest",
+      "title": "学生抗议",
+      "weight": 7,
+      "description": "大学或中学出现小规模抗议，可能是对高压统治的边缘反弹。",
+      "choices": [
+        {
+          "text": "用安全机器快速压制。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 10, "abstractness": 6 },
+          "log": "学生抗议是高压稳定的边缘测试。你选择压制，但压制会在下一代留下更深的仇恨。"
+        },
+        {
+          "text": "暂时安抚，换取短期平静。",
+          "effects": { "civilianAnger": -4, "treasury": -30, "abstractness": 4 },
+          "log": "你选择安抚。抗议暂时平息，但高压稳定的逻辑并没有改变。"
+        }
+      ]
+    },
+    {
+      "id": "rebel_remnant_activity",
+      "title": "反叛残部活动",
+      "weight": 5,
+      "description": "内战后仍有一些反叛武装残部在边境或山区活动。",
+      "choices": [
+        {
+          "text": "用军警联合行动压制。",
+          "effects": { "militaryLoyalty": 6, "treasury": -40, "abstractness": 4 },
+          "log": "反叛残部不是主要威胁，但他们的存在提醒所有人，内战并没有真正结束。"
+        }
+      ]
+    },
+    {
+      "id": "village_tension",
+      "title": "乡村族群张力",
+      "weight": 8,
+      "description": "某个村庄或地区出现胡图-图西之间的紧张事件。",
+      "choices": [
+        {
+          "text": "用民兵和军警压住事件。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 6, "abstractness": 5 },
+          "log": "乡村张力是族群仇恨的最底层表现。你压住了，但仇恨在村庄里继续发酵。"
+        }
+      ]
+    },
+    {
+      "id": "media_silence",
+      "title": "媒体沉默",
+      "weight": 6,
+      "description": "独立媒体再次被迫关闭或沉默。高压稳定的代价是信息的消失。",
+      "choices": [
+        {
+          "text": "继续压制媒体，保持信息控制。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 8, "usRelation": -4, "abstractness": 8 },
+          "log": "媒体沉默意味着高压稳定的信息基础更牢。但沉默不等于认同，只是不敢说话。"
+        }
+      ]
+    },
+    {
+      "id": "regional_diplomacy_pressure",
+      "title": "区域外交压力",
+      "weight": 5,
+      "description": "东非共同体或非洲联盟对布隆迪发出新一轮外交压力。",
+      "choices": [
+        {
+          "text": "暂时缓和姿态，换取缓冲。",
+          "effects": { "usRelation": 6, "suRelation": 6, "abstractness": 5 },
+          "log": "区域压力不一定能改变高压逻辑，但能让高压的成本更明显。"
+        }
+      ]
+    },
+    {
+      "id": "election_cycle_tension",
+      "title": "选举周期紧张",
+      "weight": 7,
+      "description": "选举临近时，街头和乡村的张力总是爬高。",
+      "choices": [
+        {
+          "text": "用安全机器保证选举安全。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 10, "abstractness": 10 },
+          "log": "选举是高压稳定的一次公开测试。你选择控制，但控制的代价是让选举变成一种表演。"
+        }
+      ]
+    },
+    {
+      "id": "burundi_chain_trigger_1",
+      "title": "高压机器压力堆积",
+      "description": "民兵、军人和情报系统的长期运转开始出现疲劳信号。",
+      "conditions": "flags.burundi_chain_started == true && !flags.burundi_chain_1_done",
+      "choices": [
+        {
+          "text": "继续运转高压机器。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 8, "abstractness": 8, "set_flag": "burundi_chain_1_done", "next_event": "burundi_chain_trigger_2" },
+          "log": "高压机器还在运转，但运转的成本越来越高。你选择继续，但墙里的裂缝也在加深。"
+        }
+      ]
+    },
+    {
+      "id": "burundi_chain_trigger_2",
+      "title": "高压机器疲劳信号",
+      "description": "安全系统的疲劳开始转化为具体的纪律问题或效率下降。",
+      "conditions": "flags.burundi_chain_1_done == true && !flags.burundi_chain_2_done",
+      "choices": [
+        {
+          "text": "投入更多资源维护高压机器。",
+          "effects": { "treasury": -80, "militaryLoyalty": 6, "civilianAnger": 6, "abstractness": 6, "set_flag": "burundi_chain_2_done" },
+          "log": "你选择加资源，但加资源不等于加信任。高压机器维持了，但成本堆高了。"
+        }
+      ]
+    },
+    {
+      "id": "tea_price_drop",
+      "title": "茶叶价格下跌",
+      "weight": 6,
+      "description": "国际茶叶市场价格波动，布隆迪第二条财政腿变薄。",
+      "choices": [
+        {
+          "text": "接受收入下降，维持出口。",
+          "effects": { "treasury": -50, "eliteSupport": -2, "civilianAnger": 2 },
+          "log": "茶叶是财政的第二条腿，价格下跌意味着预算必须更紧。"
+        }
+      ]
+    },
+    {
+      "id": "succession_tension",
+      "title": "继承人张力",
+      "weight": 6,
+      "description": "恩库伦齐扎死后，高压机器内部的继承人问题开始浮现。",
+      "choices": [
+        {
+          "text": "让继承人继续高压路线。",
+          "effects": { "militaryLoyalty": 4, "abstractness": 5 },
+          "log": "高压机器没有改变，只是换了操作者。继承人的张力暂时压住了。"
+        }
+      ]
+    },
+    {
+      "id": "economic_squeeze_event",
+      "title": "经济挤压事件",
+      "weight": 7,
+      "description": "长期制裁和高压让经济状况持续恶化。",
+      "choices": [
+        {
+          "text": "接受挤压，继续高压优先。",
+          "effects": { "treasury": -60, "civilianAnger": 6, "abstractness": 5 },
+          "log": "经济挤压是高压稳定的长期代价。你选择继续，代价是让民众生活更艰难。"
+        }
+      ]
+    },
+    {
+      "id": "un_visit_pressure",
+      "title": "联合国访问压力",
+      "weight": 5,
+      "description": "联合国人权观察员申请访问，高压稳定面临外部曝光。",
+      "choices": [
+        {
+          "text": "限制访问，保护高压机器。",
+          "effects": { "usRelation": -6, "abstractness": 8 },
+          "log": "你选择限制访问，国际关系恶化了，但高压机器的内部逻辑没有曝光。"
+        },
+        {
+          "text": "允许有限访问，换取缓冲。",
+          "effects": { "usRelation": 4, "civilianAnger": 4, "abstractness": -4 },
+          "log": "你选择有限开放，换取一些国际缓冲。但曝光的风险也在上升。"
+        }
+      ]
+    },
+    {
+      "id": "civil_society_silence",
+      "title": "公民社会沉默",
+      "weight": 6,
+      "description": "公民社会组织被迫沉默或消失，高压稳定的信息基础更牢。",
+      "choices": [
+        {
+          "text": "继续压制公民社会。",
+          "effects": { "civilianAnger": 6, "usRelation": -4, "abstractness": 6 },
+          "log": "公民社会沉默意味着高压稳定更成功。但沉默不等于认同。"
+        }
+      ]
+    },
+    {
+      "id": "chain_tribal_memory",
+      "title": "族群记忆链",
+      "weight": 6,
+      "description": "1972年和1990年代的屠杀记忆再次浮现。",
+      "choices": [
+        {
+          "text": "用高压压制记忆。",
+          "effects": { "militaryLoyalty": 4, "civilianAnger": 8, "abstractness": 8 },
+          "log": "压制不会消除记忆，只会让记忆更隐蔽。族群仇恨在墙里继续发酵。"
+        }
+      ]
+    },
+    {
+      "id": "chain_security_cost_buildup",
+      "title": "安全成本积累链",
+      "weight": 6,
+      "description": "高压机器的运转成本持续积累。",
+      "choices": [
+        {
+          "text": "继续投入安全成本。",
+          "effects": { "treasury": -50, "militaryLoyalty": 4, "abstractness": 5 },
+          "log": "安全成本是高压稳定的长期代价。你选择继续投入，但财政压力也在积累。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "tutsi_security_machine",
+      "name": "图西安全机器",
+      "description": "让图西军官团和精英网络构成统治核心。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "eliteSupport": 4, "civilianAnger": 4, "abstractness": 3 },
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 7,
+          "base_effects": { "militaryLoyalty": 2 },
+          "effects_per_ability": { "civilianAnger": 1 },
+          "note": "让军官团更稳，也让民众更怕。"
+        }
+      },
+      "require_tag": "图西军头",
+      "exclusive": true
+    },
+    {
+      "id": "arusha_implementation",
+      "name": "阿鲁沙执行",
+      "description": "推进权力分享协议，换取国际认可和内部缓和。",
+      "cost_ap": 2,
+      "monthly_effects": { "usRelation": 4, "suRelation": 3, "civilianAnger": -3, "eliteSupport": -2, "abstractness": 4 },
+      "triggers": { "event": "burundi_chain_trigger_1", "delay": 6, "activate_flag": "burundi_chain_started" },
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "usRelation": 2 },
+          "note": "让国际缓冲更稳。"
+        }
+      },
+      "require_tag": "阿鲁沙协议",
+      "exclusive": true
+    },
+    {
+      "id": "imbonerakure_state",
+      "name": "民兵国化",
+      "description": "让执政党青年民兵成为安全体系的一部分。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 6, "eliteSupport": 3, "abstractness": 5 },
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 6,
+          "base_effects": { "militaryLoyalty": 2 },
+          "effects_per_ability": { "civilianAnger": 2 },
+          "note": "民兵更听话，民众更恐惧。"
+        }
+      },
+      "require_tag": "民兵体系",
+      "exclusive": true
+    },
+    {
+      "id": "third_term_lock",
+      "name": "第三任期锁定",
+      "description": "用宪法解释和街头力量强推第三任期。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 6, "usRelation": -3, "abstractness": 6 },
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 7,
+          "base_effects": { "militaryLoyalty": 3 },
+          "note": "让军队更稳地支持任期突破。"
+        }
+      },
+      "require_tag": "高压稳定",
+      "exclusive": true
+    },
+    {
+      "id": "high_pressure_stability",
+      "name": "高压稳定模式",
+      "description": "用安全机器制造长期紧绷的稳定。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 3, "civilianAnger": 4, "abstractness": 3 },
+      "triggers": { "event": "burundi_chain_trigger_1", "delay": 4, "activate_flag": "burundi_chain_started" },
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 6,
+          "base_effects": { "militaryLoyalty": 2 },
+          "effects_per_ability": { "civilianAnger": 1 },
+          "note": "稳定是真实的，但代价是恐惧也是真实的。"
+        },
+        "economy": {
+          "min_ability": 5,
+          "base_effects": { "treasury": 10 },
+          "note": "高压不等于没钱，只是钱的使用方式不同。"
+        }
+      },
+      "require_tag": "高压稳定",
+      "exclusive": true
+    },
+    {
+      "id": "election_control_mode",
+      "name": "选举控制模式",
+      "description": "用安全机器保证选举变成一种可控制的过程。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 2, "civilianAnger": 3, "abstractness": 3 },
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 6,
+          "base_effects": { "militaryLoyalty": 1 },
+          "note": "让选举更像一场表演。"
+        }
+      },
+      "require_tag": "选举争议",
+      "exclusive": true
+    },
+    {
+      "id": "coffee_export_policy",
+      "name": "咖啡出口政策",
+      "description": "让咖啡继续作为财政支柱。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 35, "eliteSupport": 2 },
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 5,
+          "base_effects": { "treasury": 15 },
+          "effects_per_ability": { "eliteSupport": 1 }
+        }
+      },
+      "exclusive": false
+    },
+    {
+      "id": "tea_export_policy",
+      "name": "茶叶出口政策",
+      "description": "让茶叶作为财政的第二条腿。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 25, "eliteSupport": 1 },
+      "minister_synergy": {
+        "economy": {
+          "min_ability": 5,
+          "base_effects": { "treasury": 10 }
+        }
+      },
+      "exclusive": false
+    },
+    {
+      "id": "refugee_management_policy",
+      "name": "难民管理政策",
+      "description": "处理逃亡者留下的空洞和外部压力。",
+      "cost_ap": 1,
+      "monthly_effects": { "usRelation": 2, "abstractness": 2 },
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "base_effects": { "usRelation": 1 }
+        }
+      },
+      "exclusive": false
+    },
+    {
+      "id": "media_silence_policy",
+      "name": "媒体沉默政策",
+      "description": "让独立媒体被迫沉默或消失。",
+      "cost_ap": 1,
+      "monthly_effects": { "civilianAnger": 3, "abstractness": 4, "usRelation": -2 },
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "min_loyalty": 7,
+          "base_effects": { "abstractness": 2 }
+        }
+      },
+      "exclusive": false
+    },
+    {
+      "id": "education_control_policy",
+      "name": "教育控制政策",
+      "description": "让学校不变成反对派摇篮。",
+      "cost_ap": 1,
+      "monthly_effects": { "civilianAnger": 2, "abstractness": 3 },
+      "minister_synergy": {
+        "foreign": {
+          "min_ability": 6,
+          "min_loyalty": 6,
+          "base_effects": { "abstractness": 2 }
+        }
+      },
+      "exclusive": false
+    },
+    {
+      "id": "succession_security_policy",
+      "name": "继承人安全政策",
+      "description": "让高压机器的继承人继续安全路线。",
+      "cost_ap": 1,
+      "monthly_effects": { "militaryLoyalty": 3, "abstractness": 4 },
+      "minister_synergy": {
+        "defense": {
+          "min_ability": 6,
+          "min_loyalty": 8,
+          "base_effects": { "militaryLoyalty": 2 }
+        }
+      },
+      "triggers": {
+        "event": "nkurunziza_death_2020",
+        "delay": 2,
+        "activate_flag": "succession_active"
+      },
+      "exclusive": false
+    }
+  ],
+  "active_policies": []
+}

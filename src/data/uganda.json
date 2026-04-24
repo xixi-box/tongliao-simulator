@@ -1,0 +1,291 @@
+{
+  "scenario_id": "uganda_kings_and_guns",
+  "country_name": "乌干达共和国",
+  "title": "国王、军靴与咖啡",
+  "description": "从奥博特到伊迪·阿明，再到穆塞韦尼，乌干达一直在军营、部族和外援之间重组国家。",
+  "start_year": 1966,
+  "start_month": 2,
+  "tags": ["尼罗河军营", "咖啡经济", "亚洲商人遗产", "部族平衡", "东非战场"],
+  "map_area_name": "Uganda",
+  "map_coords": [32.2903, 1.3733],
+  "iso_code": "ug",
+  "initial_stats": {
+    "treasury": 900,
+    "swissBank": 100,
+    "militaryLoyalty": 60,
+    "eliteSupport": 45,
+    "civilianAnger": 40,
+    "usRelation": 35,
+    "suRelation": 20,
+    "abstractness": 15
+  },
+  "presidents": [
+    {
+      "id": "obote",
+      "name": "米尔顿·奥博特",
+      "title": "共和集中者",
+      "buff_desc": "【中央化共和国】你试图让军队与中央政府压过传统王国和地方精英，但这会让军队先学会自己也可以当国家。",
+      "theme_color": "#6a5d2f",
+      "next_president_id": "idi_amin",
+      "on_take_office": {
+        "effects": { "treasury": 900, "militaryLoyalty": 60, "eliteSupport": 45, "civilianAnger": 40 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你决定把松散的乌干达压成一个能听中央命令的国家，问题是你最依赖的工具本身也有腿。"
+      },
+      "active_skills": [
+        {
+          "id": "abolish_kingdom_privileges",
+          "name": "削藩",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "压制传统王国和地方领袖。",
+          "effects": { "eliteSupport": -6, "militaryLoyalty": 10, "civilianAnger": 8 },
+          "log": "中央政府变强了一点，怨气也积得更快了。"
+        },
+        {
+          "id": "state_coffee_board",
+          "name": "咖啡统购局",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把咖啡出口现金牢牢抓在中央手里。",
+          "effects": { "treasury": 180, "eliteSupport": 8, "civilianAnger": 5 },
+          "log": "乌干达真正的财政部长，是咖啡。"
+        }
+      ]
+    },
+    {
+      "id": "idi_amin",
+      "name": "伊迪·阿明",
+      "title": "大元帅·疯王",
+      "buff_desc": "【军营狂喜】你能迅速获得军队欢呼，但外资、亚洲商人和国际关系会跟着一起蒸发。",
+      "theme_color": "#7b220f",
+      "next_president_id": "museveni",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 75, "eliteSupport": 50, "civilianAnger": 45, "abstractness": 28 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "你靠政变夺权。现在，军营笑得很大声，城市里的门锁也拧得更紧了。"
+      },
+      "active_skills": [
+        {
+          "id": "uniform_theatrics",
+          "name": "制服戏剧",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用勋章、演讲和突击检查维持大元帅人设。",
+          "effects": { "militaryLoyalty": 12, "abstractness": 10, "civilianAnger": 4 },
+          "log": "你把国家开成了一个长达数年的军营演出。"
+        },
+        {
+          "id": "panic_the_city",
+          "name": "吓唬坎帕拉",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "通过处决和清洗再次提醒全国谁在开枪。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 15, "eliteSupport": -5, "abstractness": 8 },
+          "log": "大家再次理解了一个事实：在乌干达，恐惧也是国家能力的一种。"
+        }
+      ]
+    },
+    {
+      "id": "museveni",
+      "name": "约韦里·穆塞韦尼",
+      "title": "丛林胜利者·长期执政者",
+      "buff_desc": "【长期稳盘】你能把国家慢慢拉回治理轨道，但也会把整个制度重新长成一套围着总统转的长期机器。",
+      "theme_color": "#1e5b2e",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 65, "eliteSupport": 55, "civilianAnger": 25, "usRelation": 45, "abstractness": 15 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "丛林战争终于把你送进总统府。乌干达现在最需要的是稳定，但长期稳定有时会长成长期个人统治。"
+      },
+      "active_skills": [
+        {
+          "id": "resistance_cadres",
+          "name": "抵抗委员会网络",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用革命基层组织接管行政和治安。",
+          "effects": { "civilianAnger": -8, "eliteSupport": 8, "abstractness": 4 },
+          "log": "你把战争里的组织方法搬进了国家机器。"
+        },
+        {
+          "id": "regional_peacemaker",
+          "name": "区域警长",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把乌干达包装成东非稳定器，争取外援和国际空间。",
+          "effects": { "treasury": 180, "usRelation": 10, "militaryLoyalty": 5 },
+          "log": "你把乌干达从问题儿童卖成了地区保安队长。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "ug_defense", "name": "蒂托·奥凯洛", "title": "旅长", "type": "defense", "ability": 7, "loyalty": 4, "abstractness": 5, "desc": "会打仗，但也会算账，尤其会算自己那份。" },
+    { "id": "ug_economy", "name": "萨姆·卡武马", "title": "咖啡委员会主任", "type": "economy", "ability": 7, "loyalty": 5, "abstractness": 4, "desc": "知道咖啡出口钱该怎么进来，也知道怎么消失。" },
+    { "id": "ug_foreign", "name": "格蕾丝·万博加", "title": "东非联络官", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "擅长在肯尼亚、坦桑尼亚与西方捐助者间谈条件。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "mengo_crisis",
+      "trigger_date": "1966-2",
+      "title": "门戈危机",
+      "is_historical": true,
+      "description": "中央与布干达王国摊牌，乌干达决定到底是共和国还是王国拼盘。",
+      "choices": [
+        {
+          "text": "让中央政府赢。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 8, "abstractness": 5 },
+          "log": "王国输了，但军营从此知道自己也能决定宪法。"
+        }
+      ]
+    },
+    {
+      "id": "amin_coup_1971",
+      "trigger_date": "1971-1",
+      "title": "伊迪·阿明政变",
+      "is_historical": true,
+      "description": "军队背叛了奥博特，把最会吓人的那个人送上了总统位。",
+      "choices": [
+        {
+          "text": "让军靴接管国家。",
+          "effects": { "trigger_exit": "coup", "next_president": "idi_amin", "militaryLoyalty": 12, "abstractness": 8 },
+          "log": "乌干达正式进入阿明时代。"
+        }
+      ]
+    },
+    {
+      "id": "asians_expelled",
+      "trigger_date": "1972-8",
+      "title": "驱逐亚洲商人",
+      "is_historical": true,
+      "description": "阿明下令驱逐数万名亚洲裔商人，把商业网络和库存一起砸烂。",
+      "choices": [
+        {
+          "text": "把商铺和仓库都分了。",
+          "effects": { "eliteSupport": 8, "treasury": -120, "civilianAnger": 8, "abstractness": 10 },
+          "log": "分到手的店铺没有经营能力，留下的空壳却很有政治象征。"
+        }
+      ]
+    },
+    {
+      "id": "entebbe_1976",
+      "trigger_date": "1976-7",
+      "title": "恩德培行动",
+      "is_historical": true,
+      "description": "以色列突袭恩德培机场，阿明的国家体面被世界直播拆掉。",
+      "choices": [
+        {
+          "text": "先骂帝国主义，再检查机场。",
+          "effects": { "usRelation": -10, "militaryLoyalty": -8, "civilianAnger": 6, "abstractness": 8 },
+          "log": "乌干达第一次在全世界面前显得又凶又空。"
+        }
+      ]
+    },
+    {
+      "id": "amin_falls",
+      "trigger_date": "1979-4",
+      "title": "坦桑尼亚打进来了",
+      "is_historical": true,
+      "description": "阿明政权在外部战争和内部腐烂中崩塌。",
+      "choices": [
+        {
+          "text": "疯王退场，军营重组。",
+          "effects": { "militaryLoyalty": -15, "eliteSupport": -10, "civilianAnger": -8, "abstractness": -6 },
+          "log": "阿明走了，乌干达还得继续活下去。"
+        }
+      ]
+    },
+    {
+      "id": "museveni_1986",
+      "trigger_date": "1986-1",
+      "title": "抵抗军入城",
+      "is_historical": true,
+      "description": "穆塞韦尼和全国抵抗军接管坎帕拉，乌干达进入新的长期统治周期。",
+      "choices": [
+        {
+          "text": "让丛林胜利者接管总统府。",
+          "effects": { "trigger_exit": "coup", "next_president": "museveni", "militaryLoyalty": 10, "civilianAnger": -10, "usRelation": 5 },
+          "log": "一个新政权上台，旧问题只换了制服。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "coffee_smugglers",
+      "title": "咖啡走私季",
+      "description": "边境线上又多了几卡车没报税的咖啡。国家财政和地方军头都盯着这笔钱。",
+      "conditions": "treasury < 1000",
+      "choices": [
+        {
+          "text": "先收钱，再说法。",
+          "effects": { "treasury": 150, "eliteSupport": 5, "civilianAnger": 4 },
+          "log": "乌干达的灰色经济，往往比正式经济更会呼吸。"
+        }
+      ]
+    },
+    {
+      "id": "nile_barracks_rumors",
+      "title": "尼罗河军营流言",
+      "description": "军营里又在传谁会先动手。乌干达最危险的新闻从来不是报纸印的。",
+      "conditions": "militaryLoyalty < 55",
+      "choices": [
+        {
+          "text": "加津贴，先堵嘴。",
+          "effects": { "treasury": -100, "militaryLoyalty": 8, "abstractness": 5 },
+          "log": "兵变这种事，很多时候就是一笔及时到账的津贴问题。"
+        }
+      ]
+    },
+    {
+      "id": "aid_conditionality",
+      "title": "外援附加条款",
+      "description": "捐助者说愿意给钱，但希望你看起来更像一个现代国家。",
+      "conditions": "year >= 1986",
+      "choices": [
+        {
+          "text": "先签字，之后再慢慢糊弄。",
+          "effects": { "treasury": 180, "usRelation": 8, "abstractness": 4 },
+          "log": "发展援助有时像贷款，有时像剧本。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "coffee_state",
+      "name": "咖啡国家",
+      "description": "让咖啡出口继续承担国家财政、政治分赃与外汇需求。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 85, "eliteSupport": 3, "civilianAnger": 2 },
+      "require_tag": "咖啡经济",
+      "icon": "☕",
+      "exclusive": true
+    },
+    {
+      "id": "barracks_republic",
+      "name": "军营共和国",
+      "description": "默认国家问题首先由军官解决，再由文官解释。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 3, "abstractness": 4 },
+      "require_tag": "尼罗河军营",
+      "icon": "🪖",
+      "exclusive": true
+    },
+    {
+      "id": "tribal_balancing",
+      "name": "部族平衡术",
+      "description": "靠任命、津贴和地区分配维持表面平衡。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 6, "civilianAnger": -2, "treasury": -60 },
+      "require_tag": "部族平衡",
+      "icon": "⚖️",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

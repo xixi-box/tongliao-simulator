@@ -384,6 +384,32 @@
           "log": "专业滑手在防空塔的边缘做出高难度的翻板动作，稍有不慎就会掉进冰冷的北海。这段视频在YouTube上获得了几百万的播放量，西兰公国的知名度再次飙升。"
         }
       ]
+    },
+    {
+      "id": "nobility_sale_drive",
+      "title": "爵位销售加速器",
+      "description": "你宣布把爵位、电商和身份证一起打包卖，贵族头衔开始像商品一样批量流通。堡垒里的人甚至开始讨论要不要把“王储”也加入购物车。",
+      "conditions": "president.id == 'michael_bates' && !flags.sealand_title_chain",
+      "choices":[
+        {
+          "text": "全部上架，能卖的都卖！",
+          "effects": { "treasury": 600, "abstractness": 10, "set_flag": "sealand_title_chain", "next_event": "sealand_fortress_review" },
+          "log": "西兰继续把主权和商品之间的边界撕得粉碎。"
+        }
+      ]
+    },
+    {
+      "id": "sealand_fortress_review",
+      "title": "北海堡垒终审",
+      "description": "当收入开始依赖卖头衔和服务器时，王室终于发现：你们的国家既是堡垒，也是一个需要不断投喂流量的生意。",
+      "conditions": "flags.sealand_title_chain == true",
+      "choices":[
+        {
+          "text": "继续扩建，把国家做成平台！",
+          "effects": { "treasury": -600, "militaryLoyalty": 8, "usRelation": -8, "abstractness": 15, "eliteSupport": 8 },
+          "log": "你把西兰公国彻底变成了一个会卖爵位、会接赞助、也会随时缺钱的小型数字封地。"
+        }
+      ]
     }
   ],
   "policies":[

@@ -1,0 +1,342 @@
+{
+  "scenario_id": "israel_security_state",
+  "country_name": "以色列",
+  "title": "安全国家",
+  "description": "从建国战争到高科技军工国家，以色列一直在安全焦虑、移民社会与地缘冲突之间重组自身。",
+  "start_year": 1948,
+  "start_month": 5,
+  "tags": ["安全国家", "移民熔炉", "军工科技", "美援核心", "定居点政治"],
+  "map_area_name": "Israel",
+  "map_coords": [34.8516, 31.0461],
+  "iso_code": "il",
+  "initial_stats": {
+    "treasury": 1600,
+    "swissBank": 120,
+    "militaryLoyalty": 72,
+    "eliteSupport": 58,
+    "civilianAnger": 25,
+    "usRelation": 62,
+    "suRelation": 8,
+    "abstractness": 10
+  },
+  "presidents": [
+    {
+      "id": "ben_gurion",
+      "name": "本-古里安",
+      "title": "建国总理",
+      "buff_desc": "【建国动员】你能把新国家迅速军事化、行政化，但也会让安全逻辑从一开始就压过很多别的逻辑。",
+      "theme_color": "#1f4c7a",
+      "next_president_id": "begin",
+      "on_take_office": {
+        "effects": { "treasury": 1600, "militaryLoyalty": 72, "eliteSupport": 58, "civilianAnger": 25, "usRelation": 62 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "国家刚建成，战争、移民和机构都得同时上线。"
+      },
+      "active_skills": [
+        {
+          "id": "mass_aliyah_absorption",
+          "name": "吸纳移民浪潮",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "强行把移民社会和国家机器一起拼起来。",
+          "effects": { "eliteSupport": 8, "civilianAnger": 4, "treasury": -80 },
+          "log": "以色列一边打仗，一边在努力发明一个能容纳所有新公民的国家。"
+        },
+        {
+          "id": "security_doctrine",
+          "name": "安全 doctrine",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "让国家在任何时候都优先以军事和预警方式理解世界。",
+          "effects": { "militaryLoyalty": 12, "usRelation": 4, "abstractness": 4 },
+          "log": "安全不只是政策，它开始变成国家的默认语法。"
+        }
+      ]
+    },
+    {
+      "id": "begin",
+      "name": "梅纳赫姆·贝京",
+      "title": "和平与定居点并行者",
+      "buff_desc": "【鹰派转折】你能同时推进地缘突破和内部右转，和平与定居点会一起增长。",
+      "theme_color": "#6a4c1f",
+      "next_president_id": "netanyahu",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 68, "eliteSupport": 62, "civilianAnger": 28, "usRelation": 68, "abstractness": 12 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "利库德上台，以色列政治开始进入新的右转周期。"
+      },
+      "active_skills": [
+        {
+          "id": "camp_david_push",
+          "name": "戴维营推进",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用重大谈判换战略安全收益。",
+          "effects": { "usRelation": 10, "civilianAnger": -4, "eliteSupport": 4 },
+          "log": "中东和平偶尔真的能像现实工程，而不只是口号。"
+        },
+        {
+          "id": "settlement_grid",
+          "name": "定居点网格",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "让安全边界和意识形态边界一起向外推进。",
+          "effects": { "eliteSupport": 10, "civilianAnger": 8, "abstractness": 6 },
+          "log": "地图在变，争议也一起固化。"
+        }
+      ]
+    },
+    {
+      "id": "netanyahu",
+      "name": "本雅明·内塔尼亚胡",
+      "title": "长期经理型强人",
+      "buff_desc": "【安全+市场】你能把安全、经济和媒体叙事都锁进一套长期执政机器里，但社会撕裂会越来越贵。",
+      "theme_color": "#7a1f2d",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 1900, "militaryLoyalty": 74, "eliteSupport": 66, "civilianAnger": 30, "usRelation": 78, "abstractness": 12 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "安全国家进入长期经理化时代，技术、军工和政治传播开始绑得更紧。"
+      },
+      "active_skills": [
+        {
+          "id": "high_tech_security_blend",
+          "name": "高科安保混合体",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "把安全产业和高科技经济捆成一体。",
+          "effects": { "treasury": 180, "militaryLoyalty": 6, "eliteSupport": 6 },
+          "log": "以色列再次证明，军工和创业可以共享同一套生态。"
+        },
+        {
+          "id": "coalition_survival",
+          "name": "联合政府求生术",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "通过分配和交易继续维持执政联盟。",
+          "effects": { "eliteSupport": 12, "civilianAnger": 6, "abstractness": 5 },
+          "log": "以色列政治很多时候像安全国家版的高难度拼图。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "il_defense", "name": "约阿夫·北线", "title": "国防参谋", "type": "defense", "ability": 8, "loyalty": 6, "abstractness": 4, "desc": "安全国家最稳定的技术官僚之一。" },
+    { "id": "il_economy", "name": "达娜·特拉维夫", "title": "科技财政官", "type": "economy", "ability": 8, "loyalty": 6, "abstractness": 4, "desc": "知道创新产业和预算该怎么互相养。" },
+    { "id": "il_foreign", "name": "以坦·华盛顿", "title": "战略外交官", "type": "foreign", "ability": 9, "loyalty": 6, "abstractness": 5, "desc": "最擅长同时和美国、阿拉伯邻国与媒体镜头说话。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_1948",
+      "trigger_date": "1948-5",
+      "title": "国家成立",
+      "is_historical": true,
+      "description": "以色列建国，随即进入生存战争。",
+      "choices": [
+        {
+          "text": "让国家一出生就学会打仗。",
+          "effects": { "militaryLoyalty": 12, "civilianAnger": 4, "abstractness": 4 },
+          "log": "从建国第一天开始，安全就不是议题，而是空气。"
+        }
+      ]
+    },
+    {
+      "id": "six_day_war",
+      "trigger_date": "1967-6",
+      "title": "六日战争",
+      "is_historical": true,
+      "description": "以色列在短时间内重写了战略地图，也重写了后续几十年的政治问题。",
+      "choices": [
+        {
+          "text": "地图赢了，问题也一起变大了。",
+          "effects": { "militaryLoyalty": 15, "eliteSupport": 8, "civilianAnger": 6, "abstractness": 8 },
+          "log": "一次速胜，换来一套漫长而昂贵的后果。"
+        }
+      ]
+    },
+    {
+      "id": "camp_david",
+      "trigger_date": "1978-9",
+      "title": "戴维营框架",
+      "is_historical": true,
+      "description": "以色列和埃及走向和平，以色列战略环境发生重大变化。",
+      "choices": [
+        {
+          "text": "先换一条更稳的南线。",
+          "effects": { "trigger_exit": "resignation", "next_president": "begin", "usRelation": 12, "civilianAnger": -4, "eliteSupport": 4 },
+          "log": "以色列再次证明，中东里最值钱的资产之一就是少一个大战方向。"
+        }
+      ]
+    },
+    {
+      "id": "yom_kippur_war",
+      "trigger_date": "1973-10",
+      "title": "赎罪日战争",
+      "is_historical": true,
+      "description": "情报自信和战略惯性一起翻车。以色列虽然扛住了后半场，但先被狠狠干醒了一次。",
+      "choices": [
+        {
+          "text": "让国家重新学会恐慌。",
+          "effects": { "militaryLoyalty": 8, "eliteSupport": -4, "civilianAnger": 8, "abstractness": 4 },
+          "log": "安全国家最怕的不是打仗，而是发现自己并没有比敌人更早醒来。"
+        }
+      ]
+    },
+    {
+      "id": "first_intifada",
+      "trigger_date": "1987-12",
+      "title": "第一次巴勒斯坦大起义",
+      "is_historical": true,
+      "description": "长期占领开始以街头、石块和镜头的形式持续回到本土政治里。",
+      "choices": [
+        {
+          "text": "让占领成本浮出水面。",
+          "effects": { "civilianAnger": 10, "eliteSupport": -4, "abstractness": 7 },
+          "log": "以色列发现，赢下战场不代表赢下每天都要继续管理的现实。"
+        }
+      ]
+    },
+    {
+      "id": "oslo_1993",
+      "trigger_date": "1993-9",
+      "title": "奥斯陆时刻",
+      "is_historical": true,
+      "description": "和平进程看起来突然像一件可以被技术性推进的事情。",
+      "choices": [
+        {
+          "text": "先让谈判存在。",
+          "effects": { "usRelation": 8, "civilianAnger": -4, "abstractness": 6 },
+          "log": "以色列社会开始意识到，安全和妥协也许并不是完全相反的词。"
+        }
+      ]
+    },
+    {
+      "id": "netanyahu_long_cycle",
+      "trigger_date": "2009-3",
+      "title": "长期经理政治",
+      "is_historical": true,
+      "description": "内塔尼亚胡进入长期执政周期，以色列政治进入安全、经济和身份议题缠绕的新阶段。",
+      "choices": [
+        {
+          "text": "让长期经理接手。",
+          "effects": { "trigger_exit": "resignation", "next_president": "netanyahu", "treasury": 200, "eliteSupport": 6, "militaryLoyalty": 6 },
+          "log": "国家不再只是战争国家，也越来越像一套持续竞选机器。"
+        }
+      ]
+    },
+    {
+      "id": "abraham_accords",
+      "trigger_date": "2020-9",
+      "title": "亚伯拉罕协议",
+      "is_historical": true,
+      "description": "部分阿拉伯国家与以色列关系正常化。区域突破来了，旧问题没有一起消失。",
+      "choices": [
+        {
+          "text": "先拿下这块地缘突破。",
+          "effects": { "usRelation": 10, "treasury": 160, "eliteSupport": 4, "abstractness": 4 },
+          "log": "以色列再次把地区外交改写了一块，但巴勒斯坦问题仍然在原地发热。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "startup_exit",
+      "title": "科技公司退出案",
+      "description": "安全技术和创业公司又做成一笔大单，整个生态都像被再次验证。",
+      "conditions": "treasury < 2200",
+      "choices": [
+        {
+          "text": "让军工和创投继续互相喂。",
+          "effects": { "treasury": 180, "eliteSupport": 6, "abstractness": 4 },
+          "log": "以色列最成功的产业整合，常常兼具军方需求和全球市场。"
+        }
+      ]
+    },
+    {
+      "id": "coalition_crisis_il",
+      "title": "联合政府危机",
+      "description": "宗教党、世俗派、安全派和经济派再次互相勒索。",
+      "conditions": "eliteSupport < 70",
+      "choices": [
+        {
+          "text": "再拼一次。",
+          "effects": { "eliteSupport": 8, "civilianAnger": 4, "abstractness": 5 },
+          "log": "以色列内政并不弱，只是它强得很碎。"
+        }
+      ]
+    },
+    {
+      "id": "reserve_callup_strain",
+      "title": "预备役社会拉扯",
+      "description": "预备役体系让安全国家很强，也让社会每隔一阵就得重新承受一次国家机器的重量。",
+      "conditions": "militaryLoyalty > 65",
+      "choices": [
+        {
+          "text": "先让人回营。",
+          "effects": { "militaryLoyalty": 5, "treasury": -80, "civilianAnger": 4 },
+          "log": "以色列的军事实力，很大一部分来自普通人总得再回去穿一遍军装。"
+        }
+      ]
+    },
+    {
+      "id": "judicial_overhaul_street",
+      "title": "司法改革街头战",
+      "description": "制度争议把精英、预备役、街头与联盟政治重新拧成一团。",
+      "conditions": "eliteSupport > 55",
+      "choices": [
+        {
+          "text": "让联盟继续硬顶。",
+          "effects": { "eliteSupport": 5, "civilianAnger": 8, "abstractness": 6 },
+          "log": "以色列再次证明，最吵的时候往往不是边境，而是自己国内。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "security_first_state",
+      "name": "安全优先国家",
+      "description": "默认预算、舆论和政治都先围着安全转。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 2, "abstractness": 3 },
+      "require_tag": "安全国家",
+      "icon": "🛡️",
+      "exclusive": true
+    },
+    {
+      "id": "us_alignment_core",
+      "name": "美援核心轴",
+      "description": "继续让对美战略关系承担安全与外交底盘。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 95, "usRelation": 8, "eliteSupport": 3 },
+      "require_tag": "美援核心",
+      "icon": "🦅",
+      "exclusive": true
+    },
+    {
+      "id": "high_tech_military_complex",
+      "name": "军工科技复合体",
+      "description": "让创新经济和军工安全共享同一套上升通道。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 100, "militaryLoyalty": 3, "eliteSupport": 4 },
+      "require_tag": "军工科技",
+      "icon": "🧠",
+      "exclusive": true
+    },
+    {
+      "id": "diaspora_bond_network",
+      "name": "全球侨民债券网络",
+      "description": "把全球犹太社群的政治支持、捐赠和投资重新并入国家韧性。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 75, "usRelation": 4, "eliteSupport": 3 },
+      "require_tag": "移民熔炉",
+      "icon": "🌍",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

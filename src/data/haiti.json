@@ -1,0 +1,411 @@
+{
+  "scenario_id": "haiti_black_republic",
+  "country_name": "海地共和国",
+  "title": "黑色共和国",
+  "description": "从杜瓦利埃父子到流亡神父，海地在私兵、侨汇、政变与天灾之间反复续命。",
+  "start_year": 1957,
+  "start_month": 10,
+  "tags": ["黑色共和国", "巫毒政治", "美洲后院", "侨汇续命", "灾难政治"],
+  "map_area_name": "Haiti",
+  "map_coords": [-72.2852, 18.9712],
+  "iso_code": "ht",
+  "initial_stats": {
+    "treasury": 700,
+    "swissBank": 100,
+    "militaryLoyalty": 55,
+    "eliteSupport": 45,
+    "civilianAnger": 50,
+    "usRelation": 45,
+    "suRelation": 15,
+    "abstractness": 20
+  },
+  "presidents": [
+    {
+      "id": "francois_duvalier",
+      "name": "弗朗索瓦·杜瓦利埃",
+      "title": "黑教皇·爸爸医生",
+      "buff_desc": "【马库特恐怖】你靠巫毒符号和私人武装统治国家，街头会安静，但国库和人命都会慢慢蒸发。",
+      "theme_color": "#5b1d1d",
+      "next_president_id": "jean_claude_duvalier",
+      "on_take_office": {
+        "effects": {
+          "militaryLoyalty": 55,
+          "eliteSupport": 45,
+          "civilianAnger": 50,
+          "treasury": 700
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你以医生、神棍和民族主义者的混合形象赢得总统职位。现在，海地准备在恐惧中重组秩序。"
+      },
+      "active_skills": [
+        {
+          "id": "macoute_raids",
+          "name": "马库特夜巡",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "纵容私人武装夜间抓人，迅速压住街头。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 8, "abstractness": 8 },
+          "log": "你的黑衣人再次出现在夜里。港口安静了，城市也更像一座巨大的牢房。"
+        },
+        {
+          "id": "voudou_ceremony",
+          "name": "巫毒加冕",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把个人统治包装成神秘秩序，稳住支持者。",
+          "effects": { "eliteSupport": 15, "civilianAnger": -5, "abstractness": 12 },
+          "log": "你把权力演成了一场仪式。精英继续跪着，老百姓继续怕着。"
+        }
+      ]
+    },
+    {
+      "id": "jean_claude_duvalier",
+      "name": "让-克洛德·杜瓦利埃",
+      "title": "宝贝医生·奢侈继承人",
+      "buff_desc": "【王朝挥霍】你继承了恐怖机器，也继承了海地最后一点现金。问题是你更想拿它办婚礼、买车队、养亲信。",
+      "theme_color": "#7c3d24",
+      "next_president_id": "aristide",
+      "on_take_office": {
+        "effects": {
+          "eliteSupport": 60,
+          "militaryLoyalty": 50,
+          "civilianAnger": 45,
+          "abstractness": 28
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "爸爸医生死了，你以十九岁的年纪继承了整个恐惧机器。现在，海地成了一个更浮夸、也更空心的家族生意。"
+      },
+      "active_skills": [
+        {
+          "id": "wedding_of_the_century",
+          "name": "世纪婚礼",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用国家财政为家族办一场世界级婚礼。",
+          "effects": { "treasury": -250, "eliteSupport": 18, "civilianAnger": 8, "abstractness": 15 },
+          "log": "宫廷和贫民窟之间只隔了一堵墙，但婚礼的灯光照不到墙外。"
+        },
+        {
+          "id": "borrow_from_washington",
+          "name": "向华盛顿哭穷",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把海地包装成可怜但听话的加勒比前哨。",
+          "effects": { "treasury": 180, "usRelation": 10, "suRelation": -5 },
+          "log": "美国人不喜欢你，但更不喜欢混乱。于是他们还是给了一点钱。"
+        }
+      ]
+    },
+    {
+      "id": "aristide",
+      "name": "让-贝特朗·阿里斯蒂德",
+      "title": "流亡神父·穷人总统",
+      "buff_desc": "【街头合法性】你能动员穷人和教会网络，但军方、寡头和美国随时可能把你再踢下去。",
+      "theme_color": "#154b73",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "eliteSupport": 30,
+          "militaryLoyalty": 35,
+          "civilianAnger": 40,
+          "usRelation": 40,
+          "abstractness": 25
+        },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "神父进了总统府，但海地没有因此变得轻松。街头爱你，军营恨你，华盛顿盯着你。"
+      },
+      "active_skills": [
+        {
+          "id": "base_community_network",
+          "name": "基层教会动员",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "发动贫民区和教会网络接管部分社会秩序。",
+          "effects": { "civilianAnger": -12, "eliteSupport": -8, "abstractness": 6 },
+          "log": "穷人第一次觉得总统府像是自己的，但豪宅里的电话也开始一通接一通。"
+        },
+        {
+          "id": "diaspora_appeal",
+          "name": "侨汇号召",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "向海外海地人募款，把国家财政续上一口气。",
+          "effects": { "treasury": 220, "civilianAnger": -5, "usRelation": 5 },
+          "log": "真正养活海地的不是国家机器，而是迈阿密和蒙特利尔寄回来的钱。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "haiti_defense", "name": "拉乌尔·塞德拉斯", "title": "军队联系人", "type": "defense", "ability": 6, "loyalty": 3, "abstractness": 6, "desc": "能和军营说上话，但他从来不是你的自己人。" },
+    { "id": "haiti_economy", "name": "吕西安·德斯马拉", "title": "港口税务官", "type": "economy", "ability": 7, "loyalty": 5, "abstractness": 4, "desc": "懂得怎么从港口和关税里刮出一点现金。" },
+    { "id": "haiti_foreign", "name": "米凯勒·圣洛", "title": "侨务使者", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "会跟美国人说话，也会向海外侨民哭穷。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "duvalier_elected",
+      "trigger_date": "1957-10",
+      "title": "爸爸医生上台",
+      "is_historical": true,
+      "description": "弗朗索瓦·杜瓦利埃赢得总统职位，并很快把国家变成个人神话的试验场。",
+      "choices": [
+        {
+          "text": "先把总统府变成神庙。",
+          "effects": { "eliteSupport": 10, "militaryLoyalty": 5, "abstractness": 10 },
+          "log": "权力开始带上宗教和恐惧的气味。"
+        }
+      ]
+    },
+    {
+      "id": "tonton_macoute",
+      "trigger_date": "1959-7",
+      "title": "马库特扩编",
+      "is_historical": true,
+      "description": "你决定绕开不可靠的军队，打造属于总统本人的黑衣私兵。",
+      "choices": [
+        {
+          "text": "让全国先学会害怕。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 15, "abstractness": 8 },
+          "log": "海地从此多了一支靠恐怖吃饭的影子国家机器。"
+        }
+      ]
+    },
+    {
+      "id": "baby_doc_inherits",
+      "trigger_date": "1971-4",
+      "title": "宝贝医生继位",
+      "is_historical": true,
+      "description": "爸爸医生死了，十九岁的让-克洛德接过家族王座。",
+      "choices": [
+        {
+          "text": "把家产连同国家一起传下去。",
+          "effects": { "trigger_exit": "resignation", "next_president": "jean_claude_duvalier", "eliteSupport": 10, "abstractness": 8 },
+          "log": "海地完成了一次令人尴尬但完全合逻辑的君主制交接。"
+        }
+      ]
+    },
+    {
+      "id": "baby_doc_falls",
+      "trigger_date": "1986-2",
+      "title": "王朝出逃",
+      "is_historical": true,
+      "description": "抗议、贫困和国际压力终于把宝贝医生送上了逃亡飞机。",
+      "choices": [
+        {
+          "text": "带着珠宝跑路。",
+          "effects": { "treasury": -200, "eliteSupport": -20, "civilianAnger": -10, "abstractness": 10 },
+          "log": "杜瓦利埃王朝倒了，但海地并没有因此自动修好。"
+        }
+      ]
+    },
+    {
+      "id": "aristide_elected",
+      "trigger_date": "1990-12",
+      "title": "穷人神父获胜",
+      "is_historical": true,
+      "description": "基层神父阿里斯蒂德在大选中赢得压倒性支持，海地的权力结构第一次被穷人投票冲开。",
+      "choices": [
+        {
+          "text": "让神父进总统府。",
+          "effects": { "trigger_exit": "resignation", "next_president": "aristide", "civilianAnger": -10, "eliteSupport": -10, "usRelation": 5 },
+          "log": "街头在欢呼，军营在咬牙。"
+        }
+      ]
+    },
+    {
+      "id": "earthquake_2010",
+      "trigger_date": "2010-1",
+      "title": "太子港大地震",
+      "is_historical": true,
+      "description": "灾难像铁锤一样砸下，政府、港口、住宅和秩序同时塌了。",
+      "choices": [
+        {
+          "text": "靠国际救援和侨汇硬扛。",
+          "effects": { "treasury": -300, "civilianAnger": 25, "usRelation": 15, "abstractness": 15 },
+          "log": "海地再次证明，国家并不是靠本国制度维持，而是靠全世界临时伸手。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "boat_people",
+      "title": "海上逃亡潮",
+      "description": "又一批人决定坐船离开海地。你失去人口，也失去对现实的最后一点体面。",
+      "conditions": "civilianAnger > 45",
+      "choices": [
+        {
+          "text": "让他们走，反正侨汇迟早会寄回来。",
+          "effects": { "treasury": 120, "civilianAnger": -5, "abstractness": 8 },
+          "log": "这个国家最大的出口不是咖啡，而是绝望。"
+        }
+      ]
+    },
+    {
+      "id": "ngo_republic",
+      "title": "NGO共和国",
+      "description": "国际组织比本国部委更像国家机器。有人建议直接让他们接手一部分治理。",
+      "conditions": "year >= 1995 && usRelation > 35",
+      "choices": [
+        {
+          "text": "让外援先把局面撑住。",
+          "effects": { "treasury": 150, "eliteSupport": -5, "abstractness": 10 },
+          "log": "海地的地图上又多了一层不对选民负责、但对所有人都很重要的权力网络。"
+        }
+      ]
+    },
+    {
+      "id": "port_smuggling",
+      "title": "港口黑单",
+      "description": "太子港的货单和税单总对不上。问题是每一任政府都靠这种对不上活着。",
+      "conditions": "treasury < 900",
+      "choices": [
+        {
+          "text": "睁一只眼闭一只眼。",
+          "effects": { "treasury": 140, "eliteSupport": 5, "civilianAnger": 5 },
+          "log": "海地不是没有财政，只是财政常常长得像走私。"
+        }
+      ]
+    },
+    {
+      "id": "duvalier_palace_credit",
+      "title": "王朝赊账消费",
+      "description": "总统府开始把国家信用当家族信用用。法国家具、迈阿密空调和宫廷用品全都记在公账上。",
+      "conditions": "year < 1983 && treasury > 500 && !flags.haiti_palace_credit_chain",
+      "choices": [
+        {
+          "text": "先把面子撑住。",
+          "effects": { "treasury": 100, "eliteSupport": 8, "abstractness": 10, "set_flag": "haiti_palace_credit_chain", "next_event": "haiti_palace_credit_due" },
+          "log": "王朝生活方式短期看很体面，长期看就是国家账本在替你分期付款。"
+        }
+      ]
+    },
+    {
+      "id": "haiti_palace_credit_due",
+      "title": "宫廷账单追上门",
+      "description": "外部债主开始问家具、豪车和婚礼到底由谁埋单。答案显然不是杜瓦利埃家族自己。",
+      "conditions": "flags.haiti_palace_credit_chain == true",
+      "choices": [
+        {
+          "text": "让海地替王朝还账。",
+          "effects": { "treasury": -180, "civilianAnger": 10, "eliteSupport": 4, "abstractness": 8 },
+          "log": "贫民窟再次承担了王朝浮华的余波。"
+        }
+      ]
+    },
+    {
+      "id": "haiti_coup_cycle",
+      "title": "总统府外的军靴声",
+      "description": "阿里斯蒂德刚把穷人动员起来，军营和旧寡头就开始盘算要不要再来一次干预。",
+      "conditions": "year >= 1991 && president.id == 'aristide' && !flags.haiti_coup_cycle_started",
+      "choices": [
+        {
+          "text": "先和美国人、军方都谈。",
+          "effects": { "militaryLoyalty": -8, "civilianAnger": 8, "usRelation": 6, "set_flag": "haiti_coup_cycle_started", "next_event": "haiti_restoration_bargain" },
+          "log": "海地的民主从来不是只和选民谈，它还要和军营、教会和华盛顿一起谈。"
+        }
+      ]
+    },
+    {
+      "id": "haiti_restoration_bargain",
+      "title": "流亡后的回程条件",
+      "description": "就算能回来，也不再是那个刚赢下选举的总统了。每一张机票背后都附着条件。",
+      "conditions": "flags.haiti_coup_cycle_started == true",
+      "choices": [
+        {
+          "text": "接受带条件的复位。",
+          "effects": { "treasury": 120, "usRelation": 8, "eliteSupport": -4, "abstractness": 6 },
+          "log": "你回来了，但回来的不只是你，还有一整套新的制衡和枷锁。"
+        }
+      ]
+    },
+    {
+      "id": "haiti_macoute_backlash",
+      "title": "马库特回旋镖",
+      "description": "私人武装靠恐惧养大后，也开始在地方上自立门户。你最凶的工具正在变成第二个财政和治安黑洞。",
+      "conditions": "flags.haiti_macoute_backlash_due == true && !flags.haiti_macoute_backlash_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "militaryLoyalty >= 60",
+      "failure_effect": { "civilianAnger": 12, "eliteSupport": -6, "abstractness": 8, "set_flag": "haiti_macoute_backlash_done" },
+      "failure_log": "你纵容出来的恐怖机器开始反过来吞自己的国家。马库特不再只是听令，也开始自己收税和自己报复。",
+      "choices": [
+        {
+          "text": "再给军队和自己人一点硬手段。",
+          "effects": { "militaryLoyalty": 6, "treasury": -100, "civilianAnger": 4, "set_flag": "haiti_macoute_backlash_done" },
+          "log": "你勉强把黑衣人重新拴回链子上，但全国又为此多付了一层恐惧税。"
+        }
+      ]
+    },
+    {
+      "id": "haiti_aid_contract_scandal",
+      "title": "救灾合同丑闻",
+      "description": "外包项目越做越多，承包商、国际机构和本地中间人也越吃越顺。全国开始问：救灾的钱到底修了什么？",
+      "conditions": "flags.haiti_aid_contract_scandal_due == true && !flags.haiti_aid_contract_scandal_done",
+      "is_ultimatum": true,
+      "deadline": 3,
+      "requirement": "eliteSupport >= 30",
+      "failure_effect": { "treasury": -180, "civilianAnger": 10, "usRelation": -6, "abstractness": 10, "set_flag": "haiti_aid_contract_scandal_done" },
+      "failure_log": "合同和救援一起塌了。海地再次证明，灾后治理也可以长成一门非常熟练的分账生意。",
+      "choices": [
+        {
+          "text": "牺牲几家承包商，保住全局。",
+          "effects": { "eliteSupport": -4, "civilianAnger": -3, "treasury": -90, "set_flag": "haiti_aid_contract_scandal_done" },
+          "log": "你切掉了几块最显眼的腐肉，至少让这场救灾还能继续装成在向前走。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "macoute_state",
+      "name": "马库特全国化",
+      "description": "把私兵、线人和街区恐怖正式纳入统治骨架。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": 4, "abstractness": 5 },
+      "triggers": { "event": "haiti_macoute_backlash", "delay": 4, "activate_flag": "haiti_macoute_backlash_due" },
+      "require_tag": "巫毒政治",
+      "icon": "🕶️",
+      "exclusive": true
+    },
+    {
+      "id": "diaspora_bonds",
+      "name": "侨汇国债",
+      "description": "靠海外海地人维持国家最低限度的现金流。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 80, "usRelation": 4, "civilianAnger": -2 },
+      "minister_synergy": {
+        "foreign": {
+          "effects_per_ability": { "treasury": 8 },
+          "base_effects": { "usRelation": 1 },
+          "note": "把侨汇和援助讲成了国家续命方案。"
+        }
+      },
+      "require_tag": "侨汇续命",
+      "icon": "💸",
+      "exclusive": true
+    },
+    {
+      "id": "disaster_contracting",
+      "name": "灾后外包治理",
+      "description": "把救灾、住房和基础治理切成合同包，交给国际机构和承包商。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 70, "eliteSupport": -3, "abstractness": 8 },
+      "triggers": { "event": "haiti_aid_contract_scandal", "delay": 5, "activate_flag": "haiti_aid_contract_scandal_due" },
+      "minister_synergy": {
+        "economy": {
+          "effects_per_ability": { "treasury": 6 },
+          "base_effects": { "abstractness": 1 },
+          "note": "把外包项目做得更像一门生意。"
+        }
+      },
+      "require_tag": "灾难政治",
+      "icon": "🏚️",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

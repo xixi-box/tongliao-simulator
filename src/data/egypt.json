@@ -1,0 +1,404 @@
+{
+  "scenario_id": "egypt_officers_and_nile",
+  "country_name": "埃及",
+  "title": "军官团与尼罗河",
+  "description": "从纳赛尔主义到萨达特转向，再到穆巴拉克和塞西，埃及始终像一台由军方、面包补贴和地缘枢纽共同驱动的大国机器。",
+  "start_year": 1954,
+  "start_month": 11,
+  "tags": ["阿拉伯中枢", "军官国家", "苏伊士咽喉", "面包补贴", "美国军援"],
+  "map_area_name": "Egypt",
+  "map_coords": [30.8025, 26.8206],
+  "iso_code": "eg",
+  "initial_stats": {
+    "treasury": 1700,
+    "swissBank": 160,
+    "militaryLoyalty": 68,
+    "eliteSupport": 55,
+    "civilianAnger": 28,
+    "usRelation": 35,
+    "suRelation": 25,
+    "abstractness": 10
+  },
+  "presidents": [
+    {
+      "id": "nasser",
+      "name": "加迈尔·纳赛尔",
+      "title": "阿拉伯共和国发动机",
+      "buff_desc": "【共和国动员】你能把军方、民族主义和国家工业拧成一股绳，但也会让体量和野心一起膨胀。",
+      "theme_color": "#7a1f1f",
+      "next_president_id": "sadat",
+      "on_take_office": {
+        "effects": { "treasury": 1700, "militaryLoyalty": 68, "eliteSupport": 55, "civilianAnger": 28 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "纳赛尔接手埃及，国家进入军官共和国、民族工业与泛阿拉伯叙事同时暴走的阶段。"
+      },
+      "active_skills": [
+        {
+          "id": "radio_cairo",
+          "name": "开罗之声",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用媒体把埃及讲成整个阿拉伯世界的中枢。",
+          "effects": { "eliteSupport": 8, "abstractness": 8, "civilianAnger": -3 },
+          "log": "电波一响，开罗就像一座不止属于埃及的首都。"
+        },
+        {
+          "id": "state_industrial_push",
+          "name": "国家工业推进",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "让大坝、工厂和国企成为现代化象征。",
+          "effects": { "treasury": -120, "eliteSupport": 10, "civilianAnger": -4 },
+          "log": "埃及再次决定靠国家本身去扛起现代化。"
+        }
+      ]
+    },
+    {
+      "id": "sadat",
+      "name": "安瓦尔·萨达特",
+      "title": "转向总统",
+      "buff_desc": "【破局转向】你会用战争打出谈判，再用谈判换美国和开放经济，但国内撕裂也会迅速加深。",
+      "theme_color": "#6a4c1f",
+      "next_president_id": "mubarak",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 64, "eliteSupport": 58, "civilianAnger": 30, "usRelation": 40, "abstractness": 12 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "埃及准备从纳赛尔时代转出。你知道要破局，就得同时动战线和外交。"
+      },
+      "active_skills": [
+        {
+          "id": "october_war_prestige",
+          "name": "十月战争威望",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用军事行动为谈判桌重新定价。",
+          "effects": { "militaryLoyalty": 10, "eliteSupport": 6, "abstractness": 4 },
+          "log": "萨达特最重要的战略资产，不是持久战，而是重新证明埃及还能打。"
+        },
+        {
+          "id": "infitah",
+          "name": "开放政策",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把经济和外交一起向美国和资本打开。",
+          "effects": { "treasury": 180, "usRelation": 10, "civilianAnger": 6 },
+          "log": "开门带来了钱，也带来了新老不平等一起上桌。"
+        }
+      ]
+    },
+    {
+      "id": "mubarak",
+      "name": "胡斯尼·穆巴拉克",
+      "title": "长期稳定经理",
+      "buff_desc": "【稳定外壳】你最擅长把埃及维持成一个不会立刻炸的区域枢纽，但越稳定越像停滞。",
+      "theme_color": "#214b66",
+      "next_president_id": "sisi",
+      "on_take_office": {
+        "effects": { "treasury": 1800, "militaryLoyalty": 70, "eliteSupport": 62, "civilianAnger": 26, "usRelation": 70 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "穆巴拉克开始长跑。埃及进入低烈度高惯性的长期管理时代。"
+      },
+      "active_skills": [
+        {
+          "id": "security_apparatus",
+          "name": "安全 apparatus",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "让警察、军方和情报系统继续维持表面安稳。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 6, "abstractness": 4 },
+          "log": "埃及的稳定经常像水泥，结实但不透气。"
+        },
+        {
+          "id": "regional_mediation_egypt",
+          "name": "区域调停牌",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "继续把埃及卖成阿拉伯世界不可替代的谈判场。",
+          "effects": { "treasury": 160, "usRelation": 8, "eliteSupport": 5 },
+          "log": "埃及有时不需要最强，只需要继续是所有人都绕不开的那一个。"
+        }
+      ]
+    },
+    {
+      "id": "sisi",
+      "name": "阿卜杜勒-法塔赫·塞西",
+      "title": "军装经理2.0",
+      "buff_desc": "【军方国企国家】你把军队进一步变成政治、经济和地产总公司，短期稳，长期贵。",
+      "theme_color": "#4f4f4f",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 1900, "militaryLoyalty": 76, "eliteSupport": 64, "civilianAnger": 30, "usRelation": 62, "abstractness": 14 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "军方重新以更直接的方式接管国家，埃及进入军装经理化的新阶段。"
+      },
+      "active_skills": [
+        {
+          "id": "megaproject_desert",
+          "name": "沙漠大项目",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用新首都和基础设施工程制造未来感。",
+          "effects": { "eliteSupport": 8, "treasury": -140, "abstractness": 8 },
+          "log": "埃及再次试图用大项目说服全国自己仍在高速前进。"
+        },
+        {
+          "id": "army_business_expand",
+          "name": "军方企业扩张",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "让军队更直接接管经济与供应链。",
+          "effects": { "militaryLoyalty": 10, "treasury": 170, "civilianAnger": 6 },
+          "log": "在塞西时代，军队不只是枪，也是一整套会开票的公司。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "eg_defense", "name": "哈立德·尼罗河", "title": "总参谋联络官", "type": "defense", "ability": 8, "loyalty": 7, "abstractness": 4, "desc": "军官团国家最重要的默认接口。" },
+    { "id": "eg_economy", "name": "萨米尔·苏伊士", "title": "运河财政官", "type": "economy", "ability": 8, "loyalty": 6, "abstractness": 4, "desc": "知道哪部分钱来自运河，哪部分钱来自外援。" },
+    { "id": "eg_foreign", "name": "莱拉·开罗", "title": "区域事务顾问", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "会把埃及的体量翻译成外交筹码。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "nasser_consolidates",
+      "trigger_date": "1954-11",
+      "title": "纳赛尔巩固权力",
+      "is_historical": true,
+      "description": "埃及由军官团共和国正式进入纳赛尔时代。",
+      "choices": [
+        {
+          "text": "让军官共和国真正成形。",
+          "effects": { "militaryLoyalty": 10, "eliteSupport": 6, "abstractness": 4 },
+          "log": "埃及最稳定的现代政治骨架之一，就此定型。"
+        }
+      ]
+    },
+    {
+      "id": "suez_crisis",
+      "trigger_date": "1956-10",
+      "title": "苏伊士危机",
+      "is_historical": true,
+      "description": "运河国有化把埃及直接送上世界舞台中央。",
+      "choices": [
+        {
+          "text": "让运河先变成主权象征。",
+          "effects": { "treasury": 180, "eliteSupport": 10, "usRelation": 4, "abstractness": 6 },
+          "log": "纳赛尔用一条运河把埃及重新写进全球政治。"
+        }
+      ]
+    },
+    {
+      "id": "aswan_high_dam",
+      "trigger_date": "1960-1",
+      "title": "阿斯旺高坝",
+      "is_historical": true,
+      "description": "大坝既是现代化工程，也是纳赛尔国家想象力最硬的混凝土版本。",
+      "choices": [
+        {
+          "text": "让国家先把尼罗河管起来。",
+          "effects": { "treasury": -160, "eliteSupport": 8, "suRelation": 8, "abstractness": 5 },
+          "log": "埃及再次相信，真正的大国要敢把河流和历史一起改道。"
+        }
+      ]
+    },
+    {
+      "id": "six_day_shock_egypt",
+      "trigger_date": "1967-6",
+      "title": "六日战争惨败",
+      "is_historical": true,
+      "description": "纳赛尔主义的威望被以色列闪击狠狠干裂。共和国仍在，神话先塌了一块。",
+      "choices": [
+        {
+          "text": "先承认这一下很重。",
+          "effects": { "militaryLoyalty": -12, "eliteSupport": -10, "civilianAnger": 8, "abstractness": 6 },
+          "log": "阿拉伯世界最响的电台，突然也得播报失败。"
+        }
+      ]
+    },
+    {
+      "id": "bread_riots_1977",
+      "trigger_date": "1977-1",
+      "title": "面包暴动",
+      "is_historical": true,
+      "description": "一旦面包补贴要动，埃及街头就会提醒所有人什么叫真实政治。",
+      "choices": [
+        {
+          "text": "先把补贴捡回来。",
+          "effects": { "treasury": -120, "civilianAnger": 12, "eliteSupport": -4 },
+          "log": "很多国家靠能源定价活着，埃及更直接一点: 它靠面包价格活着。"
+        }
+      ]
+    },
+    {
+      "id": "camp_david_egypt",
+      "trigger_date": "1978-9",
+      "title": "戴维营",
+      "is_historical": true,
+      "description": "埃及选择与以色列达成和平，换取美国关系与战略缓冲。",
+      "choices": [
+        {
+          "text": "先把国家从持续战争里拔出来。",
+          "effects": { "trigger_exit": "resignation", "next_president": "sadat", "usRelation": 14, "civilianAnger": 4, "eliteSupport": 4 },
+          "log": "埃及为和平付出了阿拉伯世界里很高的舆论成本。"
+        }
+      ]
+    },
+    {
+      "id": "mubarak_era",
+      "trigger_date": "1981-10",
+      "title": "穆巴拉克接手",
+      "is_historical": true,
+      "description": "萨达特遇刺后，埃及进入更长、更慢、更稳的穆巴拉克周期。",
+      "choices": [
+        {
+          "text": "让稳定经理接班。",
+          "effects": { "trigger_exit": "resignation", "next_president": "mubarak", "militaryLoyalty": 8, "usRelation": 10, "abstractness": 2 },
+          "log": "埃及政治再次从剧烈转向回到耐久。"
+        }
+      ]
+    },
+    {
+      "id": "arab_spring_egypt",
+      "trigger_date": "2011-2",
+      "title": "塔赫里尔时刻",
+      "is_historical": true,
+      "description": "街头终于把长期稳定外壳砸开，军方重新变成最后裁判。",
+      "choices": [
+        {
+          "text": "让旧稳定先塌掉。",
+          "effects": { "civilianAnger": -8, "militaryLoyalty": -6, "eliteSupport": -10, "abstractness": 8 },
+          "log": "埃及提醒所有人，稳定不代表没有积压。"
+        }
+      ]
+    },
+    {
+      "id": "sisi_order",
+      "trigger_date": "2014-6",
+      "title": "塞西秩序",
+      "is_historical": true,
+      "description": "军方重新以更直接的方式接管埃及。",
+      "choices": [
+        {
+          "text": "让军装经理上任。",
+          "effects": { "trigger_exit": "coup", "next_president": "sisi", "militaryLoyalty": 12, "eliteSupport": 6, "civilianAnger": 6 },
+          "log": "埃及再次走回它最熟悉的那种国家形态。"
+        }
+      ]
+    },
+    {
+      "id": "imf_float_2016",
+      "trigger_date": "2016-11",
+      "title": "汇率浮动与IMF方案",
+      "is_historical": true,
+      "description": "财政和外汇压力逼着埃及再次做艰难调整。账面好看一点，生活先疼一点。",
+      "choices": [
+        {
+          "text": "让埃镑先挨这一下。",
+          "effects": { "treasury": 160, "usRelation": 5, "civilianAnger": 8, "eliteSupport": -2 },
+          "log": "埃及式改革常常先表现为超市更难逛了。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "bread_subsidy_stress",
+      "title": "面包补贴压力",
+      "description": "粮价和人口一起上涨，面包再次变成国家合法性的核心问题。",
+      "conditions": "civilianAnger > 20",
+      "choices": [
+        {
+          "text": "先保住面包。",
+          "effects": { "treasury": -120, "civilianAnger": -8, "eliteSupport": 3 },
+          "log": "埃及政治里最敏感的词之一，从来不是民主，而是面包。"
+        }
+      ]
+    },
+    {
+      "id": "canal_revenue_surge",
+      "title": "运河收入抬头",
+      "description": "苏伊士运河再次证明，地理本身也能是一种财政官。",
+      "conditions": "treasury < 2200",
+      "choices": [
+        {
+          "text": "先让海运替国家续命。",
+          "effects": { "treasury": 190, "eliteSupport": 4, "abstractness": 3 },
+          "log": "埃及最稳定的财富来源之一，就是别人必须从你身边过。"
+        }
+      ]
+    },
+    {
+      "id": "gulf_deposit",
+      "title": "海湾存款续命",
+      "description": "海湾盟友又送来一笔存款和承诺。埃及再次靠体量和地缘位置把自己兑付过去。",
+      "conditions": "treasury < 1800",
+      "choices": [
+        {
+          "text": "先把外汇缺口堵住。",
+          "effects": { "treasury": 140, "usRelation": 5, "eliteSupport": 3 },
+          "log": "埃及很少真正缺朋友，它更常缺的是到账速度。"
+        }
+      ]
+    },
+    {
+      "id": "sinai_insurgency",
+      "title": "西奈治安战",
+      "description": "边缘地区的低烈度战争继续吞预算，也继续替军方证明自己不可替代。",
+      "conditions": "militaryLoyalty > 60",
+      "choices": [
+        {
+          "text": "继续把西奈压住。",
+          "effects": { "militaryLoyalty": 5, "treasury": -90, "civilianAnger": 3 },
+          "log": "埃及军方总能在边境找到新的理由，证明国家还是得继续按军官逻辑运转。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "officers_state",
+      "name": "军官国家",
+      "description": "让军官团继续成为国家最稳的骨架。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "eliteSupport": 3, "civilianAnger": 2 },
+      "require_tag": "军官国家",
+      "icon": "🪖",
+      "exclusive": true
+    },
+    {
+      "id": "bread_and_order",
+      "name": "面包与秩序",
+      "description": "默认财政的一大块必须拿去维持低烈度社会和平。",
+      "cost_ap": 1,
+      "monthly_effects": { "civilianAnger": -4, "treasury": -80, "eliteSupport": 3 },
+      "require_tag": "面包补贴",
+      "icon": "🍞",
+      "exclusive": true
+    },
+    {
+      "id": "canal_strategic_state",
+      "name": "运河战略国家",
+      "description": "把地理咽喉重新转成财政和外交筹码。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 100, "usRelation": 4, "abstractness": 3 },
+      "require_tag": "苏伊士咽喉",
+      "icon": "🚢",
+      "exclusive": true
+    },
+    {
+      "id": "bread_and_barracks",
+      "name": "面包与军营共和国",
+      "description": "一边继续保补贴，一边继续保军官团，让国家靠最熟悉的两根柱子硬撑。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 4, "civilianAnger": -3, "treasury": -40 },
+      "require_tag": "面包补贴",
+      "icon": "🥖",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

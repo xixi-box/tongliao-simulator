@@ -1,0 +1,667 @@
+{
+  "scenario_id": "cyprus_divided_island",
+  "country_name": "塞浦路斯共和国",
+  "start_year": 1960,
+  "start_month": 8,
+  "tags": ["地中海枢纽", "双族火药桶", "英军遗产", "离岸金融", "欧盟前门"],
+  "map_area_name": "Cyprus",
+  "map_coords": [33.4299, 35.1264],
+  "iso_code": "cy",
+  "initial_stats": {
+    "treasury": 1200,
+    "swissBank": 200,
+    "militaryLoyalty": 55,
+    "eliteSupport": 70,
+    "civilianAnger": 35,
+    "usRelation": 50,
+    "suRelation": 30,
+    "abstractness": 15
+  },
+  "presidents": [
+    {
+      "id": "makarios_iii",
+      "name": "马卡里奥斯三世",
+      "title": "大主教总统·独立缝合者",
+      "buff_desc": "【不结盟斡旋】擅长在英国基地、希腊民族主义和土耳其担忧之间周旋。你能稳住民心，但也会让所有大国都觉得你很难搞。",
+      "next_president_id": "sampson",
+      "theme_color": "#8B4513",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 35,
+          "eliteSupport": 70,
+          "militaryLoyalty": 55,
+          "usRelation": 50,
+          "suRelation": 30,
+          "treasury": 1200
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "塞浦路斯终于从英帝国的阴影里独立出来。你既是大主教，也是总统。岛上希腊人、土耳其人、英国人和联合国观察员都在盯着你，谁也不相信谁，但谁都离不开你。"
+      },
+      "active_skills": [
+        {
+          "id": "church_network",
+          "name": "教会动员",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "通过教会网络安抚希族民众并筹措社会资源。权贵支持提升，民怨下降。",
+          "effects": { "eliteSupport": 15, "civilianAnger": -10, "treasury": 100 },
+          "log": "你在主教席前轻轻一抬手，教会系统立刻为国家机器输送了安定剂。"
+        },
+        {
+          "id": "non_aligned_bridge",
+          "name": "不结盟斡旋",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "在美英苏与希土之间左右腾挪，尽可能把外部压力降到最低。",
+          "require": "year < 1974",
+          "effects": { "usRelation": 8, "suRelation": 8, "abstractness": 10, "civilianAnger": -5 },
+          "log": "你把塞浦路斯包装成地中海上的中立缓冲带，暂时让各方都愿意给你一个台阶。"
+        }
+      ]
+    },
+    {
+      "id": "sampson",
+      "name": "尼科斯·萨姆松",
+      "title": "短命政变演员",
+      "buff_desc": "【热锅傀儡】军方和街头暴力短暂压住局面，但国际压力迅速升温。你是历史里最短的火花，却能把整座岛点着。",
+      "next_president_id": "kyprianou",
+      "theme_color": "#8B0000",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 70,
+          "eliteSupport": 30,
+          "militaryLoyalty": 80,
+          "usRelation": 35,
+          "suRelation": 20,
+          "abstractness": 35
+        },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "希腊军政府支持下的政变把你推上台。街头的口号很响，但岛上的空气像火药一样紧张。每个人都知道，真正的大麻烦还在后面。"
+      },
+      "active_skills": [
+        {
+          "id": "state_of_emergency",
+          "name": "紧急状态",
+          "cost_ap": 2,
+          "cooldown": 3,
+          "description": "以军警力量强行压住街头反弹。军队忠诚提升，但民怨暴涨。",
+          "effects": { "militaryLoyalty": 20, "civilianAnger": 15, "usRelation": -10, "abstractness": 10 },
+          "log": "你把首都拉进了高压状态，所有人都开始低声说话。"
+        },
+        {
+          "id": "junta_broadcast",
+          "name": "军政府广播",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用广播和标语制造一种‘局势已被控制’的幻觉。",
+          "effects": { "abstractness": 10, "eliteSupport": -5, "militaryLoyalty": 5 },
+          "log": "广播喇叭整夜循环播放口号，但岛上的居民只记住了装甲车的声音。"
+        }
+      ]
+    },
+    {
+      "id": "kyprianou",
+      "name": "斯皮罗斯·基普里亚努",
+      "title": "战后修补匠",
+      "buff_desc": "【战后稳盘】你擅长重建、安抚难民与保住国家存续，但也意味着塞岛问题会长期拖着不解决。",
+      "next_president_id": "vassiliou",
+      "theme_color": "#2E8B57",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 55,
+          "eliteSupport": 60,
+          "militaryLoyalty": 55,
+          "usRelation": 45,
+          "suRelation": 25,
+          "abstractness": 20
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "政变与入侵后的岛屿满目疮痍。你接手的是一个被难民、失地和缓冲区切开的国家，唯一能做的就是把裂缝先缝住。"
+      },
+      "active_skills": [
+        {
+          "id": "refugee_housing",
+          "name": "难民安置",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "为南部难民营提供住房和粮食，降低民怨并抬高治理能力。",
+          "effects": { "treasury": -150, "civilianAnger": -15, "eliteSupport": 10 },
+          "log": "你把临时帐篷变成了还能住人的难民社区，岛上的破碎感稍微被压下去了。"
+        },
+        {
+          "id": "quiet_diplomacy",
+          "name": "低调斡旋",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "不靠高调表演，而是通过长期接触和小步谈判争取外部支持。",
+          "effects": { "usRelation": 10, "suRelation": 5, "abstractness": 5, "civilianAnger": -5 },
+          "log": "你在闭门会议里来回磨，虽然没解决问题，但至少没人当场掀桌。"
+        }
+      ]
+    },
+    {
+      "id": "vassiliou",
+      "name": "乔治·瓦西里乌",
+      "title": "金融化重建者",
+      "buff_desc": "【开放型修复】你更擅长把塞浦路斯重新卖给世界，靠旅游、服务业和金融把国家重新运转起来。",
+      "next_president_id": "clerides",
+      "theme_color": "#1E90FF",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 40,
+          "eliteSupport": 55,
+          "militaryLoyalty": 50,
+          "usRelation": 55,
+          "suRelation": 20,
+          "abstractness": 25
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "战后修补进入第二阶段：你开始把塞浦路斯包装成度假岛和离岸金融中心。岛上很多人还在失去家园的阴影里，但账面开始慢慢好看起来。"
+      },
+      "active_skills": [
+        {
+          "id": "offshore_pivot",
+          "name": "离岸转向",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "把经济重心转向金融服务、航运与海外公司注册。",
+          "effects": { "treasury": 150, "swissBank": 50, "usRelation": -5, "abstractness": 8 },
+          "log": "你让银行、律师楼和空壳公司开始在利马索尔排队，钱回来了，争议也跟着回来了。"
+        },
+        {
+          "id": "europe_promise",
+          "name": "欧盟前门",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "require": "year < 2004",
+          "description": "把加入欧盟变成国家中长期目标，提前锁定制度改革路线。",
+          "effects": { "eliteSupport": 10, "usRelation": 8, "abstractness": 5, "civilianAnger": -5 },
+          "log": "你对外反复强调：塞浦路斯不是要逃离欧洲，而是要提前挤进欧洲的门缝里。"
+        }
+      ]
+    },
+    {
+      "id": "clerides",
+      "name": "格拉夫科斯·克里里季斯",
+      "title": "谈判老兵·欧盟推销员",
+      "buff_desc": "【长期谈判】你最擅长把塞浦路斯问题拖进下一轮会谈，同时维持岛上经济不至于失速。",
+      "next_president_id": "papadopoulos",
+      "theme_color": "#4B0082",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 45,
+          "eliteSupport": 60,
+          "militaryLoyalty": 50,
+          "usRelation": 60,
+          "suRelation": 25,
+          "abstractness": 25
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你接过的是一个已经学会和裂缝共存的国家。南北问题还没解，但塞浦路斯已经习惯靠谈判、金融和欧盟前景继续往前走。"
+      },
+      "active_skills": [
+        {
+          "id": "annan_shuttle",
+          "name": "日内瓦穿梭",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "在希族、土族、联合国和大国之间来回穿梭，争取让会谈继续。",
+          "effects": { "usRelation": 8, "suRelation": 8, "civilianAnger": -5, "abstractness": 6 },
+          "log": "你又一次把塞浦路斯问题带回谈判桌，虽然桌上的人还是那几个，但至少桌子没被掀翻。"
+        },
+        {
+          "id": "port_reform",
+          "name": "港口改革",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "提升港口效率，把战争遗产逐步转成贸易收益。",
+          "effects": { "treasury": 100, "eliteSupport": 5, "abstractness": 5 },
+          "log": "利马索尔和拉纳卡的港口效率提高了，岛屿经济开始更像一个真实的中转站。"
+        }
+      ]
+    },
+    {
+      "id": "papadopoulos",
+      "name": "塔索斯·帕帕多普洛斯",
+      "title": "拒案硬汉·公投操盘手",
+      "buff_desc": "【全民公投】你会把民族情绪推到前台，也会让任何和平方案都在公投里过一遍火。",
+      "next_president_id": null,
+      "theme_color": "#8B4513",
+      "on_take_office": {
+        "effects": {
+          "civilianAnger": 45,
+          "eliteSupport": 70,
+          "militaryLoyalty": 55,
+          "usRelation": 55,
+          "suRelation": 20,
+          "abstractness": 30
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "欧盟大门就在眼前，但安南计划和统一问题把国家重新拉回到现实。你上台时，大家都知道最大的赌局还在后面。"
+      },
+      "active_skills": [
+        {
+          "id": "referendum_campaign",
+          "name": "公投动员",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把民族情绪、反案运动和对外谈判全部拉进公投语境。",
+          "effects": { "eliteSupport": 15, "civilianAnger": 5, "abstractness": 10 },
+          "log": "你把街头、议会和电视辩论都变成了公投战场。"
+        },
+        {
+          "id": "euro_entry",
+          "name": "欧盟接轨",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "require": "year >= 2004",
+          "description": "用欧盟规则绑定银行、贸易和法律体系。",
+          "effects": { "treasury": 200, "usRelation": 8, "eliteSupport": 10, "abstractness": 5 },
+          "log": "欧盟规则开始进入你的日常治理，塞浦路斯正式成为欧洲体系里的一个难缠节点。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "economy_christos",
+      "name": "克里斯托斯·帕帕",
+      "title": "财政会计师",
+      "type": "economy",
+      "ability": 8,
+      "loyalty": 6,
+      "abstractness": 4,
+      "desc": "熟悉旅游、银行和港口账目，能把国家从战后废墟里一点点拉起来。"
+    },
+    {
+      "id": "foreign_andreas",
+      "name": "安德烈亚斯·乔治乌",
+      "title": "谈判官",
+      "type": "foreign",
+      "ability": 7,
+      "loyalty": 7,
+      "abstractness": 5,
+      "desc": "在希族、土族、英国和联合国之间反复跑腿，最擅长把冲突拖成会议。"
+    },
+    {
+      "id": "defense_nikos",
+      "name": "尼科斯·卡拉斯",
+      "title": "国民卫队准将",
+      "type": "defense",
+      "ability": 6,
+      "loyalty": 8,
+      "abstractness": 6,
+      "desc": "熟悉岛内防务与缓冲区秩序，能压住局势但不一定能解决问题。"
+    },
+    {
+      "id": "tourism_maria",
+      "name": "玛丽亚·利马索尔",
+      "title": "旅游招商官",
+      "type": "economy",
+      "ability": 7,
+      "loyalty": 5,
+      "abstractness": 7,
+      "desc": "会把海滩、葡萄酒和酒店打包成一份能卖给欧洲人的计划书。"
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_london_zurich",
+      "trigger_date": "1960-8",
+      "title": "伦敦-苏黎世协议落地",
+      "is_historical": true,
+      "description": "塞浦路斯终于从英国殖民统治中独立。独立并不意味着问题结束，只是意味着岛上的矛盾开始由本地人自己接手处理。",
+      "choices": [
+        {
+          "text": "签字独立，先把国旗升起来。",
+          "effects": { "treasury": 400, "eliteSupport": 15, "usRelation": 10, "suRelation": 5, "abstractness": 5 },
+          "log": "独立日到来，希腊人和土耳其人都松了口气，但他们都知道这只是新麻烦的开头。"
+        }
+      ]
+    },
+    {
+      "id": "christmas_crisis",
+      "trigger_date": "1963-12",
+      "title": "圣诞危机",
+      "is_historical": true,
+      "description": "宪法中关于族群分享权力的安排开始崩裂，武装冲突在圣诞节前后升级。岛上从政治谈判滑向街头对峙。",
+      "choices": [
+        {
+          "text": "勉强维持权力分享，先别彻底翻桌。",
+          "effects": { "civilianAnger": 20, "eliteSupport": -10, "abstractness": 10 },
+          "log": "你强行维持表面团结，但所有人都知道信任已经被打碎。"
+        },
+        {
+          "text": "交给教会与地方领袖缓冲冲突。",
+          "effects": { "treasury": -100, "civilianAnger": -10, "usRelation": 5, "suRelation": 5, "abstractness": 5 },
+          "log": "你把冲突暂时压住了，但治理成本开始爬升。"
+        }
+      ]
+    },
+    {
+      "id": "unficyp_arrival",
+      "trigger_date": "1964-3",
+      "title": "UNFICYP登陆",
+      "is_historical": true,
+      "description": "联合国维和部队进入塞浦路斯，绿线开始固化。岛屿进入一种‘没有开战、但也没真正和平’的状态。",
+      "choices": [
+        {
+          "text": "接受缓冲区与维和部队。",
+          "effects": { "civilianAnger": -5, "militaryLoyalty": -5, "usRelation": 5, "abstractness": 8 },
+          "log": "联合国蓝盔成为岛上新常态，塞浦路斯问题从此进入慢性化阶段。"
+        }
+      ]
+    },
+    {
+      "id": "athens_coup_shadow",
+      "trigger_date": "1974-7",
+      "title": "雅典军政府的阴影",
+      "is_historical": true,
+      "description": "希腊军政府支持下的政变开始动摇塞浦路斯政局，民族主义者以‘合并希腊’为名推翻既有秩序。",
+      "choices": [
+        {
+          "text": "让政变派暂时接管，赌一把希腊军政府。",
+          "effects": { "trigger_exit": "coup", "next_president": "sampson", "civilianAnger": 20, "eliteSupport": -20, "abstractness": 20 },
+          "log": "政变成功了，但岛上的空气彻底绷紧。"
+        }
+      ]
+    },
+    {
+      "id": "operation_attila",
+      "trigger_date": "1974-8",
+      "title": "阿提拉行动",
+      "is_historical": true,
+      "description": "土耳其以‘保护土族安全’为名发动军事干预，北部地区迅速被控制，塞浦路斯事实分裂成南北两块。",
+      "choices": [
+        {
+          "text": "接受事实，转入战后重建。",
+          "effects": { "trigger_exit": "coup", "next_president": "kyprianou", "treasury": -300, "militaryLoyalty": -15, "civilianAnger": 25, "usRelation": -10, "abstractness": 25 },
+          "log": "你失去了北部大半控制权，难民、失地和缓冲线成为新常态。"
+        }
+      ]
+    },
+    {
+      "id": "varosha_freeze",
+      "trigger_date": "1974-10",
+      "title": "瓦罗沙冻结",
+      "is_historical": true,
+      "description": "昔日度假胜地瓦罗沙被封锁，成了空城。整座城市被保留下来，却再也没人能正常进去住。",
+      "choices": [
+        {
+          "text": "把空城当作未来谈判筹码。",
+          "effects": { "treasury": 100, "eliteSupport": 10, "civilianAnger": 10, "abstractness": 10 },
+          "log": "瓦罗沙成了塞浦路斯最著名的停摆景观，也成了双方互相讨价还价的标记。"
+        }
+      ]
+    },
+    {
+      "id": "northern_declaration",
+      "trigger_date": "1983-11",
+      "title": "北部单方面宣告独立",
+      "is_historical": true,
+      "description": "北塞浦路斯土族领导层单方面宣布独立，国际社会几乎一致不承认，塞岛分裂进一步固化。",
+      "choices": [
+        {
+          "text": "继续坚持统一立场，拒绝承认既成事实。",
+          "effects": { "usRelation": -10, "eliteSupport": 5, "abstractness": 15 },
+          "log": "你在外交上继续坚持不承认北部政权，但现实中的裂缝越来越难装作看不见。"
+        },
+        {
+          "text": "尝试重新开谈，至少保住对话渠道。",
+          "effects": { "usRelation": 5, "suRelation": 5, "civilianAnger": -5, "abstractness": 5 },
+          "log": "你没有承认对方，但把会谈桌重新摆了出来。"
+        }
+      ]
+    },
+    {
+      "id": "vassiliou_elected",
+      "trigger_date": "1988-2",
+      "title": "技术官僚上台",
+      "is_historical": true,
+      "description": "金融化和中间路线开始占上风，瓦西里乌成为新的总统。岛上希望他能把经济和外交从分裂阴影中慢慢拉回来。",
+      "choices": [
+        {
+          "text": "让技术官僚接管经济重建。",
+          "effects": { "trigger_exit": "resignation", "next_president": "vassiliou", "treasury": 100, "eliteSupport": 5, "abstractness": 5 },
+          "log": "塞浦路斯开始更认真地把国家当作一个可以经营的金融和旅游项目。"
+        }
+      ]
+    },
+    {
+      "id": "clerides_return",
+      "trigger_date": "1993-2",
+      "title": "谈判老兵回归",
+      "is_historical": true,
+      "description": "克里里季斯重返总统府，塞浦路斯继续在谈判、银行和欧洲路线之间寻找平衡。",
+      "choices": [
+        {
+          "text": "把熟悉谈判桌的人再请回来。",
+          "effects": { "trigger_exit": "resignation", "next_president": "clerides", "treasury": 100, "usRelation": 5, "eliteSupport": 5 },
+          "log": "老将回到前台，塞浦路斯的外交路线没有变，但节奏明显更稳了。"
+        }
+      ]
+    },
+    {
+      "id": "papadopoulos_elected",
+      "trigger_date": "2003-2",
+      "title": "公投时代的守门人",
+      "is_historical": true,
+      "description": "帕帕多普洛斯上台，塞浦路斯即将面对安南计划与欧盟入场的双重节点。",
+      "choices": [
+        {
+          "text": "让拒案硬汉来掌舵。",
+          "effects": { "trigger_exit": "resignation", "next_president": "papadopoulos", "civilianAnger": 5, "eliteSupport": 10, "abstractness": 5 },
+          "log": "国家进入最后一轮大谈判之前的收口阶段。"
+        }
+      ]
+    },
+    {
+      "id": "annan_plan_referendum",
+      "trigger_date": "2004-4",
+      "title": "安南计划公投",
+      "is_historical": true,
+      "description": "联合国推动的统一方案进入公投阶段。塞浦路斯人必须决定，是继续背着分裂的现实往前走，还是接受一份并不完美的统一方案。",
+      "choices": [
+        {
+          "text": "接受安南计划，赌一次统一。",
+          "effects": { "treasury": -100, "civilianAnger": -15, "usRelation": 15, "abstractness": 15 },
+          "log": "如果你选择接受，国家会短暂进入高风险整合期，但外部关系会明显改善。"
+        },
+        {
+          "text": "拒绝安南计划，保留现状。",
+          "effects": { "eliteSupport": 15, "civilianAnger": 10, "usRelation": -5, "abstractness": 5 },
+          "log": "你拒绝了这个方案，岛上的政治现实继续维持原状。"
+        }
+      ]
+    },
+    {
+      "id": "eu_accession",
+      "trigger_date": "2004-5",
+      "title": "欧盟入场券到手",
+      "is_historical": true,
+      "description": "塞浦路斯正式加入欧盟。虽然岛屿仍然分裂，但南部已经以成员国身份进入欧洲体系，银行、法律和贸易都将重新洗牌。",
+      "choices": [
+        {
+          "text": "带着分裂现实加入欧盟。",
+          "effects": { "treasury": 300, "usRelation": 10, "eliteSupport": 10, "abstractness": 5 },
+          "log": "你成功把塞浦路斯塞进了欧洲体系，虽然岛还没完全缝好，但账面开始好看了。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "british_base_rent",
+      "title": "英军基地租金谈判",
+      "description": "英国保留了主权基地区，但本地人总觉得这片地应该再多吐点钱。有人提议重新谈租金和通行权。",
+      "conditions": "year >= 1960 && usRelation > 40",
+      "choices": [
+        {
+          "text": "把基地当提款机，找英国人要钱。",
+          "effects": { "treasury": 200, "usRelation": 5, "eliteSupport": 5, "abstractness": 5 },
+          "log": "你从英军基地里抠出一点现实利益，岛上的财政稍微稳了一点。"
+        }
+      ]
+    },
+    {
+      "id": "halloumi_export_boom",
+      "title": "哈罗米出口热潮",
+      "description": "塞浦路斯奶酪和海岛特产突然在欧洲市场走红。贸易部趁机推动一轮食品出口升级。",
+      "conditions": "year >= 1990 && treasury > 500",
+      "choices": [
+        {
+          "text": "把哈罗米卖遍欧洲。",
+          "effects": { "treasury": 150, "eliteSupport": 5, "civilianAnger": -5, "abstractness": 5 },
+          "log": "哈罗米成了意外的国家名片，游客和订单一起涌了进来。"
+        }
+      ]
+    },
+    {
+      "id": "offshore_company_rush",
+      "title": "离岸公司注册潮",
+      "description": "银行和律师事务所发现，地中海小岛对匿名公司注册越来越有吸引力。来自外部世界的钱开始绕着你转。",
+      "conditions": "year >= 1985 && treasury > 1000",
+      "choices": [
+        {
+          "text": "把塞浦路斯做成离岸中转站。",
+          "effects": { "treasury": 200, "swissBank": 150, "usRelation": -5, "abstractness": 10 },
+          "log": "你的银行业更有钱了，但也更像一个需要被各国盯着的灰色节点。"
+        }
+      ]
+    },
+    {
+      "id": "checkpoint_crossing",
+      "title": "检查站重开",
+      "description": "绿线附近开始出现重新开放通行的压力。有人想靠跨线贸易和亲属往来缓和岛内气氛。",
+      "conditions": "year >= 2003 && civilianAnger > 20",
+      "choices": [
+        {
+          "text": "开放更多口岸，换一点现实缓和。",
+          "effects": { "civilianAnger": -10, "treasury": 100, "usRelation": 5, "suRelation": 5, "abstractness": 5 },
+          "log": "你把部分检查站重新打开，岛上的空气没那么僵了。"
+        }
+      ]
+    },
+    {
+      "id": "cyprus_compliance_scrutiny",
+      "title": "离岸金融合规审查",
+      "description": "银行和律师事务所的生意做大之后，英国、欧盟和美国都开始盯着你的合规表演。塞浦路斯必须决定，究竟是继续做灰色中转站，还是至少把门面撑起来。",
+      "conditions": "flags.cyprus_compliance_scrutiny_due == true && !flags.cyprus_compliance_scrutiny_done",
+      "is_ultimatum": true,
+      "deadline": 3,
+      "requirement": "usRelation >= 45",
+      "failure_effect": { "treasury": -250, "usRelation": -15, "eliteSupport": -5, "abstractness": 10, "set_flag": "cyprus_compliance_scrutiny_done" },
+      "failure_log": "你没能把审查糊弄过去。钱还在流，但所有人看你的眼神都更像在看一个洗钱站点。",
+      "choices": [
+        {
+          "text": "补几层合规外衣，先把审查看过去。",
+          "effects": { "treasury": -120, "usRelation": -5, "abstractness": 6, "set_flag": "cyprus_compliance_scrutiny_done" },
+          "log": "你给离岸金融套上了一层合规包装。钱没有停，但外部世界至少愿意先装作相信。"
+        }
+      ]
+    },
+    {
+      "id": "cyprus_buffer_zone_friction",
+      "title": "缓冲区摩擦升级",
+      "description": "绿线边贸开起来之后，小走私、通行纠纷和地方警戒也一起抬头。边贸不是和平，只是把冲突换成了更细碎的日常成本。",
+      "conditions": "flags.cyprus_buffer_zone_friction_due == true && !flags.cyprus_buffer_zone_friction_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "militaryLoyalty >= 50",
+      "failure_effect": { "civilianAnger": 12, "militaryLoyalty": -8, "eliteSupport": -4, "set_flag": "cyprus_buffer_zone_friction_done" },
+      "failure_log": "缓冲区秩序被一点点磨穿了。你没有迎来大战，但所有人都更烦、更累，也更不信任彼此。",
+      "choices": [
+        {
+          "text": "加派人手，把边贸继续维持下去。",
+          "effects": { "treasury": -80, "civilianAnger": -6, "usRelation": 4, "abstractness": 5, "set_flag": "cyprus_buffer_zone_friction_done" },
+          "log": "你没有解决塞岛问题，只是把这套麻烦秩序继续运转了下去。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "tourism_reconstruction",
+      "name": "地中海度假岛计划",
+      "description": "把战争创伤包装成旅游卖点，全面投资海滩、酒店和会展业。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 120, "civilianAnger": -5, "eliteSupport": 5, "abstractness": 5 },
+      "minister_synergy": {
+        "economy": {
+          "effects_per_ability": { "treasury": 12 },
+          "base_effects": { "civilianAnger": -1 },
+          "note": "把酒店和海滩包装成了真金白银。"
+        }
+      },
+      "require_tag": "地中海枢纽",
+      "icon": "🏖️",
+      "exclusive": true
+    },
+    {
+      "id": "offshore_finance_hub",
+      "name": "离岸金融中心",
+      "description": "放松金融管制，吸引跨国资本与注册公司，把岛屿打造成南欧的钱包。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 100, "swissBank": 50, "usRelation": -5, "abstractness": 8 },
+      "triggers": { "event": "cyprus_compliance_scrutiny", "delay": 5, "activate_flag": "cyprus_compliance_scrutiny_due" },
+      "minister_synergy": {
+        "economy": {
+          "effects_per_ability": { "treasury": 10, "swissBank": 4 },
+          "note": "让律师楼和银行把离岸生意做得更顺。"
+        },
+        "foreign": {
+          "effects_per_ability": { "usRelation": 1 },
+          "note": "替你争取到一点外部缓冲。"
+        }
+      },
+      "require_tag": "离岸金融",
+      "icon": "💼",
+      "exclusive": true
+    },
+    {
+      "id": "green_line_trade",
+      "name": "绿线边贸协定",
+      "description": "允许缓冲区两侧进行有限贸易，以换取更低的日常冲突成本。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 70, "civilianAnger": -5, "usRelation": 3, "abstractness": 5 },
+      "triggers": { "event": "cyprus_buffer_zone_friction", "delay": 4, "activate_flag": "cyprus_buffer_zone_friction_due" },
+      "minister_synergy": {
+        "foreign": {
+          "effects_per_ability": { "treasury": 6, "civilianAnger": -1 },
+          "note": "把边贸谈成了能落地的日常安排。"
+        },
+        "defense": {
+          "effects_per_ability": { "militaryLoyalty": 1 },
+          "base_effects": { "civilianAnger": -1 },
+          "note": "勉强把缓冲区秩序压住了。"
+        }
+      },
+      "require_tag": "双族火药桶",
+      "icon": "🟩",
+      "exclusive": true
+    },
+    {
+      "id": "eu_acquis_alignment",
+      "name": "欧盟法制接轨",
+      "description": "提前按欧盟标准整理税制、航运、司法和银行监管，让南部更快融入欧洲体系。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 50, "eliteSupport": 8, "usRelation": 5, "abstractness": 4 },
+      "minister_synergy": {
+        "economy": {
+          "effects_per_ability": { "treasury": 8, "eliteSupport": 1 },
+          "note": "把税制和港口账本整理得更像欧盟成员国。"
+        }
+      },
+      "require_tag": "欧盟前门",
+      "icon": "🇪🇺",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

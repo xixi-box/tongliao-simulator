@@ -1,4 +1,18 @@
-import { gameState, getCurrentPresident, addLog, updateStats, showGameOver, setProcessUltimatums } from './gameStore.js'
+import {
+  gameState,
+  getCurrentPresident,
+  addLog,
+  updateStats,
+  showGameOver,
+  setProcessUltimatums,
+  hasInventoryItem,
+  hasCompanion,
+  removeItemFromInventory,
+  processCrisisChoice,
+  advanceLifeStage,
+  unlockSkill,
+  setFlag
+} from './gameStore.js'
 
 // 安全的条件解析 - 不使用 eval 或 new Function
 export function checkCondition(conditionStr) {
@@ -9,18 +23,31 @@ export function checkCondition(conditionStr) {
 
   // 构建安全的变量映射表
   const variables = {
-    civilianAnger: state.civilianAnger,
-    militaryLoyalty: state.militaryLoyalty,
-    eliteSupport: state.eliteSupport,
-    usRelation: state.usRelation,
-    suRelation: state.suRelation,
-    treasury: state.treasury,
-    swissBank: state.swissBank,
-    abstractness: state.abstractness,
     'president.id': president?.id || '',
     'president.tags': president?.tags || [],
-    tags: state.scenario?.tags || []
+    tags: state.scenario?.tags || [],
+    mode: state.scenario?.mode || 'country',
+    year: state.year,
+    month: state.month,
+    currentStageIndex: state.currentStageIndex,
+    stage: state.currentStageIndex + 1,
+    obsessionProgress: state.obsession ? Math.round((state.obsession.current / state.obsession.max) * 100) : 0,
+    obsessionStage: getCurrentObsessionStageName(),
+    obsessionStageIndex: getCurrentObsessionStageIndex(),
+    companions: (state.companions || []).map(companion => companion.id),
+    companionCount: state.companions?.length || 0,
+    inventoryItems: (state.inventory || []).map(item => item.id)
   }
+
+  Object.entries(state).forEach(([key, value]) => {
+    if (['number', 'string', 'boolean'].includes(typeof value)) {
+      variables[key] = value
+    }
+  })
+
+  Object.entries(state.flags || {}).forEach(([key, value]) => {
+    variables[`flags.${key}`] = value
+  })
 
   try {
     // 使用安全的解析器替代 new Function
@@ -66,6 +93,30 @@ function parseCondition(conditionStr, variables) {
   return evaluateComparison(cleanCondition, variables)
 }
 
+function getCurrentObsessionStageName() {
+  const obsession = gameState.obsession
+  if (!obsession?.stages?.length) return ''
+
+  const progress = obsession.max > 0 ? (obsession.current / obsession.max) * 100 : 0
+  let currentStage = obsession.stages[0]
+
+  obsession.stages.forEach(stage => {
+    if (progress >= (stage.min_percent ?? 0)) {
+      currentStage = stage
+    }
+  })
+
+  return currentStage?.name || ''
+}
+
+function getCurrentObsessionStageIndex() {
+  const obsession = gameState.obsession
+  if (!obsession?.stages?.length) return -1
+
+  const currentStageName = getCurrentObsessionStageName()
+  return obsession.stages.findIndex(stage => stage.name === currentStageName)
+}
+
 /**
  * 按操作符分割条件字符串（考虑括号嵌套）
  */
@@ -102,40 +153,36 @@ function splitByOperator(str, operator) {
  * 评估比较表达式
  */
 function evaluateComparison(expr, variables) {
-  // 支持的操作符（按长度降序排列，避免匹配错误）
-  const operators = ['>=', '<=', '==', '!=', '>', '<', 'contains', 'in']
+  const wordOpMatch = expr.match(/^(.+?)\s+(contains|in)\s+(.+)$/)
+  const compareMatch = expr.match(/^(.+?)\s*(>=|<=|==|!=|>|<)\s*(.+)$/)
+  const match = wordOpMatch || compareMatch
 
-  for (const op of operators) {
-    const opIndex = expr.indexOf(op)
-    if (opIndex !== -1) {
-      const leftSide = expr.slice(0, opIndex).trim()
-      const rightSide = expr.slice(opIndex + op.length).trim()
+  if (match) {
+    const [, leftSide, op, rightSide] = match
+    const leftValue = getValue(leftSide, variables)
+    const rightValue = getValue(rightSide, variables)
 
-      const leftValue = getValue(leftSide, variables)
-      const rightValue = getValue(rightSide, variables)
-
-      switch (op) {
-        case '>=': return leftValue >= rightValue
-        case '<=': return leftValue <= rightValue
-        case '==': return leftValue == rightValue
-        case '!=': return leftValue != rightValue
-        case '>': return leftValue > rightValue
-        case '<': return leftValue < rightValue
-        case 'contains':
-          if (Array.isArray(leftValue)) {
-            return leftValue.includes(rightValue)
-          }
-          if (typeof leftValue === 'string') {
-            return leftValue.includes(rightValue)
-          }
-          return false
-        case 'in':
-          if (Array.isArray(rightValue)) {
-            return rightValue.includes(leftValue)
-          }
-          return false
-        default: return false
-      }
+    switch (op) {
+      case '>=': return leftValue >= rightValue
+      case '<=': return leftValue <= rightValue
+      case '==': return leftValue == rightValue
+      case '!=': return leftValue != rightValue
+      case '>': return leftValue > rightValue
+      case '<': return leftValue < rightValue
+      case 'contains':
+        if (Array.isArray(leftValue)) {
+          return leftValue.includes(rightValue)
+        }
+        if (typeof leftValue === 'string') {
+          return leftValue.includes(rightValue)
+        }
+        return false
+      case 'in':
+        if (Array.isArray(rightValue)) {
+          return rightValue.includes(leftValue)
+        }
+        return false
+      default: return false
     }
   }
 
@@ -191,6 +238,19 @@ function getValue(token, variables) {
 
 // 检查选项是否可用
 export function checkChoiceRequire(choice) {
+  // Phase 34: 检查物品需求
+  if (choice.require_item) {
+    if (!hasInventoryItem(choice.require_item)) {
+      return { canChoose: false, reason: `需要物品: ${choice.require_item}` }
+    }
+  }
+
+  if (choice.require_companion) {
+    if (!hasCompanion(choice.require_companion)) {
+      return { canChoose: false, reason: `需要羁绊: ${choice.require_companion}` }
+    }
+  }
+
   if (!choice.require) return { canChoose: true }
 
   const canChoose = checkCondition(choice.require)
@@ -221,6 +281,8 @@ export function getAvailableEvents() {
   return allEvents.filter(event => {
     // 检查基本条件
     if (!checkCondition(event.conditions)) return false
+    if (event.require_item && !hasInventoryItem(event.require_item)) return false
+    if (event.require_companion && !hasCompanion(event.require_companion)) return false
     // 检查是否是已激活的勒索事件
     if (event.is_ultimatum && gameState.activeUltimatums.some(u => u.id === event.id)) {
       return false
@@ -235,6 +297,8 @@ export function getAvailableUltimatums() {
   return allEvents.filter(event => {
     if (!event.is_ultimatum) return false
     if (gameState.activeUltimatums.some(u => u.id === event.id)) return false
+    if (event.require_item && !hasInventoryItem(event.require_item)) return false
+    if (event.require_companion && !hasCompanion(event.require_companion)) return false
     return checkCondition(event.conditions)
   })
 }
@@ -386,10 +450,44 @@ export function checkFixedEvents() {
     if (event.trigger_date !== currentDateStr) return false
     // 检查是否已被跳过
     if (skippedEvents.includes(event.id)) return false
+    if (event.require_item && !hasInventoryItem(event.require_item)) return false
+    if (event.require_companion && !hasCompanion(event.require_companion)) return false
+    if (!checkCondition(event.conditions)) return false
     return true
   })
 
   return triggeredEvent || null
+}
+
+// 获取下一个固定事件（用于序章推进命运）
+export function getNextFixedEvent() {
+  if (!gameState.scenario) return null
+
+  const allFixedEvents = gameState.scenario.fixed_events || []
+  const skippedEvents = gameState.skippedFixedEvents || []
+
+  // 过滤出未来的事件，并按日期排序
+  const futureEvents = allFixedEvents
+    .filter(event => {
+      if (!event.trigger_date) return false
+      if (skippedEvents.includes(event.id)) return false
+      if (event.require_item && !hasInventoryItem(event.require_item)) return false
+      if (event.require_companion && !hasCompanion(event.require_companion)) return false
+      if (!checkCondition(event.conditions)) return false
+      const [eventYear, eventMonth] = event.trigger_date.split('-').map(Number)
+      const currentYear = gameState.year
+      const currentMonth = gameState.month
+      // 只返回未来的事件
+      return eventYear > currentYear || (eventYear === currentYear && eventMonth > currentMonth)
+    })
+    .sort((a, b) => {
+      const [yearA, monthA] = a.trigger_date.split('-').map(Number)
+      const [yearB, monthB] = b.trigger_date.split('-').map(Number)
+      if (yearA !== yearB) return yearA - yearB
+      return monthA - monthB
+    })
+
+  return futureEvents[0] || null
 }
 
 // 随机抽取一个事件
@@ -415,6 +513,11 @@ export function drawRandomEvent() {
 
 // 处理事件选择
 export function handleEventChoice(event, choice) {
+  // Phase 34: 如果是危机事件，使用特殊处理
+  if (event.is_crisis) {
+    return processCrisisChoice(choice)
+  }
+
   // 如果是勒索事件且已经在活跃列表中，使用特殊处理
   if (event.is_ultimatum && gameState.activeUltimatums.some(u => u.id === event.id)) {
     return handleUltimatumChoice(event, choice)
@@ -429,6 +532,19 @@ export function handleEventChoice(event, choice) {
   const { canChoose } = checkChoiceRequire(choice)
   if (!canChoose) return { success: false }
 
+  // Phase 34: 处理移除物品（非危机事件也可以使用）
+  if (choice.effects?.remove_item) {
+    const itemId = choice.effects.remove_item
+    const item = gameState.inventory.find(i => i.id === itemId)
+    if (item) {
+      removeItemFromInventory(itemId)
+      addLog(`🎒 使用了物品: ${item.name}`)
+    }
+  }
+
+  // Phase 43: 提取 next_event（如果有）
+  const nextEventId = choice.effects?.next_event || null
+
   // 应用效果（过滤特殊字段）
   if (choice.effects) {
     const statEffects = { ...choice.effects }
@@ -436,6 +552,8 @@ export function handleEventChoice(event, choice) {
     delete statEffects.trigger_exit
     delete statEffects.next_president
     delete statEffects.time_jump
+    delete statEffects.remove_item
+    delete statEffects.next_event
     updateStats(statEffects)
   }
 
@@ -473,7 +591,32 @@ export function handleEventChoice(event, choice) {
     }
   }
 
-  return { success: true, timeJump: timeJumpData, presidentExit: presidentExitData }
+  // Phase 36: 处理推进人生阶段
+  let stageAdvanced = false
+  if (choice.effects && (choice.effects.advance_stage || choice.effects.stage_up)) {
+    const newStage = advanceLifeStage()
+    if (newStage) {
+      stageAdvanced = true
+      addLog(`🎭 人生阶段推进：进入「${newStage.name}」`)
+    }
+  }
+
+  // Phase 37: 处理解锁技能
+  let skillUnlocked = null
+  if (choice.effects && choice.effects.unlock_skill) {
+    const skillId = choice.effects.unlock_skill
+    const unlockedSkill = unlockSkill(skillId)
+    if (unlockedSkill) {
+      skillUnlocked = unlockedSkill
+    }
+  }
+
+  // Phase 37: 处理设置标志
+  if (choice.effects && choice.effects.set_flag) {
+    setFlag(choice.effects.set_flag, true)
+  }
+
+  return { success: true, timeJump: timeJumpData, presidentExit: presidentExitData, stageAdvanced, skillUnlocked, nextEvent: nextEventId }
 }
 
 // 注册 processUltimatums 到 gameStore

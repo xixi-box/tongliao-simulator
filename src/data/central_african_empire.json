@@ -1,0 +1,277 @@
+{
+  "scenario_id": "central_african_empire_bokassa",
+  "country_name": "中非帝国",
+  "title": "热带拿破仑",
+  "description": "从薄弱共和国到加冕帝国，再到法国人亲手拆台，中非的国家形式一直很大，国家能力一直很小。",
+  "start_year": 1960,
+  "start_month": 8,
+  "tags": ["法非后院", "热带拿破仑", "钻石国库", "皇帝幻觉", "儿童试卷事件"],
+  "map_area_name": "Central African Republic",
+  "map_coords": [20.9394, 6.6111],
+  "iso_code": "cf",
+  "initial_stats": {
+    "treasury": 500,
+    "swissBank": 150,
+    "militaryLoyalty": 45,
+    "eliteSupport": 40,
+    "civilianAnger": 45,
+    "usRelation": 30,
+    "suRelation": 10,
+    "abstractness": 25
+  },
+  "presidents": [
+    {
+      "id": "dacko",
+      "name": "戴维·达科",
+      "title": "脆弱独立总统",
+      "buff_desc": "【纸面共和国】你有国旗、有国歌、有总统府，但军队、财政和法国人都不真正归你。",
+      "theme_color": "#5f6b35",
+      "next_president_id": "bokassa",
+      "on_take_office": {
+        "effects": { "treasury": 500, "militaryLoyalty": 45, "eliteSupport": 40, "civilianAnger": 45 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你接手了一个刚独立的脆弱国家。地图很大，税收很少，真正有枪的人正在等你犯错。"
+      },
+      "active_skills": [
+        {
+          "id": "appeal_to_paris",
+          "name": "向巴黎求援",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用忠诚换法国人的最低限度支持。",
+          "effects": { "treasury": 120, "usRelation": 6, "eliteSupport": 5 },
+          "log": "法国人又给了你一点空气，但顺手也把绳子系得更紧。"
+        },
+        {
+          "id": "shuffle_prefects",
+          "name": "轮换省长",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "不断调动地方官，防止他们坐大。",
+          "effects": { "eliteSupport": 8, "civilianAnger": 5, "abstractness": 5 },
+          "log": "中央政府没法真正统治地方，于是只好不停换脸。"
+        }
+      ]
+    },
+    {
+      "id": "bokassa",
+      "name": "让-贝德尔·博卡萨",
+      "title": "皇帝陛下·热带拿破仑",
+      "buff_desc": "【帝国演出】你最擅长把一间穷得漏风的总统府演成凡尔赛。问题是礼炮、马车和皇冠都要花真钱。",
+      "theme_color": "#7b3f00",
+      "next_president_id": "kolingba",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 70, "eliteSupport": 55, "civilianAnger": 40, "abstractness": 40 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "博卡萨发动政变上台。现在，全国最稳定的机构是军队，而军队最稳定的爱好是给你敬礼。"
+      },
+      "active_skills": [
+        {
+          "id": "imperial_parade",
+          "name": "帝国阅兵",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "用排场和制服维持军队与朝廷体面。",
+          "effects": { "militaryLoyalty": 12, "treasury": -80, "abstractness": 10 },
+          "log": "国家并没有变强，但看起来暂时像那么回事。"
+        },
+        {
+          "id": "diamond_gifts",
+          "name": "钻石外交",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把钻石送给外国政客和中间人，换取外部默许。",
+          "effects": { "usRelation": 8, "swissBank": 80, "treasury": -100, "abstractness": 8 },
+          "log": "你送出去的是钻石，买回来的是别人先装看不见。"
+        }
+      ]
+    },
+    {
+      "id": "kolingba",
+      "name": "安德烈·科林巴",
+      "title": "军营整理者",
+      "buff_desc": "【后帝国收拾】你不再追求戴皇冠，而是尽量让这台烂机器别在你手里再炸一次。",
+      "theme_color": "#204d63",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 60, "eliteSupport": 45, "civilianAnger": 35, "abstractness": 18 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "法国人把博卡萨拆掉之后，中非又回到了熟悉的样子：军人接盘，账本发霉，巴黎继续盯着。"
+      },
+      "active_skills": [
+        {
+          "id": "trim_the_court",
+          "name": "裁撤宫廷",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "拆掉一部分帝国遗产，省点钱也省点笑话。",
+          "effects": { "treasury": 100, "eliteSupport": -4, "abstractness": -4 },
+          "log": "你把国家从皇帝喜剧里往回拽了一点。"
+        },
+        {
+          "id": "security_barracks",
+          "name": "军营平衡",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用任命和津贴维持军队内部平衡。",
+          "effects": { "militaryLoyalty": 10, "treasury": -60, "civilianAnger": -3 },
+          "log": "这不是改革，只是把下一次兵变往后推了几个月。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "cae_defense", "name": "亨利·伊西莫", "title": "宪兵司令", "type": "defense", "ability": 7, "loyalty": 6, "abstractness": 5, "desc": "知道枪该怎么分，谁该先拿到弹药。" },
+    { "id": "cae_economy", "name": "艾蒂安·恩加富", "title": "钻石局长", "type": "economy", "ability": 6, "loyalty": 5, "abstractness": 5, "desc": "懂得从钻石和木材里刮出一点现金。" },
+    { "id": "cae_foreign", "name": "让娜·班吉", "title": "巴黎联络人", "type": "foreign", "ability": 7, "loyalty": 6, "abstractness": 4, "desc": "能跟法国人说话，这在中非经常比会治理更重要。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_1960",
+      "trigger_date": "1960-8",
+      "title": "独立了，但没完全独立",
+      "is_historical": true,
+      "description": "乌班吉沙里改名中非共和国。国旗升起来了，财政和军队还是老问题。",
+      "choices": [
+        {
+          "text": "先把国家壳子搭起来。",
+          "effects": { "eliteSupport": 8, "usRelation": 5, "abstractness": 5 },
+          "log": "中非有了共和国的形式，暂时还没有共和国的能力。"
+        }
+      ]
+    },
+    {
+      "id": "bokassa_coup",
+      "trigger_date": "1965-12",
+      "title": "圣西尔出身的政变",
+      "is_historical": true,
+      "description": "博卡萨推翻达科，用军营接管班吉。",
+      "choices": [
+        {
+          "text": "让军人来当国家。",
+          "effects": { "trigger_exit": "coup", "next_president": "bokassa", "militaryLoyalty": 12, "abstractness": 8 },
+          "log": "共和国输给了军靴。"
+        }
+      ]
+    },
+    {
+      "id": "empire_declared",
+      "trigger_date": "1976-12",
+      "title": "共和国改帝国",
+      "is_historical": true,
+      "description": "博卡萨决定把国家升级成帝国，顺便把自己升级成皇帝。",
+      "choices": [
+        {
+          "text": "皇冠必须有，饭以后再说。",
+          "effects": { "eliteSupport": 10, "treasury": -180, "abstractness": 18 },
+          "log": "一个穷国家最贵的项目，往往是面子。"
+        }
+      ]
+    },
+    {
+      "id": "coronation_1977",
+      "trigger_date": "1977-12",
+      "title": "热带凡尔赛加冕礼",
+      "is_historical": true,
+      "description": "你为自己举办了一场几乎复制拿破仑的盛大加冕礼，代价接近国家全年预算。",
+      "choices": [
+        {
+          "text": "让全世界先看见朕。",
+          "effects": { "treasury": -250, "eliteSupport": 12, "civilianAnger": 8, "abstractness": 20 },
+          "log": "马车和礼服都到了，财政也差不多到了头。"
+        }
+      ]
+    },
+    {
+      "id": "operation_barracuda",
+      "trigger_date": "1979-9",
+      "title": "法国拆台",
+      "is_historical": true,
+      "description": "巴黎终于决定亲手把这出帝国闹剧停掉，法国伞兵把达科重新送回班吉。",
+      "choices": [
+        {
+          "text": "皇帝退场，军营继续。",
+          "effects": { "trigger_exit": "coup", "next_president": "kolingba", "militaryLoyalty": -10, "eliteSupport": -12, "abstractness": -10 },
+          "log": "你不是被人民推翻的，是被以前纵容你的人亲手拔了电源。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "school_uniform_order",
+      "title": "校服令风波",
+      "description": "朝廷要全国学生买指定校服，可全国一半人连鞋都没有。",
+      "conditions": "year >= 1977",
+      "choices": [
+        {
+          "text": "皇帝的命令就是财政。",
+          "effects": { "treasury": 90, "civilianAnger": 10, "abstractness": 8 },
+          "log": "孩子替国家交税，总是比大人物交得更快。"
+        }
+      ]
+    },
+    {
+      "id": "francafrique_envoy",
+      "title": "法非使者落地",
+      "description": "巴黎来人了，嘴上说合作，手里在盘算你值不值得继续留着。",
+      "conditions": "usRelation > 20",
+      "choices": [
+        {
+          "text": "给他们一点钻石和笑脸。",
+          "effects": { "usRelation": 6, "swissBank": 50, "treasury": -60 },
+          "log": "在法非体系里，忠诚从来不是免费的。"
+        }
+      ]
+    },
+    {
+      "id": "timber_smuggling",
+      "title": "木材和路障",
+      "description": "国家边界上又多了几车说不清来源的木材。每个人都知道账本不干净，但每个人都靠它活着。",
+      "conditions": "treasury < 700",
+      "choices": [
+        {
+          "text": "先让卡车过去。",
+          "effects": { "treasury": 120, "eliteSupport": 4, "civilianAnger": 5 },
+          "log": "中非的财政，常常就是一条会移动的灰色公路。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "imperial_court_budget",
+      "name": "帝国宫廷预算",
+      "description": "把国家财政的一部分正式献给排场、马车、制服和皇帝面子。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": -90, "eliteSupport": 6, "abstractness": 8 },
+      "require_tag": "皇帝幻觉",
+      "icon": "👑",
+      "exclusive": true
+    },
+    {
+      "id": "diamond_patronage",
+      "name": "钻石 patronage",
+      "description": "靠钻石和许可证喂饱军官、商人和外部中间人。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 90, "eliteSupport": 4, "civilianAnger": 3 },
+      "require_tag": "钻石国库",
+      "icon": "💎",
+      "exclusive": true
+    },
+    {
+      "id": "francafrique_chain",
+      "name": "法非保护链",
+      "description": "承认自己是巴黎后院的一部分，换最低限度的生存空间。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 70, "usRelation": 8, "abstractness": 4 },
+      "require_tag": "法非后院",
+      "icon": "🇫🇷",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

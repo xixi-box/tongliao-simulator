@@ -1,0 +1,291 @@
+{
+  "scenario_id": "benin_conference_republic",
+  "country_name": "贝宁共和国",
+  "title": "开会救国",
+  "description": "从达荷美政变轮盘到克雷库的马列实验，再到全国会议民主，贝宁靠不断开会把自己从破产边缘拉回来。",
+  "start_year": 1960,
+  "start_month": 8,
+  "tags": ["会议民主", "达荷美旧名", "马列试验", "港口小国", "西非妥协术"],
+  "map_area_name": "Benin",
+  "map_coords": [2.3158, 9.3077],
+  "iso_code": "bj",
+  "initial_stats": {
+    "treasury": 700,
+    "swissBank": 60,
+    "militaryLoyalty": 45,
+    "eliteSupport": 35,
+    "civilianAnger": 40,
+    "usRelation": 30,
+    "suRelation": 20,
+    "abstractness": 12
+  },
+  "presidents": [
+    {
+      "id": "maga",
+      "name": "于贝尔·马加",
+      "title": "达荷美拼盘总统",
+      "buff_desc": "【三大地区拼盘】你统治的不是一个顺手的国家，而是一组互相提防的地方联盟。",
+      "theme_color": "#6d5d33",
+      "next_president_id": "kerekou",
+      "on_take_office": {
+        "effects": { "treasury": 700, "militaryLoyalty": 45, "eliteSupport": 35, "civilianAnger": 40 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "达荷美独立了，问题是独立后的国家几乎像一张会吵架的圆桌。"
+      },
+      "active_skills": [
+        {
+          "id": "regional_rotation",
+          "name": "地区轮值",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "让不同派系轮流分一点位置。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -4, "treasury": -40 },
+          "log": "贝宁最早学会的国家技术，就是谁都别吃太亏。"
+        },
+        {
+          "id": "porto_novo_compromise",
+          "name": "港口妥协",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "靠港口关税和商人关系维持中央最低限度体面。",
+          "effects": { "treasury": 140, "eliteSupport": 6, "abstractness": 4 },
+          "log": "小国能用的每一笔钱，最后都要从海边找。"
+        }
+      ]
+    },
+    {
+      "id": "kerekou",
+      "name": "马蒂厄·克雷库",
+      "title": "变色龙上校",
+      "buff_desc": "【马列军官】你能用军队和意识形态重组国家，但最后可能还是得靠谈判与妥协收尾。",
+      "theme_color": "#7a1f1f",
+      "next_president_id": "soglo",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 62, "eliteSupport": 38, "civilianAnger": 35, "suRelation": 40, "abstractness": 18 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "军官克雷库上台，达荷美准备被重新命名、重新解释，也重新欠债。"
+      },
+      "active_skills": [
+        {
+          "id": "marxist_rebranding",
+          "name": "马列重涂装",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "给国家刷一层新的意识形态和口号。",
+          "effects": { "suRelation": 10, "abstractness": 8, "eliteSupport": 4 },
+          "log": "名字、徽章和讲话都变了，财政窟窿暂时没变。"
+        },
+        {
+          "id": "state_trading_board",
+          "name": "国营贸易局",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把贸易和进口尽量抓到国家手里。",
+          "effects": { "treasury": 160, "civilianAnger": 6, "eliteSupport": 5 },
+          "log": "国家终于抓住了交易本身，也开始承担交易失败的责任。"
+        }
+      ]
+    },
+    {
+      "id": "soglo",
+      "name": "尼塞福尔·索格洛",
+      "title": "会议共和国会计",
+      "buff_desc": "【全国会议遗产】你代表的是一套靠开会和谈判把国家从破产里抬起来的制度文明。",
+      "theme_color": "#205d70",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 900, "militaryLoyalty": 40, "eliteSupport": 45, "civilianAnger": 25, "usRelation": 45, "abstractness": 10 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "全国会议把贝宁从单纯的军人国家变成了一台更会协商的共和国。现在，你得证明开会真能救国。"
+      },
+      "active_skills": [
+        {
+          "id": "national_conference_memory",
+          "name": "全国会议共识",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用协商合法性压住新的分裂。",
+          "effects": { "civilianAnger": -8, "eliteSupport": 8, "abstractness": 4 },
+          "log": "贝宁的民主不是最响的，但往往是最会商量的。"
+        },
+        {
+          "id": "port_reform_benin",
+          "name": "科托努港整顿",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把港口、转口和海关变成像样财政。",
+          "effects": { "treasury": 170, "usRelation": 6, "eliteSupport": 4 },
+          "log": "贝宁最现实的现代化路径，还是从港口开始。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "bj_defense", "name": "蒂埃里·阿博梅", "title": "军营协调人", "type": "defense", "ability": 6, "loyalty": 5, "abstractness": 4, "desc": "知道军营里哪一派今天情绪更大。" },
+    { "id": "bj_economy", "name": "保罗·科托努", "title": "港口税务官", "type": "economy", "ability": 8, "loyalty": 6, "abstractness": 4, "desc": "贝宁财政真正的脉搏，常常在港口海关。" },
+    { "id": "bj_foreign", "name": "玛丽安·阿贾维", "title": "会议斡旋者", "type": "foreign", "ability": 7, "loyalty": 7, "abstractness": 5, "desc": "擅长把冲突翻译成下一轮会议日程。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_dahomey",
+      "trigger_date": "1960-8",
+      "title": "达荷美独立",
+      "is_historical": true,
+      "description": "殖民结束了，但地区派系、军营与财政脆弱性一起留了下来。",
+      "choices": [
+        {
+          "text": "先让国家看起来像国家。",
+          "effects": { "eliteSupport": 8, "abstractness": 4, "usRelation": 4 },
+          "log": "贝宁式国家建设，从一开始就像一场持续谈判。"
+        }
+      ]
+    },
+    {
+      "id": "coup_1972",
+      "trigger_date": "1972-10",
+      "title": "克雷库上校接管",
+      "is_historical": true,
+      "description": "多年轮流政变之后，克雷库决定让军方直接接手。",
+      "choices": [
+        {
+          "text": "让军官来结束轮流混乱。",
+          "effects": { "trigger_exit": "coup", "next_president": "kerekou", "militaryLoyalty": 12, "abstractness": 6 },
+          "log": "达荷美轮盘终于停下来，停在军靴上。"
+        }
+      ]
+    },
+    {
+      "id": "rename_benin",
+      "trigger_date": "1975-11",
+      "title": "改名贝宁人民共和国",
+      "is_historical": true,
+      "description": "克雷库用新国名和新意识形态给国家重启品牌。",
+      "choices": [
+        {
+          "text": "给共和国换皮肤。",
+          "effects": { "suRelation": 10, "abstractness": 10, "eliteSupport": 4 },
+          "log": "名字变了，财政账还是那本账。"
+        }
+      ]
+    },
+    {
+      "id": "bankruptcy_1989",
+      "trigger_date": "1989-12",
+      "title": "国家快发不出工资了",
+      "is_historical": true,
+      "description": "贝宁财政濒临崩溃，马列式国家终于被现金流问题逼到墙角。",
+      "choices": [
+        {
+          "text": "该开全国会议了。",
+          "effects": { "treasury": -200, "civilianAnger": 12, "eliteSupport": -8 },
+          "log": "意识形态最后还是输给了工资单。"
+        }
+      ]
+    },
+    {
+      "id": "national_conference_1990",
+      "trigger_date": "1990-2",
+      "title": "全国会议",
+      "is_historical": true,
+      "description": "贝宁召开全国会议，各派决定用谈判而不是政变改写国家。",
+      "choices": [
+        {
+          "text": "让会议救国。",
+          "effects": { "civilianAnger": -10, "eliteSupport": 8, "abstractness": -2, "usRelation": 8 },
+          "log": "在西非，这可能是最体面的国家脱困方式之一。"
+        }
+      ]
+    },
+    {
+      "id": "soglo_elected",
+      "trigger_date": "1991-3",
+      "title": "索格洛胜选",
+      "is_historical": true,
+      "description": "贝宁进入会议民主时代，索格洛接管这台刚被谈回来的国家机器。",
+      "choices": [
+        {
+          "text": "让会计来接手共和国。",
+          "effects": { "trigger_exit": "resignation", "next_president": "soglo", "treasury": 150, "civilianAnger": -6, "usRelation": 6 },
+          "log": "贝宁证明了，认真开会有时真的能接上制度。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "cotonou_transit_trade",
+      "title": "转口生意",
+      "description": "贝宁港口又开始为内陆邻国和灰色贸易提供通道。",
+      "conditions": "treasury < 1000",
+      "choices": [
+        {
+          "text": "先让货走起来。",
+          "effects": { "treasury": 150, "eliteSupport": 5, "abstractness": 4 },
+          "log": "小国的生存之道，有时就是把别人不方便做的贸易接过来。"
+        }
+      ]
+    },
+    {
+      "id": "meeting_state",
+      "title": "再开一次会",
+      "description": "贝宁政治人物又想靠会议解决会议留下的问题。",
+      "conditions": "year >= 1990",
+      "choices": [
+        {
+          "text": "继续谈，总比开枪强。",
+          "effects": { "civilianAnger": -6, "eliteSupport": 4, "treasury": -40 },
+          "log": "贝宁把政治冲突的默认出口改成了会议桌。"
+        }
+      ]
+    },
+    {
+      "id": "civil_service_arrears",
+      "title": "公务员欠薪",
+      "description": "账又对不上了，老师和公务员开始提醒你国家是要按月发钱的。",
+      "conditions": "treasury < 600",
+      "choices": [
+        {
+          "text": "先借一点，把工资补上。",
+          "effects": { "treasury": -80, "civilianAnger": -8, "usRelation": 4 },
+          "log": "贝宁国家信誉最脆的时候，往往是月末。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "national_conference_method",
+      "name": "全国会议方法论",
+      "description": "默认任何大问题都能先变成会议议程。",
+      "cost_ap": 1,
+      "monthly_effects": { "civilianAnger": -4, "eliteSupport": 4, "treasury": -30 },
+      "require_tag": "会议民主",
+      "icon": "🗣️",
+      "exclusive": true
+    },
+    {
+      "id": "port_state_benin",
+      "name": "港口共和国",
+      "description": "让科托努港和海关继续承担国家大部分现实功能。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 95, "usRelation": 4, "abstractness": 3 },
+      "require_tag": "港口小国",
+      "icon": "🚢",
+      "exclusive": true
+    },
+    {
+      "id": "marxist_state_legacy",
+      "name": "马列行政遗产",
+      "description": "保留部分集中式国家能力，即便口号已经改了。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 5, "militaryLoyalty": 3, "treasury": -40 },
+      "require_tag": "马列试验",
+      "icon": "📕",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

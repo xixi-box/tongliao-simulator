@@ -1,0 +1,216 @@
+{
+  "scenario_id": "suriname_bauxite_and_barracks",
+  "country_name": "苏里南共和国",
+  "title": "小国多语言军政府",
+  "description": "从荷属殖民遗产到鲍特瑟时代，再到金矿和侨汇续命，苏里南一直在多族社会、小财政和强人政治间求稳。",
+  "start_year": 1975,
+  "start_month": 11,
+  "tags": ["多语社会", "铝土矿旧账", "军营政变", "侨汇补血", "热带小国"],
+  "map_area_name": "Suriname",
+  "map_coords": [-55.2038, 3.9193],
+  "iso_code": "sr",
+  "initial_stats": {
+    "treasury": 850,
+    "swissBank": 90,
+    "militaryLoyalty": 48,
+    "eliteSupport": 40,
+    "civilianAnger": 34,
+    "usRelation": 35,
+    "suRelation": 12,
+    "abstractness": 12
+  },
+  "presidents": [
+    {
+      "id": "arron",
+      "name": "亨克·阿龙",
+      "title": "独立首相型总统",
+      "buff_desc": "【独立拼接】你要把殖民制度残件、多族社会和小财政拼成能运行的新国家。",
+      "theme_color": "#1f4a6d",
+      "next_president_id": "bouterse",
+      "on_take_office": {
+        "effects": { "treasury": 850, "eliteSupport": 40, "civilianAnger": 34, "usRelation": 35 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "苏里南独立了。国家很小，问题很杂，每一种语言里都藏着一套利益。"
+      },
+      "active_skills": [
+        {
+          "id": "ethnic_balance_cabinet",
+          "name": "族群平衡内阁",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "让多族社会在同一张内阁桌上先坐住。",
+          "effects": { "eliteSupport": 8, "civilianAnger": -4, "treasury": -40 },
+          "log": "苏里南的国家技术，首先是分配座位。"
+        },
+        {
+          "id": "dutch_compensation_talk",
+          "name": "荷兰补偿谈判",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "尽量从旧宗主国那里多要一点缓冲资金。",
+          "effects": { "treasury": 160, "usRelation": 4, "abstractness": 3 },
+          "log": "小国最现实的外交，往往带着一点历史追账意味。"
+        }
+      ]
+    },
+    {
+      "id": "bouterse",
+      "name": "德西·鲍特瑟",
+      "title": "军头总统",
+      "buff_desc": "【军营接管】你能迅速压住局面，但会让苏里南越来越像一台围着强人旋转的小型系统。",
+      "theme_color": "#6a2a1f",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 65, "eliteSupport": 45, "civilianAnger": 38, "abstractness": 16 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "鲍特瑟和士官们接管政权。小国突然学会了用更直接的方式管理自己。"
+      },
+      "active_skills": [
+        {
+          "id": "sergeants_order",
+          "name": "士官秩序",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "让军营语言取代议会语言。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 6, "abstractness": 4 },
+          "log": "苏里南突然明白，原来一个小国也能被几间军营改写。"
+        },
+        {
+          "id": "gold_and_patronage",
+          "name": "金矿 patronage",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用资源和位置继续维持忠诚。",
+          "effects": { "treasury": 170, "eliteSupport": 8, "civilianAnger": 4 },
+          "log": "资源少并不代表不能分账，只代表每一份都更要命。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "sr_defense", "name": "维尔弗雷德·营区", "title": "士官团联络人", "type": "defense", "ability": 7, "loyalty": 5, "abstractness": 4, "desc": "军营里每一条风声他都能比报纸早知道。" },
+    { "id": "sr_economy", "name": "米丽娅姆·帕拉马里博", "title": "港口财政官", "type": "economy", "ability": 7, "loyalty": 6, "abstractness": 4, "desc": "擅长从港口、矿业和小贸易里榨出现金流。" },
+    { "id": "sr_foreign", "name": "约翰·荷兰桥", "title": "侨务与荷兰联络官", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "知道苏里南最重要的外部关系不只在海上，也在阿姆斯特丹。"}
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_1975",
+      "trigger_date": "1975-11",
+      "title": "独立了",
+      "is_historical": true,
+      "description": "苏里南结束殖民地身份，开始自己经营这个多语、多族、财政很薄的新国家。",
+      "choices": [
+        {
+          "text": "让共和国先站起来。",
+          "effects": { "eliteSupport": 8, "abstractness": 4, "treasury": 100 },
+          "log": "独立让苏里南拥有主权，也立刻拥有了自己的预算问题。"
+        }
+      ]
+    },
+    {
+      "id": "sergeants_coup",
+      "trigger_date": "1980-2",
+      "title": "士官政变",
+      "is_historical": true,
+      "description": "鲍特瑟和士官团推翻文官政府，军营直接接管国家。",
+      "choices": [
+        {
+          "text": "让军头上来。",
+          "effects": { "trigger_exit": "coup", "next_president": "bouterse", "militaryLoyalty": 12, "abstractness": 5 },
+          "log": "小国的宪政秩序，被很少的人但很快地推翻了。"
+        }
+      ]
+    },
+    {
+      "id": "december_murders",
+      "trigger_date": "1982-12",
+      "title": "十二月杀戮",
+      "is_historical": true,
+      "description": "军政府通过血腥方式清除反对派，国家政治从此更难回到无害状态。",
+      "choices": [
+        {
+          "text": "让恐惧接管空气。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 10, "eliteSupport": -6, "abstractness": 8 },
+          "log": "苏里南的国家记忆，从此多了一道很难擦掉的伤口。"
+        }
+      ]
+    },
+    {
+      "id": "democratic_return",
+      "trigger_date": "1987-11",
+      "title": "形式民主回归",
+      "is_historical": true,
+      "description": "苏里南回到选举框架，但军方影响并没有真正消失。",
+      "choices": [
+        {
+          "text": "先让外壳恢复正常。",
+          "effects": { "civilianAnger": -6, "eliteSupport": 5, "abstractness": 4 },
+          "log": "苏里南重新拥有选票，但军营还在屏风后。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "dutch_remittance_mail",
+      "title": "荷兰汇款袋",
+      "description": "阿姆斯特丹和鹿特丹再次寄来现金、礼物和一点喘息空间。",
+      "conditions": "treasury < 1200",
+      "choices": [
+        {
+          "text": "让外面的苏里南先养里面的苏里南。",
+          "effects": { "treasury": 150, "civilianAnger": -3, "abstractness": 4 },
+          "log": "小国最坚韧的财政，很多时候并不住在本土。"
+        }
+      ]
+    },
+    {
+      "id": "gold_barge",
+      "title": "内陆淘金热",
+      "description": "金矿和非法采掘一起升温，国家再次面对资源和秩序谁先来的问题。",
+      "conditions": "treasury < 1100",
+      "choices": [
+        {
+          "text": "先把税收抓住。",
+          "effects": { "treasury": 160, "civilianAnger": 4, "eliteSupport": 4 },
+          "log": "苏里南总能在丛林里找到一点钱，也总要为此多付一点秩序成本。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "ethnic_compromise_state",
+      "name": "多族妥协国家",
+      "description": "默认政治的第一要务是让各群体继续坐在同一张桌上。",
+      "cost_ap": 1,
+      "monthly_effects": { "eliteSupport": 6, "civilianAnger": -3, "treasury": -30 },
+      "require_tag": "多语社会",
+      "icon": "🪑",
+      "exclusive": true
+    },
+    {
+      "id": "remittance_bridge",
+      "name": "侨汇桥",
+      "description": "把海外苏里南人的现金流接成国家缓冲垫。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 85, "usRelation": 3, "abstractness": 3 },
+      "require_tag": "侨汇补血",
+      "icon": "💌",
+      "exclusive": true
+    },
+    {
+      "id": "barracks_republic_sr",
+      "name": "军营共和国",
+      "description": "让军方继续拥有解释国家秩序的最后权力。",
+      "cost_ap": 2,
+      "monthly_effects": { "militaryLoyalty": 5, "civilianAnger": 2, "abstractness": 3 },
+      "require_tag": "军营政变",
+      "icon": "🪖",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

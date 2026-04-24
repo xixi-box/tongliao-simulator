@@ -1,0 +1,392 @@
+{
+  "scenario_id": "timor_leste_after_occupation",
+  "country_name": "东帝汶民主共和国",
+  "title": "被烧过一遍的建国工地",
+  "description": "葡萄牙撤了，印尼进了，联合国来了，独立终于成立。东帝汶的问题不是有没有国家名义，而是怎样在废墟、石油和派系之间把国家真的搭起来。",
+  "start_year": 1975,
+  "start_month": 11,
+  "tags": [
+    "去殖民",
+    "印尼占领",
+    "联合国托管",
+    "石油谈判",
+    "脆弱建国"
+  ],
+  "map_area_name": "Timor-Leste",
+  "map_coords": [
+    125.7275,
+    -8.8742
+  ],
+  "iso_code": "tl",
+  "initial_stats": {
+    "treasury": 780,
+    "swissBank": 100,
+    "militaryLoyalty": 52,
+    "eliteSupport": 60,
+    "civilianAnger": 30,
+    "usRelation": 46,
+    "suRelation": 14,
+    "abstractness": 24
+  },
+  "presidents": [
+    {
+      "id": "francisco_xavier",
+      "name": "弗朗西斯科·沙维尔·多·阿马拉尔",
+      "title": "独立宣布的第一张签名",
+      "buff_desc": "【先有共和国】能快速聚拢民族热情，但国家基础薄得像一层新油漆。",
+      "theme_color": "#8b4513",
+      "next_president_id": "xanana_gusmao",
+      "on_take_office": {
+        "effects": {
+          "treasury": 780,
+          "eliteSupport": 60,
+          "civilianAnger": 30,
+          "abstractness": 24
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你宣布独立时，真正的问题是能不能保住明天。"
+      },
+      "active_skills": [
+        {
+          "id": "independence_appeal",
+          "name": "独立呼吁",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "eliteSupport": 8,
+            "usRelation": 3,
+            "abstractness": 4
+          },
+          "result_text": "你让世界多看了东帝汶一眼。至于谁愿意帮忙，还得继续等。"
+        }
+      ]
+    },
+    {
+      "id": "xanana_gusmao",
+      "name": "沙纳纳·古斯芒",
+      "title": "抵抗象征与建国总包工头",
+      "buff_desc": "【国家搭建】能把派系压到一桌上，但军警和老战友之间的张力始终存在。",
+      "theme_color": "#1f4a6d",
+      "next_president_id": "jose_ramos_horta",
+      "on_take_office": {
+        "effects": {
+          "treasury": 980,
+          "eliteSupport": 72,
+          "civilianAnger": 20,
+          "usRelation": 58
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "独立终于被国际承认。接下来轮到你把抵抗运动翻译成国家机构。"
+      },
+      "active_skills": [
+        {
+          "id": "resistance_legitimacy",
+          "name": "抵抗正统性",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "eliteSupport": 7,
+            "militaryLoyalty": 4,
+            "civilianAnger": -2
+          },
+          "result_text": "老战友还是认你，问题是国家不能只靠老战友运转。"
+        }
+      ]
+    },
+    {
+      "id": "jose_ramos_horta",
+      "name": "若泽·拉莫斯-奥尔塔",
+      "title": "诺奖外交总统",
+      "buff_desc": "【国际同情值】对外关系更好，内部行政却未必自动变强。",
+      "theme_color": "#3a6b3f",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "usRelation": 66,
+          "eliteSupport": 64,
+          "civilianAnger": 18,
+          "treasury": 1040
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "你善于让世界理解东帝汶，但理解不等于替你把每个部委都建好。"
+      },
+      "active_skills": [
+        {
+          "id": "global_sympathy",
+          "name": "国际同情值",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "usRelation": 6,
+            "treasury": 70,
+            "abstractness": 2
+          },
+          "result_text": "外援和好评一起到场。国家执行力还是要你自己去补。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "un_transition_admin",
+      "name": "联合国过渡顾问",
+      "title": "会写程序也会写报告",
+      "loyalty": 56,
+      "monthly_effects": {
+        "usRelation": 3,
+        "treasury": 25
+      }
+    },
+    {
+      "id": "petroleum_negotiator",
+      "name": "海上油气谈判代表",
+      "title": "帝汶海边界讨价还价专家",
+      "loyalty": 67,
+      "monthly_effects": {
+        "treasury": 45,
+        "eliteSupport": 1
+      }
+    },
+    {
+      "id": "veteran_commander_tl",
+      "name": "老抵抗军指挥官",
+      "title": "山里出来的建国派",
+      "loyalty": 73,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "civilianAnger": 1
+      }
+    },
+    {
+      "id": "church_mediator_tl",
+      "name": "教会调停人",
+      "title": "最能压住街头情绪的人之一",
+      "loyalty": 64,
+      "monthly_effects": {
+        "civilianAnger": -2,
+        "eliteSupport": 2
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "declaration_timor",
+      "title": "独立宣言",
+      "trigger_date": "1975-11",
+      "description": "葡萄牙撤离后，东帝汶试图抢在真空中先把国家立起来。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 10,
+            "abstractness": 6
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "indonesian_invasion",
+      "title": "印尼入侵",
+      "trigger_date": "1975-12",
+      "description": "独立只持续了很短一段时间，接下来是漫长占领与抵抗。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": -8,
+            "civilianAnger": 12,
+            "treasury": -140
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "referendum_1999",
+      "title": "独立公投与报复性焚毁",
+      "trigger_date": "1999-8",
+      "description": "公投结果很清楚，报复性暴力也很清楚。国家几乎要从焦土上重建。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 10,
+            "treasury": -180,
+            "abstractness": 8
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "restoration_2002",
+      "title": "恢复独立",
+      "trigger_date": "2002-5",
+      "description": "联合国托管结束，东帝汶终于以主权国家身份重新站起来。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 10,
+            "usRelation": 8,
+            "treasury": 110
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "crisis_2006",
+      "title": "2006年国家危机",
+      "trigger_date": "2006-4",
+      "description": "军警裂痕和地区派系冲突一起爆发。这个新国家被迫再次请外部力量来帮忙维持秩序。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": -8,
+            "civilianAnger": 10,
+            "treasury": -90,
+            "abstractness": 5
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "maritime_boundary_treaty",
+      "title": "海上边界条约",
+      "trigger_date": "2018-3",
+      "description": "东帝汶终于在海上油气边界问题上拿回更像样的话语权。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 100,
+            "eliteSupport": 4,
+            "usRelation": 4
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "aid_conference",
+      "title": "援助会议开得不错",
+      "weight": 7,
+      "description": "大家都同情你，愿意给一点钱和方案。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 70,
+            "usRelation": 4
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "veteran_grievance",
+      "title": "老兵不满补偿",
+      "weight": 7,
+      "description": "抵抗岁月是国家神话，也是预算噩梦。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": -2,
+            "civilianAnger": 5
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "oil_revenue_tl",
+      "title": "油气收入到账",
+      "weight": 6,
+      "description": "帝汶海终于替财政说了几句硬话。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 85,
+            "eliteSupport": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "youth_unemployment_tl",
+      "title": "年轻人找不到位置",
+      "weight": 6,
+      "description": "国家已经建起来，工作岗位还没跟上。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 5,
+            "eliteSupport": -2
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "un_state_building",
+      "name": "联合国式建国工程",
+      "tags": [
+        "联合国",
+        "国家建设"
+      ],
+      "description": "用国际顾问、培训和文件系统搭国家。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "usRelation": 4,
+        "treasury": 25,
+        "abstractness": 2
+      }
+    },
+    {
+      "id": "timor_sea_negotiations",
+      "name": "帝汶海油气谈判",
+      "tags": [
+        "油气",
+        "边界谈判"
+      ],
+      "description": "围绕海上油气边界和收益分配继续拉扯。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 48,
+        "eliteSupport": 2,
+        "usRelation": 1
+      }
+    },
+    {
+      "id": "veteran_absorption",
+      "name": "老兵吸纳计划",
+      "tags": [
+        "老兵",
+        "稳定"
+      ],
+      "description": "尽量把老抵抗军编进国家和社会，而不是让他们闲在街头。",
+      "cost_ap": 1,
+      "monthly_effects": {
+        "militaryLoyalty": 3,
+        "civilianAnger": -3,
+        "treasury": -25
+      }
+    }
+  ],
+  "active_policies": []
+}

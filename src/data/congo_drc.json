@@ -1,0 +1,342 @@
+{
+  "scenario_id": "congo_drc_impossible_state",
+  "country_name": "刚果民主共和国",
+  "title": "太大的国家",
+  "description": "从蒙博托的扎伊尔到两次刚果战争，再到矿产共和国，刚果金一直在地图规模、军阀现实和矿业现金流之间挣扎。",
+  "start_year": 1965,
+  "start_month": 11,
+  "tags": ["超大国家", "矿产黑洞", "军阀拼图", "国际维和", "扎伊尔遗产"],
+  "map_area_name": "Democratic Republic of the Congo",
+  "map_coords": [21.7587, -4.0383],
+  "iso_code": "cd",
+  "initial_stats": {
+    "treasury": 1000,
+    "swissBank": 180,
+    "militaryLoyalty": 52,
+    "eliteSupport": 40,
+    "civilianAnger": 55,
+    "usRelation": 35,
+    "suRelation": 20,
+    "abstractness": 18
+  },
+  "presidents": [
+    {
+      "id": "mobutu",
+      "name": "蒙博托",
+      "title": "豹帽元帅",
+      "buff_desc": "【扎伊尔化】你很会把国家缩减成总统本人、裙带网络和一条条抽水管线。",
+      "theme_color": "#5a3b1f",
+      "next_president_id": "kabila_sr",
+      "on_take_office": {
+        "effects": { "treasury": 1000, "militaryLoyalty": 52, "eliteSupport": 40, "civilianAnger": 55 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "蒙博托掌权。这个巨大国家即将被改造成一套围绕元帅运转的私人分账系统。"
+      },
+      "active_skills": [
+        {
+          "id": "authenticite_campaign",
+          "name": "真实运动",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "用民族化包装个人统治。",
+          "effects": { "eliteSupport": 10, "abstractness": 8, "civilianAnger": 4 },
+          "log": "扎伊尔化最成功的地方，不是重建国家，而是重命名权力。"
+        },
+        {
+          "id": "presidential_patronage_airdrop",
+          "name": "空投 patronage",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "给军官、商人和地方大人物发放新的忠诚预算。",
+          "effects": { "militaryLoyalty": 10, "eliteSupport": 10, "treasury": -120 },
+          "log": "刚果金的治理成本太高，于是最稳定的治理方式变成了持续发钱。"
+        }
+      ]
+    },
+    {
+      "id": "kabila_sr",
+      "name": "洛朗·卡比拉",
+      "title": "战时接管者",
+      "buff_desc": "【反蒙博托联盟】你推翻了旧元帅，但这个国家并不会因为换人就突然变简单。",
+      "theme_color": "#7b1f1f",
+      "next_president_id": "joseph_kabila",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 48, "eliteSupport": 35, "civilianAnger": 50, "abstractness": 16 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "蒙博托倒了，国家却随即滑进更复杂的区域战争与多方介入。"
+      },
+      "active_skills": [
+        {
+          "id": "regional_ally_bargain",
+          "name": "区域盟友交易",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "和邻国、盟军以及矿区利益集团继续谈交易。",
+          "effects": { "treasury": 160, "eliteSupport": 6, "abstractness": 6 },
+          "log": "刚果战争里最稳定的东西，从来不是边界，而是交易。"
+        },
+        {
+          "id": "capital_hold",
+          "name": "死守金沙萨",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "优先保住首都与政权壳子。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 8, "treasury": -80 },
+          "log": "刚果金最大的治理成就之一，就是首都有时还能像首都。"
+        }
+      ]
+    },
+    {
+      "id": "joseph_kabila",
+      "name": "约瑟夫·卡比拉",
+      "title": "维和共和国经理",
+      "buff_desc": "【外援矿业平衡】你会在联合国、矿区、选举和地方武装之间维持脆弱平衡。",
+      "theme_color": "#214b66",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "treasury": 1200, "militaryLoyalty": 45, "eliteSupport": 45, "civilianAnger": 42, "usRelation": 45, "abstractness": 18 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "年轻总统接手一个靠维和、矿产和脆弱停火撑起来的国家。共和国还在，代价是它一直像临时状态。"
+      },
+      "active_skills": [
+        {
+          "id": "monusco_corridor",
+          "name": "维和走廊",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "借国际维和和人道走廊稳住一部分秩序。",
+          "effects": { "usRelation": 8, "civilianAnger": -5, "abstractness": 5 },
+          "log": "刚果金的和平经常先由外军车辆押着到场。"
+        },
+        {
+          "id": "mineral_renegotiation",
+          "name": "矿权重谈",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "重新在矿业公司、军方和中央之间切分利益。",
+          "effects": { "treasury": 200, "eliteSupport": 8, "civilianAnger": 4 },
+          "log": "这个国家最像国家的时候，通常发生在矿区税单被重新改写的时候。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "cd_defense", "name": "穆兰巴·加丹加", "title": "战区总协调", "type": "defense", "ability": 7, "loyalty": 4, "abstractness": 5, "desc": "会打仗，也会把战区经营成自己的小王国。" },
+    { "id": "cd_economy", "name": "帕特里克·铜矿", "title": "矿业财政官", "type": "economy", "ability": 8, "loyalty": 5, "abstractness": 4, "desc": "知道钱都在哪，但不保证能完整交到中央。" },
+    { "id": "cd_foreign", "name": "阿琳·金沙萨", "title": "维和联络官", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "熟悉联合国、援助国和周边首都的说话方式。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "mobutu_coup",
+      "trigger_date": "1965-11",
+      "title": "蒙博托接管",
+      "is_historical": true,
+      "description": "蒙博托通过政变掌控刚果，国家进入长达数十年的个人统治期。",
+      "choices": [
+        {
+          "text": "让国家先学会认一个人。",
+          "effects": { "militaryLoyalty": 10, "abstractness": 6, "civilianAnger": 4 },
+          "log": "刚果的地图很大，但权力终于被压缩成一个名字。"
+        }
+      ]
+    },
+    {
+      "id": "zaire_rename",
+      "trigger_date": "1971-10",
+      "title": "改名扎伊尔",
+      "is_historical": true,
+      "description": "国家被重新命名，也被重新包装成元帅的政治审美作品。",
+      "choices": [
+        {
+          "text": "让国家语言先服从元帅语言。",
+          "effects": { "eliteSupport": 8, "abstractness": 10, "civilianAnger": 3 },
+          "log": "名字变了，抽水的方向没变。"
+        }
+      ]
+    },
+    {
+      "id": "first_congo_war",
+      "trigger_date": "1996-10",
+      "title": "第一次刚果战争",
+      "is_historical": true,
+      "description": "东部战火和区域联盟一起撬开蒙博托旧秩序。",
+      "choices": [
+        {
+          "text": "旧元帅快撑不住了。",
+          "effects": { "militaryLoyalty": -12, "eliteSupport": -10, "civilianAnger": 10 },
+          "log": "这个国家再次证明，体量并不会自动转化成稳定。"
+        }
+      ]
+    },
+    {
+      "id": "mobutu_falls",
+      "trigger_date": "1997-5",
+      "title": "蒙博托退场",
+      "is_historical": true,
+      "description": "扎伊尔倒台，卡比拉接手一个已经被战区化的国家。",
+      "choices": [
+        {
+          "text": "让战时联盟来接盘。",
+          "effects": { "trigger_exit": "coup", "next_president": "kabila_sr", "civilianAnger": -6, "abstractness": -4 },
+          "log": "元帅下台了，问题只是换了一种更碎的形态继续存在。"
+        }
+      ]
+    },
+    {
+      "id": "second_congo_war",
+      "trigger_date": "1998-8",
+      "title": "第二次刚果战争",
+      "is_historical": true,
+      "description": "周边国家、地方武装和矿区利益一起把刚果变成非洲大战场。",
+      "choices": [
+        {
+          "text": "让地图彻底碎开。",
+          "effects": { "treasury": -220, "civilianAnger": 12, "usRelation": -6, "abstractness": 8 },
+          "log": "这个国家大到足以容纳很多场战争同时发生。"
+        }
+      ]
+    },
+    {
+      "id": "joseph_kabila",
+      "trigger_date": "2001-1",
+      "title": "约瑟夫接班",
+      "is_historical": true,
+      "description": "父亲遇刺后，约瑟夫·卡比拉成为新总统，刚果金进入外援、维和与矿产共治时代。",
+      "choices": [
+        {
+          "text": "让年轻经理接这台烂机器。",
+          "effects": { "trigger_exit": "resignation", "next_president": "joseph_kabila", "usRelation": 8, "treasury": 180, "eliteSupport": 4 },
+          "log": "国家没有突然好起来，只是学会了更国际化地烂下去。"
+        }
+      ]
+    },
+    {
+      "id": "sun_city_formula",
+      "trigger_date": "2002-4",
+      "title": "太阳城公式",
+      "is_historical": true,
+      "description": "和平协议试图把枪口、部长位子和地区利益都塞进同一张纸里。",
+      "choices": [
+        {
+          "text": "先把所有人塞进一份协议。",
+          "effects": { "usRelation": 8, "eliteSupport": 5, "civilianAnger": -6, "abstractness": 5 },
+          "log": "刚果和平从来不像解决问题，更像把问题先编入政府。"
+        }
+      ]
+    },
+    {
+      "id": "m23_cycle",
+      "trigger_date": "2012-4",
+      "title": "M23再起",
+      "is_historical": true,
+      "description": "东部武装循环并没有因为旧停火文件而消失，国家再次被提醒首都以外还有很多别的现实。",
+      "choices": [
+        {
+          "text": "让东部继续烧。",
+          "effects": { "militaryLoyalty": -6, "civilianAnger": 8, "eliteSupport": -3, "abstractness": 5 },
+          "log": "刚果金的东部总能证明，和平如果没有路和军饷，写得再漂亮也会返潮。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "cobalt_window",
+      "title": "钴价抬头",
+      "description": "世界突然又需要更多刚果矿产，所有人都开始重新计算自己能分多少。",
+      "conditions": "treasury < 1600",
+      "choices": [
+        {
+          "text": "先让矿车继续滚。",
+          "effects": { "treasury": 220, "eliteSupport": 6, "civilianAnger": 4 },
+          "log": "刚果金的繁荣往往来得很快，也很少平均。"
+        }
+      ]
+    },
+    {
+      "id": "east_checkpoint_state",
+      "title": "东部检查站共和国",
+      "description": "地方武装、军官和商队一起把公路变成收费站。",
+      "conditions": "militaryLoyalty < 55",
+      "choices": [
+        {
+          "text": "中央也分一点。",
+          "effects": { "treasury": 150, "civilianAnger": 8, "abstractness": 6 },
+          "log": "刚果金最稳定的税收，常常不是议会批出来的。"
+        }
+      ]
+    },
+    {
+      "id": "artisanal_mine_strike",
+      "title": "手采矿营地大罢工",
+      "description": "矿工、地方警察和承包商同时停下时，你才会发现国家到底多依赖这些不规范的现金流。",
+      "conditions": "treasury < 1500",
+      "choices": [
+        {
+          "text": "先让矿坑重新转起来。",
+          "effects": { "treasury": 130, "civilianAnger": 6, "eliteSupport": 3 },
+          "log": "刚果矿业最真实的一面，往往不在合同里，而在矿坑边上。"
+        }
+      ]
+    },
+    {
+      "id": "un_panel_report_cd",
+      "title": "联合国报告点名",
+      "description": "外界再次把地方军官、邻国网络和矿产链条串成一张羞耻图谱。",
+      "conditions": "usRelation > 20",
+      "choices": [
+        {
+          "text": "先否认，再局部整改。",
+          "effects": { "usRelation": -4, "eliteSupport": -2, "abstractness": 4 },
+          "log": "在刚果金，很多秘密并不是真的秘密，只是默认没人想完整说出来。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "mineral_state",
+      "name": "矿产国家",
+      "description": "默认中央财政最重要的来源是把矿区重新变成税区。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 105, "eliteSupport": 4, "civilianAnger": 2 },
+      "require_tag": "矿产黑洞",
+      "icon": "⛏️",
+      "exclusive": true
+    },
+    {
+      "id": "peacekeeping_shell",
+      "name": "维和共和国",
+      "description": "让外部维和和援助继续支撑国家外壳。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 90, "usRelation": 6, "abstractness": 4 },
+      "require_tag": "国际维和",
+      "icon": "🕊️",
+      "exclusive": true
+    },
+    {
+      "id": "warlord_federalism",
+      "name": "军阀式联邦现实",
+      "description": "承认国家过大、治理过弱，于是先和地方强人分层共存。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 7, "civilianAnger": -2, "treasury": -70 },
+      "require_tag": "军阀拼图",
+      "icon": "🗺️",
+      "exclusive": true
+    },
+    {
+      "id": "corridor_sovereignty",
+      "name": "走廊主权",
+      "description": "承认全国控不住，就先把矿区、公路、河道和首都之间的关键走廊维持住。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 70, "militaryLoyalty": 2, "civilianAnger": 2 },
+      "require_tag": "超大国家",
+      "icon": "🚚",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

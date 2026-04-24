@@ -1,4 +1,6 @@
 import { reactive } from 'vue'
+import { normalizeScenarioData } from '../utils/scenarioNormalizer.js'
+import { createMinisterFromTemplate, getMinisterPoolTarget } from '../utils/ministers.js'
 
 // 前向声明（避免循环依赖）
 let processUltimatumsFunc = null
@@ -15,7 +17,8 @@ export function setCheckDailyNews(func) {
 // 游戏视图状态
 export const viewState = reactive({
   currentView: 'home', // 'home', 'playing', 'gameover'
-  selectedScenario: null
+  selectedScenario: null,
+  mapMode: null
 })
 
 // 游戏核心状态
@@ -40,8 +43,27 @@ export const gameState = reactive({
   usRelation: 85,
   suRelation: 10,
 
-  // 特色属性
+  // Phase 44: 特色属性
   abstractness: 10,
+
+  // Phase 34: 英雄模式专属 - 死神注视度（危险等级）
+  dangerLevel: 0,
+
+  // Phase 35: 英雄模式专属 - 执念/宿命系统
+  obsession: null,
+
+  // Phase 36: 英雄模式专属 - 人生阶段系统
+  currentStageIndex: 0,
+  prologueEventIndex: 0,  // 当前序章事件索引
+
+  // Phase 37: 英雄模式专属 - 技能解锁与标志
+  unlockedSkills: [],  // 已解锁的技能ID列表
+  flags: {},  // 游戏标志 { flagName: true }
+
+  // Phase 42: 英雄模式专属 - 体力与状态系统
+  stamina: 100,  // 体力值 (0-100)，替代AP
+  conditions: [], // 个人状态数组 ['健康', '生病', '负伤', '极度亢奋']等
+  overworkWarning: false, // 过劳警告标记
 
   // 海牙法庭相关（隐藏属性）
   hagueWanted: 0,
@@ -73,9 +95,16 @@ export const gameState = reactive({
 
   // 可用人才池
   ministersPool: [],
+  ministerTemplates: [],
+  ministerPoolTarget: 5,
+  ministerGenerationCount: 0,
 
   // 生效中的政策
   activePolicies: [],
+
+  // Phase 33: 英雄模式专属 - 行囊与随从系统
+  inventory: [],  // [{ id, name, icon, type, passive, desc, acquiredAt }]
+  companions: [], // [{ id, name, icon, desc, portrait }]
 
   // 总统技能冷却状态
   skillCooldowns: {},  // { skillId: turnsRemaining }
@@ -108,24 +137,271 @@ export function addLog(message) {
   }
 }
 
-// 更新属性值
+// 获取当前游戏模式 ('country' | 'hero')
+export function getGameMode() {
+  return gameState.scenario?.mode || 'country'
+}
+
+// ==================== Phase 36: 人生阶段系统 ====================
+
+/**
+ * 获取当前人生阶段
+ * @returns {Object|null} 当前阶段配置
+ */
+export function getCurrentLifeStage() {
+  const stages = gameState.scenario?.life_stages
+  if (!stages || stages.length === 0) return null
+  return stages[gameState.currentStageIndex] || null
+}
+
+/**
+ * 获取当前时间尺度 ('years' | 'months')
+ * @returns {string}
+ */
+export function getTimeScale() {
+  const stage = getCurrentLifeStage()
+  return stage?.time_scale || 'months'
+}
+
+/**
+ * 检查是否在序章阶段（time_scale === 'years'）
+ * @returns {boolean}
+ */
+export function isInPrologue() {
+  return getTimeScale() === 'years'
+}
+
+/**
+ * 获取当前序章事件
+ * @returns {Object|null}
+ */
+export function getCurrentPrologueEvent() {
+  if (!isInPrologue()) return null
+  const stage = getCurrentLifeStage()
+  const eventIds = stage?.auto_trigger_events
+  if (!eventIds || eventIds.length === 0) return null
+
+  const currentEventId = eventIds[gameState.prologueEventIndex]
+  if (!currentEventId) return null
+
+  const events = gameState.scenario?.prologue_events
+  if (!events) return null
+
+  return events.find(e => e.id === currentEventId) || null
+}
+
+/**
+ * 检查是否还有更多序章事件
+ * @returns {boolean}
+ */
+export function hasMorePrologueEvents() {
+  if (!isInPrologue()) return false
+  const stage = getCurrentLifeStage()
+  const eventIds = stage?.auto_trigger_events
+  if (!eventIds) return false
+  return gameState.prologueEventIndex < eventIds.length
+}
+
+/**
+ * 推进到下一个序章事件
+ * @returns {Object|null} 下一个事件
+ */
+export function advancePrologueEvent() {
+  if (!hasMorePrologueEvents()) return null
+  gameState.prologueEventIndex++
+  return getCurrentPrologueEvent()
+}
+
+/**
+ * 推进到下一个人生阶段
+ * @returns {Object|null} 新阶段
+ */
+export function advanceLifeStage() {
+  const stages = gameState.scenario?.life_stages
+  if (!stages || gameState.currentStageIndex >= stages.length - 1) return null
+
+  gameState.currentStageIndex++
+  gameState.prologueEventIndex = 0  // 重置序章事件索引
+
+  const newStage = stages[gameState.currentStageIndex]
+
+  // 更新游戏时间到新区间的开始
+  if (newStage.start_year) {
+    gameState.year = newStage.start_year
+  }
+  if (newStage.start_month) {
+    gameState.month = newStage.start_month
+  }
+
+  // 添加日志
+  addLog(`【人生转折】进入新阶段：${newStage.name}`)
+
+  // Phase 37: 阶段推进后检查新技能解锁
+  checkAndUnlockNewSkills()
+
+  return newStage
+}
+
+// 获取 stats_mapping（支持动态属性映射 - Phase 30）
+export function getStatsMapping() {
+  return gameState.scenario?.stats_mapping || null
+}
+
+// 获取属性显示名称（支持动态映射）
+export function getStatDisplayName(key) {
+  const mapping = getStatsMapping()
+  if (mapping) {
+    // 在 stats_mapping 中查找对应的 key
+    for (const [_, config] of Object.entries(mapping)) {
+      if (config.key === key) {
+        return config.name
+      }
+    }
+  }
+  // 默认映射
+  const defaultNames = {
+    treasury: '国库',
+    swissBank: '瑞士银行',
+    militaryLoyalty: '军队忠诚',
+    eliteSupport: '权贵支持',
+    civilianAnger: '平民怨气',
+    usRelation: '美关系',
+    suRelation: '苏关系',
+    abstractness: '抽象度'
+  }
+  return defaultNames[key] || key
+}
+
+// 获取属性图标（支持动态映射 - Phase 30）
+export function getStatIcon(key) {
+  const mapping = getStatsMapping()
+  if (mapping) {
+    for (const [_, config] of Object.entries(mapping)) {
+      if (config.key === key) {
+        return config.icon || '📊'
+      }
+    }
+  }
+  // 默认图标
+  const defaultIcons = {
+    treasury: '💰',
+    swissBank: '🏦',
+    militaryLoyalty: '🎖️',
+    eliteSupport: '🍷',
+    civilianAnger: '🔥',
+    usRelation: '🦅',
+    suRelation: '☭',
+    abstractness: '🎭'
+  }
+  return defaultIcons[key] || '📊'
+}
+
+// 获取状态条配置（颜色、反转等）
+export function getStatBarConfig(key) {
+  const mapping = getStatsMapping()
+  if (mapping) {
+    for (const [_, config] of Object.entries(mapping)) {
+      if (config.key === key) {
+        return {
+          reverseColor: config.reverse_color || false,
+          isCurrency: config.is_currency || false,
+          description: config.description || ''
+        }
+      }
+    }
+  }
+  return { reverseColor: false, isCurrency: false, description: '' }
+}
+
+// 更新属性值（支持动态映射 - Phase 30）
 export function updateStats(effects) {
   Object.entries(effects).forEach(([key, value]) => {
+    // Phase 33: 处理添加物品
+    if (key === 'add_item' && value) {
+      addItemToInventory(value)
+      return
+    }
+
+    if (key === 'add_companion' && value) {
+      addCompanion(value)
+      return
+    }
+
+    if (key === 'remove_companion' && value) {
+      removeCompanion(value)
+      return
+    }
+
+    // Phase 37: 处理设置标志
+    if (key === 'set_flag' && value) {
+      setFlag(value, true)
+      return
+    }
+
+    // Phase 37: 处理解锁技能
+    if (key === 'unlock_skill' && value) {
+      unlockSkill(value)
+      return
+    }
+    if (key === 'obsession' && gameState.obsession) {
+      applyObsessionDelta(value)
+      return
+    }
+
+    // Phase 36: 处理推进人生阶段（在事件处理后会调用 advanceLifeStage）
+    if (key === 'advance_stage') {
+      // 这个效果在事件处理后被识别，由事件引擎调用 advanceLifeStage
+      return
+    }
+
     // 如果苏联已解体，忽略对苏关系的修改
     if (key === 'suRelation' && gameState.suRelationLocked) {
       return
     }
     if (gameState[key] !== undefined && typeof gameState[key] === 'number') {
       gameState[key] += value
-      if (['militaryLoyalty', 'eliteSupport', 'civilianAnger', 'usRelation', 'suRelation'].includes(key)) {
+
+      // 动态确定需要限制范围的属性（通常是0-100的状态值）
+      const statKeys = ['militaryLoyalty', 'eliteSupport', 'civilianAnger', 'usRelation', 'suRelation']
+      // 从 stats_mapping 中提取所有 key
+      const mapping = getStatsMapping()
+      if (mapping) {
+        Object.values(mapping).forEach(config => {
+          if (!statKeys.includes(config.key)) {
+            statKeys.push(config.key)
+          }
+        })
+      }
+
+      if (statKeys.includes(key)) {
         gameState[key] = Math.max(0, Math.min(100, gameState[key]))
       }
     }
   })
 }
 
-// 检查游戏结束（Phase 23：移除旧致死判定，只保留国库破产）
+// 检查游戏结束（Phase 23：移除旧致死判定，只保留国库破产；Phase 30：支持动态游戏结束条件）
 export function checkGameOver() {
+  const mode = getGameMode()
+  const statsMapping = getStatsMapping()
+
+  // Phase 30: 狠人模式特殊判定
+  if (mode === 'hero' && statsMapping) {
+    // 诺顿一世：市民认可度低于30被关进精神病院
+    const recognitionKey = statsMapping.stat_1?.key || 'civilianAnger'
+    const recognition = gameState[recognitionKey]
+    const reverseColor = statsMapping.stat_1?.reverse_color || false
+
+    // 如果 reverse_color 为 true，越高越好，所以低于30失败
+    if (reverseColor && recognition < 30) {
+      return { isOver: true, reason: '市民认可度太低，你被当成疯子关进了精神病院！' }
+    }
+    // 如果没有 reverse_color，越低越好，所以高于95失败
+    if (!reverseColor && recognition > 95) {
+      return { isOver: true, reason: '市民怨气爆发，你被愤怒的群众赶下了台！' }
+    }
+  }
+
   // Phase 23: 移除 V1 版本的致死判定，现在由 fixed_events 控制总统更替
   // 只保留国库破产判定
   if (gameState.treasury < -500) {
@@ -134,21 +410,704 @@ export function checkGameOver() {
   return { isOver: false }
 }
 
-// 检查国家瘫痪状态（Phase 23）
+// 检查国家/个人瘫痪状态（Phase 30：支持动态映射）
 export function checkStateParalysis() {
-  const isParalyzed = gameState.civilianAnger >= 95 || gameState.militaryLoyalty <= 5
+  const mode = getGameMode()
+  const statsMapping = getStatsMapping()
+
+  let isParalyzed = false
+  let reasonKey = ''
+  let reasonMessage = ''
+
+  if (mode === 'hero' && statsMapping) {
+    // 狠人模式：根据 stat_1 和 stat_2 判定
+    const stat1Key = statsMapping.stat_1?.key || 'civilianAnger'
+    const stat2Key = statsMapping.stat_2?.key || 'militaryLoyalty'
+    const stat1Reverse = statsMapping.stat_1?.reverse_color || false
+    const stat2Reverse = statsMapping.stat_2?.reverse_color || false
+
+    const stat1Value = gameState[stat1Key]
+    const stat2Value = gameState[stat2Key]
+
+    // stat_1: 如果没有 reverse，>95 是坏事；如果有 reverse，<5 是坏事
+    if ((!stat1Reverse && stat1Value >= 95) || (stat1Reverse && stat1Value <= 5)) {
+      isParalyzed = true
+      reasonKey = stat1Key
+      const stat1Name = statsMapping.stat_1?.name || '核心状态'
+      reasonMessage = `⚠️ ${stat1Name}崩溃！你陷入了彻底的绝望和混乱！`
+    }
+
+    // stat_2: 如果没有 reverse，<5 是坏事；如果有 reverse，>95 是坏事（妄想过度）
+    if ((!stat2Reverse && stat2Value <= 5) || (stat2Reverse && stat2Value >= 95)) {
+      isParalyzed = true
+      reasonKey = stat2Key
+      const stat2Name = statsMapping.stat_2?.name || '精神状态'
+      reasonMessage = `⚠️ ${stat2Name}崩溃！你完全失去了自我！`
+    }
+  } else {
+    // 国家模式：原有逻辑
+    isParalyzed = gameState.civilianAnger >= 95 || gameState.militaryLoyalty <= 5
+    reasonKey = gameState.civilianAnger >= 95 ? 'civilianAnger' : 'militaryLoyalty'
+    reasonMessage = gameState.civilianAnger >= 95
+      ? '⚠️ 国家处于无政府瘫痪状态！暴民控制了街道！'
+      : '⚠️ 国家处于无政府瘫痪状态！军队拒绝听从命令！'
+  }
 
   if (isParalyzed) {
     return {
       paralyzed: true,
-      reason: gameState.civilianAnger >= 95 ? 'civilianAnger' : 'militaryLoyalty',
-      message: gameState.civilianAnger >= 95
-        ? '⚠️ 国家处于无政府瘫痪状态！暴民控制了街道！'
-        : '⚠️ 国家处于无政府瘫痪状态！军队拒绝听从命令！'
+      reason: reasonKey,
+      message: reasonMessage
     }
   }
 
   return { paralyzed: false }
+}
+
+/**
+ * Phase 35: 获取执念进度百分比
+ * @returns {number} 0-100 的进度百分比
+ */
+export function getObsessionProgress() {
+  if (!gameState.obsession) return 0
+  return Math.min(100, Math.max(0, (gameState.obsession.current / gameState.obsession.max) * 100))
+}
+
+function cloneStructuredData(data) {
+  return data ? JSON.parse(JSON.stringify(data)) : data
+}
+
+function createDefaultObsessionStages() {
+  return [
+    {
+      id: 'probing',
+      name: '试探期',
+      min_percent: 0,
+      description: '你还在试探这条路是否值得赌上自己。'
+    },
+    {
+      id: 'obsessed',
+      name: '沉迷期',
+      min_percent: 25,
+      description: '你开始享受扮演这个传说，退路正在消失。'
+    },
+    {
+      id: 'paranoid',
+      name: '偏执期',
+      min_percent: 55,
+      description: '你越来越像自己笔下的神话，代价也越来越真。'
+    },
+    {
+      id: 'destiny',
+      name: '宿命期',
+      min_percent: 85,
+      description: '你已经没有回头路，只能把神话演到最后。'
+    }
+  ]
+}
+
+function normalizeObsessionConfig(obsession) {
+  if (!obsession) return null
+
+  const normalized = cloneStructuredData(obsession)
+  normalized.current = normalized.current ?? 0
+  normalized.max = normalized.max ?? 100
+  normalized.name = normalized.name || '执念'
+  normalized.description = normalized.description || '你正在把自己活成一个越来越窄的传说。'
+  normalized.stages = Array.isArray(normalized.stages) && normalized.stages.length > 0
+    ? normalized.stages
+    : createDefaultObsessionStages()
+
+  normalized.stages = normalized.stages
+    .map((stage, index) => ({
+      id: stage.id || `stage_${index}`,
+      name: stage.name || `阶段 ${index + 1}`,
+      min_percent: stage.min_percent ?? Math.round((index / Math.max(1, normalized.stages.length)) * 100),
+      description: stage.description || '',
+      monthly_effects: stage.monthly_effects || null
+    }))
+    .sort((a, b) => a.min_percent - b.min_percent)
+
+  return normalized
+}
+
+export function getCurrentObsessionStage() {
+  if (!gameState.obsession?.stages?.length) return null
+
+  const progress = getObsessionProgress()
+  let currentStage = gameState.obsession.stages[0]
+
+  gameState.obsession.stages.forEach(stage => {
+    if (progress >= stage.min_percent) {
+      currentStage = stage
+    }
+  })
+
+  return currentStage
+}
+
+export function getCurrentObsessionStageIndex() {
+  const currentStage = getCurrentObsessionStage()
+  if (!currentStage || !gameState.obsession?.stages) return -1
+  return gameState.obsession.stages.findIndex(stage => stage.id === currentStage.id)
+}
+
+function applyObsessionDelta(delta, logPrefix = '👑 【执念推进】') {
+  if (!gameState.obsession || !delta) return
+
+  const previousStage = getCurrentObsessionStage()
+  gameState.obsession.current = Math.max(
+    0,
+    Math.min(gameState.obsession.max, gameState.obsession.current + delta)
+  )
+
+  const currentStage = getCurrentObsessionStage()
+  addLog(`${logPrefix}${gameState.obsession.name} ${delta > 0 ? '+' : ''}${delta} (当前: ${Math.round(getObsessionProgress())}%)`)
+
+  if (currentStage && previousStage?.id !== currentStage.id) {
+    addLog(`🩸 【执念转段】你进入了「${currentStage.name}」: ${currentStage.description}`)
+    checkAndUnlockNewSkills()
+  }
+}
+
+/**
+ * Phase 35: 检查是否可以完成传奇结局
+ * @returns {boolean}
+ */
+export function canCompleteLegendaryEnding() {
+  if (!gameState.obsession) return false
+  return gameState.obsession.current >= gameState.obsession.max
+}
+
+/**
+ * Phase 35: 完成传奇结局
+ * @returns {Object} 结局信息
+ */
+export function completeLegendaryEnding() {
+  if (!canCompleteLegendaryEnding()) {
+    return { success: false, message: '执念进度尚未达到100%' }
+  }
+
+  const ending = gameState.scenario?.legendary_ending
+  if (!ending) {
+    return { success: false, message: '未定义传奇结局' }
+  }
+
+  return {
+    success: true,
+    ending: ending,
+    title: ending.title,
+    description: ending.description,
+    epilogue: ending.epilogue
+  }
+}
+
+// ==================== Phase 37: 技能解锁系统 ====================
+
+/**
+ * 初始化技能解锁状态
+ * 游戏启动时自动解锁满足初始条件的技能（如 unlock_condition === 'always'）
+ */
+function initializeSkillUnlocks() {
+  const president = getCurrentPresident()
+  if (!president || !president.active_skills) return
+
+  let unlockedCount = 0
+  president.active_skills.forEach(skill => {
+    // 如果技能已经标记为未锁定，或者满足解锁条件，则解锁
+    if (skill.is_locked === false || checkSkillUnlockCondition(skill)) {
+      if (!gameState.unlockedSkills.includes(skill.id)) {
+        gameState.unlockedSkills.push(skill.id)
+        unlockedCount++
+      }
+    }
+  })
+
+  if (unlockedCount > 0) {
+    console.log(`[SkillInit] 初始解锁了 ${unlockedCount} 个技能`)
+  }
+}
+
+/**
+ * 检查并解锁新技能
+ * 在阶段推进、标志设置等时机调用
+ */
+function checkAndUnlockNewSkills() {
+  const president = getCurrentPresident()
+  if (!president || !president.active_skills) return
+
+  let unlockedCount = 0
+  president.active_skills.forEach(skill => {
+    // 如果技能未解锁，但满足解锁条件，则解锁
+    if (!gameState.unlockedSkills.includes(skill.id) && checkSkillUnlockCondition(skill)) {
+      gameState.unlockedSkills.push(skill.id)
+      addLog(`✨ 【技能觉醒】${skill.name}！`)
+      unlockedCount++
+    }
+  })
+
+  return unlockedCount
+}
+
+/**
+ * 检查技能是否已解锁
+ * @param {string} skillId - 技能ID
+ * @returns {boolean}
+ */
+export function isSkillUnlocked(skillId) {
+  return gameState.unlockedSkills.includes(skillId)
+}
+
+/**
+ * 解锁技能
+ * @param {string} skillId - 技能ID
+ * @returns {Object|null} 解锁的技能信息
+ */
+export function unlockSkill(skillId) {
+  if (isSkillUnlocked(skillId)) return null
+
+  const president = getCurrentPresident()
+  if (!president || !president.active_skills) return null
+
+  const skill = president.active_skills.find(s => s.id === skillId)
+  if (!skill) return null
+
+  gameState.unlockedSkills.push(skillId)
+  addLog(`✨ 【技能觉醒】${skill.name}！`)
+
+  return skill
+}
+
+/**
+ * 检查技能解锁条件
+ * @param {Object} skill - 技能配置
+ * @returns {boolean}
+ */
+export function checkSkillUnlockCondition(skill) {
+  // Phase V3: 优先检查 require_stage 字段
+  if (skill.require_stage !== undefined) {
+    return gameState.currentStageIndex >= skill.require_stage
+  }
+
+  // 兼容旧版 unlock_condition 字符串
+  if (!skill || !skill.unlock_condition) return true
+  if (skill.unlock_condition === 'always') return true
+
+  const condition = skill.unlock_condition
+
+  // 检查组合条件 (&& 连接)
+  if (condition.includes('&&')) {
+    const parts = condition.split('&&').map(p => p.trim())
+    return parts.every(part => checkSingleCondition(part))
+  }
+
+  // 检查单一条件
+  return checkSingleCondition(condition)
+}
+
+/**
+ * 检查单一解锁条件
+ * @param {string} condition - 条件字符串
+ * @returns {boolean}
+ */
+function checkSingleCondition(condition) {
+  // currentStageIndex >= X (0-based index)
+  if (condition.startsWith('currentStageIndex >= ')) {
+    const requiredIndex = parseInt(condition.match(/\d+/)[0])
+    return gameState.currentStageIndex >= requiredIndex
+  }
+
+  // stage >= X (1-based stage number)
+  if (condition.startsWith('stage >= ')) {
+    const requiredStage = parseInt(condition.match(/\d+/)[0])
+    return gameState.currentStageIndex + 1 >= requiredStage
+  }
+
+  // has_flag: 'xxx'
+  if (condition.startsWith('has_flag:')) {
+    const match = condition.match(/["'](.+)["']/)
+    if (!match) return false
+    return !!gameState.flags[match[1]]
+  }
+
+  // obsession >= X
+  if (condition.startsWith('obsession >= ')) {
+    if (!gameState.obsession) return false
+    const requiredObsession = parseInt(condition.match(/\d+/)[0])
+    return (gameState.obsession.current / gameState.obsession.max) * 100 >= requiredObsession
+  }
+
+  if (condition.startsWith('obsessionStageIndex >= ')) {
+    const requiredIndex = parseInt(condition.match(/\d+/)[0])
+    return getCurrentObsessionStageIndex() >= requiredIndex
+  }
+
+  if (condition.startsWith('has_companion:')) {
+    const match = condition.match(/["'](.+)["']/)
+    if (!match) return false
+    return hasCompanion(match[1])
+  }
+
+  // 属性条件如: militaryLoyalty >= 30
+  const statMatch = condition.match(/^(\w+)\s*>=?\s*(\d+)$/)
+  if (statMatch) {
+    const [, statKey, value] = statMatch
+    const currentValue = gameState[statKey] || 0
+    return currentValue >= parseInt(value)
+  }
+
+  return false
+}
+
+/**
+ * 获取当前可用的技能列表（已解锁的）
+ * @returns {Array}
+ */
+export function getAvailableSkills() {
+  const president = getCurrentPresident()
+  if (!president || !president.active_skills) return []
+
+  return president.active_skills.filter(skill => {
+    // 如果已经标记为已解锁，直接返回
+    if (skill.is_locked === false) return true
+    // 检查是否在已解锁列表中
+    if (gameState.unlockedSkills.includes(skill.id)) return true
+    // 检查解锁条件
+    return checkSkillUnlockCondition(skill)
+  })
+}
+
+/**
+ * 设置游戏标志
+ * @param {string} flagName - 标志名称
+ * @param {any} value - 标志值
+ */
+export function setFlag(flagName, value = true) {
+  gameState.flags[flagName] = value
+
+  // Phase 37: 设置标志后检查新技能解锁（某些技能依赖标志解锁）
+  checkAndUnlockNewSkills()
+}
+
+/**
+ * 检查游戏标志
+ * @param {string} flagName - 标志名称
+ * @returns {boolean}
+ */
+export function hasFlag(flagName) {
+  return !!gameState.flags[flagName]
+}
+
+// ==================== Phase 38: 年龄与健康系统 ====================
+
+/**
+ * 计算当前年龄
+ * @returns {number}
+ */
+export function getCurrentAge() {
+  const birthYear = gameState.scenario?.birth_year
+  if (!birthYear) return 0
+  return gameState.year - birthYear
+}
+
+/**
+ * 获取当前立绘 (根据年龄和人生阶段)
+ * @returns {string}
+ */
+export function getCurrentPortrait() {
+  const age = getCurrentAge()
+  const agePortraits = gameState.scenario?.age_portraits
+
+  if (agePortraits) {
+    if (age >= 70 && agePortraits.elderly) return agePortraits.elderly
+    if (age >= 55 && agePortraits.old) return agePortraits.old
+    if (age >= 35 && agePortraits.middle) return agePortraits.middle
+    if (agePortraits.young) return agePortraits.young
+  }
+
+  // 回退到 life_stages 的立绘
+  const stage = getCurrentLifeStage()
+  if (stage?.portrait) return stage.portrait
+
+  // 默认立绘
+  return gameState.scenario?.portrait || '/heroes/default.jpg'
+}
+
+/**
+ * 获取年龄阶段描述
+ * @returns {string}
+ */
+export function getAgePhase() {
+  const age = getCurrentAge()
+  if (age >= 70) return '暮年'
+  if (age >= 60) return '老年'
+  if (age >= 40) return '中年'
+  if (age >= 25) return '壮年'
+  return '青年'
+}
+
+/**
+ * 检查技能是否因衰老被禁用
+ * @param {Object} skill - 技能配置
+ * @returns {boolean}
+ */
+export function isSkillDisabledByAging(skill) {
+  if (!skill.aging_disable) return false
+  const age = getCurrentAge()
+  return age >= skill.aging_disable
+}
+
+/**
+ * 获取衰老相关的 Debuff 描述
+ * @returns {Array}
+ */
+export function getAgingDebuffs() {
+  const age = getCurrentAge()
+  const debuffs = []
+
+  if (age >= 80) {
+    debuffs.push({
+      icon: '👴',
+      title: '耄耋之年',
+      desc: '健康值每回合额外下降，部分体力技能永久禁用'
+    })
+  } else if (age >= 70) {
+    debuffs.push({
+      icon: '🦯',
+      title: '古稀之年',
+      desc: '精力恢复速度减半，健康值缓慢下降'
+    })
+  } else if (age >= 60) {
+    debuffs.push({
+      icon: '🧓',
+      title: '花甲之年',
+      desc: '部分高强度活动开始受限'
+    })
+  }
+
+  return debuffs
+}
+
+/**
+ * 应用衰老效果（在 nextTurn 中调用）
+ */
+export function applyAgingEffects() {
+  const age = getCurrentAge()
+  const mode = getGameMode()
+
+  if (mode !== 'hero') return
+
+  // 60岁以上：健康缓慢下降
+  if (age >= 60) {
+    gameState.health = Math.max(0, gameState.health - 1)
+  }
+
+  // 70岁以上：健康下降加快，精力恢复减半
+  if (age >= 70) {
+    gameState.health = Math.max(0, gameState.health - 1)
+  }
+
+  // 80岁以上：健康快速下降
+  if (age >= 80) {
+    gameState.health = Math.max(0, gameState.health - 2)
+  }
+
+  // 健康值过低影响精力
+  if (gameState.health < 50) {
+    gameState.energy = Math.max(0, gameState.energy - 5)
+  }
+}
+
+// ==================== Phase 42: 体力与状态系统 ====================
+
+/**
+ * 处理体力恢复（每回合调用）
+ */
+export function processStaminaRecovery() {
+  const mode = getGameMode()
+  if (mode !== 'hero') return
+
+  let recoveryAmount = 40 // 基础恢复量
+
+  // 根据状态调整恢复量
+  if (hasCondition('生病')) {
+    recoveryAmount = Math.floor(recoveryAmount * 0.5) // 生病恢复减半
+    addLog('🤒 【生病】体力恢复减半')
+  }
+  if (hasCondition('负伤')) {
+    recoveryAmount = Math.floor(recoveryAmount * 0.7) // 负伤恢复减少30%
+    addLog('🩹 【负伤】体力恢复受阻')
+  }
+  if (hasCondition('极度亢奋')) {
+    recoveryAmount = Math.floor(recoveryAmount * 1.3) // 亢奋恢复增加30%
+    addLog('⚡ 【极度亢奋】体力超常恢复')
+  }
+
+  // 应用恢复
+  const oldStamina = gameState.stamina
+  gameState.stamina = Math.min(100, gameState.stamina + recoveryAmount)
+  const actualRecovery = gameState.stamina - oldStamina
+
+  if (actualRecovery > 0) {
+    addLog(`💚 体力恢复 +${actualRecovery} (当前: ${gameState.stamina})`)
+  }
+
+  // 清理已过期状态
+  processConditionExpiration()
+}
+
+export function getHeroMaxStamina() {
+  return 100
+}
+
+export function getHeroSkillStaminaCost(skill) {
+  if (!skill) return 0
+  const baseCost = skill.stamina_cost ?? skill.cost_ap ?? 0
+  const extraCost = skill.extra_stamina_cost || 0
+  return Math.max(0, Math.min(getHeroMaxStamina(), baseCost + extraCost))
+}
+
+/**
+ * 检查是否有指定状态
+ * @param {string} conditionName
+ * @returns {boolean}
+ */
+export function hasCondition(conditionName) {
+  return gameState.conditions.includes(conditionName)
+}
+
+/**
+ * 添加状态
+ * @param {string} conditionName
+ * @param {number} duration - 持续回合数（可选）
+ */
+export function addCondition(conditionName, duration = null) {
+  if (!gameState.conditions.includes(conditionName)) {
+    gameState.conditions.push(conditionName)
+
+    // 如果有过期时间，记录
+    if (duration) {
+      if (!gameState.conditionExpiry) gameState.conditionExpiry = {}
+      gameState.conditionExpiry[conditionName] = duration
+    }
+
+    // 状态获取日志
+    const conditionLogs = {
+      '生病': '🤒 你生病了！体力恢复减半，请及时就医或使用药品。',
+      '负伤': '🩹 你受了伤！行动受限，需要休养。',
+      '极度亢奋': '⚡ 你进入极度亢奋状态！体力恢复加快，但要注意身体...',
+      '健康': '💚 你感觉身体状态良好。'
+    }
+    addLog(conditionLogs[conditionName] || `获得状态：${conditionName}`)
+  }
+}
+
+/**
+ * 移除状态
+ * @param {string} conditionName
+ */
+export function removeCondition(conditionName) {
+  const index = gameState.conditions.indexOf(conditionName)
+  if (index > -1) {
+    gameState.conditions.splice(index, 1)
+    if (gameState.conditionExpiry) {
+      delete gameState.conditionExpiry[conditionName]
+    }
+
+    const recoveryLogs = {
+      '生病': '💊 你的病好了！恢复正常的体力恢复速度。',
+      '负伤': '🏥 你的伤口愈合了！可以正常行动了。',
+      '极度亢奋': '😌 你从亢奋状态中平静下来。'
+    }
+    addLog(recoveryLogs[conditionName] || `状态解除：${conditionName}`)
+  }
+}
+
+/**
+ * 处理状态过期
+ */
+function processConditionExpiration() {
+  if (!gameState.conditionExpiry) return
+
+  for (const [condition, turns] of Object.entries(gameState.conditionExpiry)) {
+    gameState.conditionExpiry[condition]--
+    if (gameState.conditionExpiry[condition] <= 0) {
+      removeCondition(condition)
+    }
+  }
+}
+
+/**
+ * 检查过劳（低体力强行结束回合）
+ * @returns {boolean} 是否触发过劳生病
+ */
+export function checkOverwork() {
+  if (gameState.stamina >= 20) return false
+
+  // 体力低于20，有70%概率生病
+  const roll = Math.random()
+  if (roll < 0.7) {
+    addCondition('生病', 3) // 生病3回合
+    gameState.treasury -= 100 // 看病花钱
+    addLog('💸 看病花费 -100')
+    return true
+  } else {
+    addLog('⚠️ 你感到极度疲惫，但勉强撑过去了...')
+    return false
+  }
+}
+
+/**
+ * 消耗体力
+ * @param {number} amount
+ * @returns {boolean} 是否成功消耗
+ */
+export function consumeStamina(amount) {
+  if (gameState.stamina < amount) {
+    addLog(`体力不足！需要 ${amount} 点体力，当前只有 ${gameState.stamina} 点。`)
+    return false
+  }
+
+  gameState.stamina -= amount
+  addLog(`💪 消耗 ${amount} 点体力 (剩余: ${gameState.stamina})`)
+
+  // 低体力警告
+  if (gameState.stamina < 20 && !gameState.overworkWarning) {
+    gameState.overworkWarning = true
+    addLog('⚠️ 警告：体力过低！继续行动可能生病！')
+  }
+
+  return true
+}
+
+/**
+ * 使用药品恢复状态
+ * @param {string} itemId
+ */
+export function useMedicine(itemId) {
+  const item = gameState.inventory.find(i => i.id === itemId)
+  if (!item || item.type !== 'medicine') {
+    addLog('这不是药品！')
+    return false
+  }
+
+  // 移除生病状态
+  if (hasCondition('生病')) {
+    removeCondition('生病')
+  }
+  if (hasCondition('负伤')) {
+    removeCondition('负伤')
+  }
+
+  // 恢复体力
+  if (item.effects?.stamina) {
+    gameState.stamina = Math.min(100, gameState.stamina + item.effects.stamina)
+    addLog(`💊 使用${item.name}，体力恢复 +${item.effects.stamina}`)
+  }
+
+  // 消耗物品
+  removeItemFromInventory(itemId)
+  return true
 }
 
 // 检查总统被推翻（Phase 23：现在只由 fixed_events 控制，此函数保留用于兼容）
@@ -237,7 +1196,7 @@ export function switchPresident(newPresidentId, coupInfo = null) {
   return null
 }
 
-// 重置游戏
+// 重置游戏（支持动态属性映射 - Phase 30）
 export function resetGame() {
   // 如果没有设置剧本，使用默认空值（这种情况不应该发生，但作为保护）
   if (!gameState.scenario) {
@@ -247,10 +1206,14 @@ export function resetGame() {
 
   const initialStats = gameState.scenario.initial_stats
   const firstPresident = gameState.scenario.presidents?.[0]
+  const mode = getGameMode()
 
   gameState.year = gameState.scenario.start_year
   gameState.month = gameState.scenario.start_month
   gameState.ap = 2
+
+  // Phase 30: 支持动态属性映射初始化
+  // 先设置默认值
   gameState.treasury = initialStats?.treasury || 1000
   gameState.swissBank = initialStats?.swissBank || 100
   gameState.militaryLoyalty = initialStats?.militaryLoyalty || 60
@@ -259,19 +1222,79 @@ export function resetGame() {
   gameState.usRelation = initialStats?.usRelation || 85
   gameState.suRelation = initialStats?.suRelation || 10
   gameState.abstractness = initialStats?.abstractness || 10
+
+  // 如果有 stats_mapping，根据映射初始化额外属性
+  const statsMapping = gameState.scenario.stats_mapping
+  if (statsMapping) {
+    Object.values(statsMapping).forEach(config => {
+      if (config.key && initialStats[config.key] !== undefined) {
+        gameState[config.key] = initialStats[config.key]
+      }
+    })
+  }
+
   gameState.suRelationLocked = false
   gameState.treasuryMultiplier = 1
   gameState.treasuryMultiplierMonths = 0
+  // Phase 34: 重置危险等级
+  gameState.dangerLevel = 0
+  // Phase 35: 重置执念系统
+  gameState.obsession = normalizeObsessionConfig(initialStats?.obsession)
+  // Phase 36: 重置人生阶段系统
+  gameState.currentStageIndex = 0
+  gameState.prologueEventIndex = 0
+
+  // Phase 37: 重置技能系统与标志
+  gameState.unlockedSkills = []
+  gameState.flags = {}
+
+  // Phase 42: 重置体力与状态系统
+  gameState.stamina = 100
+  gameState.conditions = []
+  gameState.overworkWarning = false
+
+  // Phase 38: 重置健康与精力 (保留用于兼容性)
+  gameState.health = 100
+  gameState.energy = 100
+
+  // 如果剧本定义了人生阶段，使用第一阶段的起始时间
+  const lifeStages = gameState.scenario.life_stages
+  if (lifeStages && lifeStages.length > 0) {
+    const firstStage = lifeStages[0]
+    if (firstStage.start_year) {
+      gameState.year = firstStage.start_year
+    }
+    if (firstStage.start_month) {
+      gameState.month = firstStage.start_month
+    }
+  }
   // 动态设置第一个总统 ID
   gameState.currentPresidentId = firstPresident?.id || 'president_1'
   gameState.logs = []
   gameState.gameOverInfo = null
-  // 重置内阁
-  gameState.cabinet = { defense: null, economy: null, foreign: null }
+
+  // Phase 30: 根据模式处理内阁/行囊
+  if (mode === 'hero') {
+    // 狠人模式：隐藏内阁，显示人物关系
+    gameState.cabinet = { defense: null, economy: null, foreign: null }
+    // 狠人模式的人才池改为"人物关系"
+    gameState.ministersPool = gameState.scenario.ministers_pool || []
+    gameState.ministerTemplates = []
+    gameState.ministerPoolTarget = 0
+    gameState.ministerGenerationCount = 0
+  } else {
+    // 国家模式：正常内阁
+    gameState.cabinet = { defense: null, economy: null, foreign: null }
+    initMinistersPool()
+  }
+
   // 重置政策
   gameState.activePolicies = []
   // 重置技能冷却
   gameState.skillCooldowns = {}
+  // Phase 33: 重置行囊
+  gameState.inventory = []
+  gameState.companions = []
   // 重置危机
   gameState.activeUltimatums = []
   // 漏洞 #3 修复：重置延迟事件队列
@@ -280,16 +1303,28 @@ export function resetGame() {
   gameState.forcedFixedEvents = []
   // 漏洞 #1 修复：重置被跳过的固定事件记录
   gameState.skippedFixedEvents = []
-  // 初始化人才池
-  initMinistersPool()
+
+  // Phase 37: 初始化技能解锁状态（自动解锁满足初始条件的技能）
+  initializeSkillUnlocks()
+
   const countryName = gameState.scenario?.country_name || '这个奇葩小国'
-  addLog(`游戏开始！你现在是${countryName}的统治者。`)
+  const heroName = gameState.scenario?.hero_name
+  if (mode === 'hero' && heroName) {
+    addLog(`游戏开始！你现在是${heroName}，统治着${countryName}。`)
+    const obsessionStage = getCurrentObsessionStage()
+    if (obsessionStage) {
+      addLog(`👑 你当前处于「${obsessionStage.name}」: ${obsessionStage.description}`)
+    }
+  } else {
+    addLog(`游戏开始！你现在是${countryName}的统治者。`)
+  }
 }
 
 // 开始游戏（支持动态传入剧本数据）
 export function startGame(scenarioData) {
-  viewState.selectedScenario = scenarioData.scenario_id || scenarioData.id
-  gameState.scenario = scenarioData
+  const normalizedScenario = normalizeScenarioData(scenarioData)
+  viewState.selectedScenario = normalizedScenario.scenario_id || normalizedScenario.id
+  gameState.scenario = normalizedScenario
   resetGame()
   viewState.currentView = 'playing'
 }
@@ -302,6 +1337,25 @@ export function goHome() {
 
 // 显示游戏结束画面
 export function showGameOver(reason) {
+  // Phase 44: 区分英雄模式和国家模式
+  const isHeroMode = gameState.scenario?.mode === 'hero'
+
+  if (isHeroMode) {
+    // 英雄模式：生成墓志铭信息
+    gameState.gameOverInfo = {
+      reason: reason,
+      year: gameState.year,
+      month: gameState.month,
+      mode: 'hero',
+      survivedMonths: (gameState.year - gameState.scenario.start_year) * 12 + (gameState.month - gameState.scenario.start_month),
+      obsession: Math.round(getObsessionProgress()),
+      isWin: false
+    }
+    viewState.currentView = 'gameover'
+    return
+  }
+
+  // 国家模式原有逻辑
   // 海牙法庭判定
   let finalReason = reason
   let endingType = 'normal'
@@ -325,7 +1379,8 @@ export function showGameOver(reason) {
     survivedMonths: (gameState.year - gameState.scenario.start_year) * 12 + (gameState.month - gameState.scenario.start_month),
     endingType: endingType,
     hagueWanted: gameState.hagueWanted,
-    abstractness: gameState.abstractness
+    abstractness: gameState.abstractness,
+    mode: 'country'
   }
   viewState.currentView = 'gameover'
 }
@@ -340,6 +1395,76 @@ export function nextTurn(months = 1) {
 
 // 单月处理（内部函数）
 function processSingleMonth() {
+  const isHeroMode = gameState.scenario?.mode === 'hero'
+
+  // Phase 44: 英雄模式与国家模式分别处理月度结算
+  if (isHeroMode) {
+    processHeroMonth()
+  } else {
+    processCountryMonth()
+  }
+
+  // 减少倍率剩余月数
+  if (gameState.treasuryMultiplierMonths > 0) {
+    gameState.treasuryMultiplierMonths--
+    if (gameState.treasuryMultiplierMonths === 0) {
+      gameState.treasuryMultiplier = 1
+      addLog('✅ 石油危机影响结束，国库收入恢复正常。')
+    }
+  }
+
+  // 减少技能冷却
+  Object.keys(gameState.skillCooldowns).forEach(skillId => {
+    if (gameState.skillCooldowns[skillId] > 0) {
+      gameState.skillCooldowns[skillId]--
+    }
+  })
+
+  // Phase 38: 应用衰老效果
+  applyAgingEffects()
+
+  // Phase 33: 减少行囊物品冷却
+  reduceInventoryCooldowns()
+
+  // 处理生效中的政策（国家模式）或随从效果（英雄模式）
+  processActivePolicies()
+
+  // 国家特质放在政策之后结算，和时间跳跃保持一致
+  if (!isHeroMode) {
+    applyCountryTraitMonthlyEffects()
+    processCabinetMonthly()
+    replenishMinistersPool()
+  }
+
+  // Phase 33: 处理行囊被动效果
+  processInventoryPassiveEffects()
+
+  // 漏洞 #3 修复：处理延迟触发的事件队列
+  processPendingEvents()
+
+  // 处理危机倒计时
+  if (processUltimatumsFunc) {
+    processUltimatumsFunc()
+  }
+
+  // 推进时间
+  gameState.month++
+  if (gameState.month > 12) {
+    gameState.month = 1
+    gameState.year++
+  }
+
+  // 检查日报新闻
+  if (checkDailyNewsFunc) {
+    checkDailyNewsFunc()
+  }
+
+  // 每回合开始前恢复行动力
+  gameState.ap = 2
+}
+
+// Phase 44: 国家模式月度结算
+function processCountryMonth() {
   gameState.treasury -= 50
 
   const president = getCurrentPresident()
@@ -381,66 +1506,42 @@ function processSingleMonth() {
     }
   }
 
-  // 减少倍率剩余月数
-  if (gameState.treasuryMultiplierMonths > 0) {
-    gameState.treasuryMultiplierMonths--
-    if (gameState.treasuryMultiplierMonths === 0) {
-      gameState.treasuryMultiplier = 1
-      addLog('✅ 石油危机影响结束，国库收入恢复正常。')
-    }
+}
+
+// Phase 44: 英雄模式月度结算
+function processHeroMonth() {
+  // 英雄模式：每月基础消耗较低，根据状态恢复体力
+  const conditions = gameState.conditions || []
+
+  // 基础体力恢复：40点
+  let staminaRecovery = 40
+
+  // 根据状态调整恢复量
+  if (conditions.includes('生病')) {
+    staminaRecovery = 10
+  } else if (conditions.includes('负伤')) {
+    staminaRecovery = 20
+  } else if (conditions.includes('极度亢奋')) {
+    staminaRecovery = 60
   }
 
-  // 减少技能冷却
-  Object.keys(gameState.skillCooldowns).forEach(skillId => {
-    if (gameState.skillCooldowns[skillId] > 0) {
-      gameState.skillCooldowns[skillId]--
+  // 恢复体力
+  gameState.stamina = Math.min(100, (gameState.stamina || 0) + staminaRecovery)
+
+  const obsessionStage = getCurrentObsessionStage()
+  if (obsessionStage?.monthly_effects) {
+    updateStats(obsessionStage.monthly_effects)
+  }
+
+  gameState.companions.forEach(companion => {
+    if (companion.monthly_effects) {
+      updateStats(companion.monthly_effects)
     }
   })
 
-  // 处理生效中的政策
-  processActivePolicies()
-
-  // 漏洞 #3 修复：处理延迟触发的事件队列
-  processPendingEvents()
-
-  // 处理危机倒计时
-  if (processUltimatumsFunc) {
-    processUltimatumsFunc()
-  }
-
-  // 内阁月度结算
-  processCabinetMonthly()
-
-  // 漏洞 #2 修复：先推进月份，然后基于新月份的状态检查paralysis
-  gameState.month++
-  if (gameState.month > 12) {
-    gameState.month = 1
-    gameState.year++
-  }
-
-  addLog(`--- ${gameState.year}年${gameState.month}月 ---`)
-
-  // Phase 23: 检查国家瘫痪状态（在月份推进后检查，确保AP设置正确）
-  const paralysis = checkStateParalysis()
-  if (paralysis.paralyzed) {
-    // 惩罚效果：国库额外流失100（被抢劫）
-    gameState.treasury -= 100
-    addLog(`💀 ${paralysis.message}`)
-    addLog('🏛️ 总统躲在地堡里瑟瑟发抖...')
-    addLog('💰 国库被洗劫 -100（暴民/乱军）')
-  }
-
-  // Phase 23: 如果处于瘫痪状态，AP强制归0，否则正常恢复为2
-  if (paralysis.paralyzed) {
-    gameState.ap = 0
-    addLog('⚠️ 国家瘫痪，本月无法行动（AP = 0）')
-  } else {
-    gameState.ap = 2
-  }
-
-  // 检查通辽日报新闻
-  if (checkDailyNewsFunc) {
-    checkDailyNewsFunc(gameState.year, gameState.month)
+  // 月度日志（可选）
+  if (conditions.includes('生病')) {
+    addLog('🤒 你生病了，体力恢复缓慢...')
   }
 }
 
@@ -513,11 +1614,14 @@ export function timeJump(targetYear, targetMonth, transitionText) {
     // 政策效果
     processActivePolicies()
 
-    // 漏洞 #3 修复：处理延迟事件（时间跳跃期间也处理）
-    processPendingEvents()
+    // 国家特质在政策之后结算，和正常回合保持一致
+    applyCountryTraitMonthlyEffects({ quiet: true })
 
     // 内阁结算
     processCabinetMonthly()
+
+    // 漏洞 #3 修复：处理延迟事件（时间跳跃期间也处理）
+    processPendingEvents()
 
     // 危机倒计时（不触发失败惩罚，简化处理）
     if (processUltimatumsFunc) {
@@ -541,11 +1645,238 @@ export function timeJump(targetYear, targetMonth, transitionText) {
   return true
 }
 
+const COUNTRY_TRAIT_DEFS = {
+  '鸟粪暴发户': {
+    monthlyEffects: { treasury: 80, abstractness: 3, eliteSupport: 1 },
+    actionBonuses: { treasury: 40, aid: 5 },
+    summary: '磷酸盐继续吐钱，但国家越来越像一场大型挥霍。'
+  },
+  '被骗提款机': {
+    monthlyEffects: { treasury: 30, civilianAnger: 3, eliteSupport: -1 },
+    actionBonuses: { aid: 80, usChange: 2 },
+    summary: '外部援助源源不断，但总会有一层中间人抽成。'
+  },
+  '支票外交': {
+    monthlyEffects: { treasury: 15, usRelation: -2, suRelation: -1 },
+    actionBonuses: { aid: 40 },
+    summary: '外交靠开票据续命，关系好坏都和钱有关。'
+  },
+  '雇佣兵天堂': {
+    monthlyEffects: { militaryLoyalty: 3, treasury: -25, civilianAnger: 2 },
+    actionBonuses: { military: 8 },
+    summary: '军队愿意听话，但前提是工资不能拖。'
+  },
+  '法兰西后院': {
+    monthlyEffects: { eliteSupport: 4, civilianAnger: 3 },
+    actionBonuses: { aid: 35 },
+    summary: '外部宗主的影子一直在场。'
+  },
+  '初中生治国': {
+    monthlyEffects: { civilianAnger: 6, militaryLoyalty: -3, abstractness: 2 },
+    summary: '决策速度有了，决策质量没有。'
+  },
+  '政变如喝水': {
+    monthlyEffects: { militaryLoyalty: -5, civilianAnger: 4, eliteSupport: -2 },
+    actionBonuses: { military: 8 },
+    summary: '军方换人像换天气，稳定本身就是奢侈品。'
+  },
+  '香草群岛': {
+    monthlyEffects: { treasury: 35, eliteSupport: 3 },
+    summary: '旅游和香草出口能撑住账面。'
+  },
+  '宇宙强国': {
+    monthlyEffects: { abstractness: 5, eliteSupport: 2, treasury: 10 },
+    summary: '口号规模很大，现实承载力很小。'
+  },
+  '八百城管平天下': {
+    monthlyEffects: { militaryLoyalty: 5, civilianAnger: -4 },
+    summary: '秩序靠高压维持，街面暂时安静。'
+  },
+  '神医治百病': {
+    monthlyEffects: { civilianAnger: -5, abstractness: 3, eliteSupport: 1 },
+    summary: '舆情和病痛都靠神医压一压。'
+  },
+  '虚空输出': {
+    monthlyEffects: { abstractness: 7, treasury: -20, usRelation: -1 },
+    summary: '输出全靠嘴，账单全靠别国买单。'
+  },
+  '五常公敌': {
+    monthlyEffects: { usRelation: -6, treasury: -30, suRelation: -3 },
+    actionBonuses: { aid: -50 },
+    summary: '制裁和冷脸是常态，外交空间很窄。'
+  },
+  '狂野大帐篷': {
+    monthlyEffects: { eliteSupport: 2, militaryLoyalty: -1, abstractness: 5 },
+    summary: '帐篷越大，派系越多。'
+  },
+  '赛博避风港': {
+    monthlyEffects: { treasury: 50, usRelation: -3, abstractness: 2 },
+    summary: '灰色中转和网络生意都能赚钱。'
+  },
+  '全员恶人': {
+    monthlyEffects: { civilianAnger: 5, militaryLoyalty: 2, eliteSupport: -2 },
+    actionBonuses: { military: 10 },
+    summary: '所有人都能抢一口，所有人也都能翻脸。'
+  },
+  '欧洲明灯': {
+    monthlyEffects: { abstractness: 7, usRelation: -2, suRelation: -2 },
+    summary: '封闭自洽，外部关系自然会越来越差。'
+  },
+  '碉堡狂魔': {
+    monthlyEffects: { treasury: -50, militaryLoyalty: 3, abstractness: 2 },
+    summary: '碉堡能撑住边界，但也在吃财政。'
+  },
+  '退群达人': {
+    monthlyEffects: { usRelation: -5, suRelation: -5, abstractness: 3 },
+    summary: '主动退群之后，别人也懒得拉你入群。'
+  },
+  '全民无神论': {
+    monthlyEffects: { eliteSupport: -2, civilianAnger: -1, abstractness: 4 },
+    summary: '意识形态极简，社会动员也跟着极简。'
+  },
+  '庞氏骗局': {
+    monthlyEffects: { treasury: 70, civilianAnger: 4, abstractness: 6 },
+    summary: '资金链还能转，但离崩盘也更近。'
+  },
+  '美裔特权': {
+    monthlyEffects: { usRelation: 4, eliteSupport: 2 },
+    actionBonuses: { aid: 35 },
+    summary: '美国关系还能加一点缓冲。'
+  },
+  '凡士通橡胶农场': {
+    monthlyEffects: { treasury: 60, usRelation: 2 },
+    actionBonuses: { aid: 25 },
+    summary: '橡胶链条还在输血。'
+  },
+  '血钻天堂': {
+    monthlyEffects: { treasury: 80, civilianAnger: 6, abstractness: 6 },
+    summary: '黑金很香，代价也很硬。'
+  },
+  '石油土豪': {
+    monthlyEffects: { treasury: 100, eliteSupport: 2 },
+    summary: '石油收入仍是国家的生命线。'
+  },
+  '泛阿拉伯狂热': {
+    monthlyEffects: { usRelation: -3, abstractness: 4, eliteSupport: -1 },
+    summary: '外部冲突会不断放大。'
+  },
+  '国际搅屎棍': {
+    monthlyEffects: { usRelation: -4, suRelation: -3, abstractness: 3 },
+    summary: '四处惹事，关系自然越来越差。'
+  }
+}
+
+function adjustCountryStat(key, delta) {
+  if (!delta || !gameState || typeof gameState[key] !== 'number') return
+
+  gameState[key] += delta
+
+  if (['militaryLoyalty', 'eliteSupport', 'civilianAnger', 'usRelation', 'suRelation'].includes(key)) {
+    gameState[key] = Math.max(0, Math.min(100, gameState[key]))
+  }
+}
+
+function getCountryTags() {
+  return gameState.scenario?.tags || []
+}
+
+function getCountryActionBonus(action) {
+  const bonus = {
+    treasury: 0,
+    military: 0,
+    aid: 0,
+    usChange: 0,
+    suChange: 0
+  }
+
+  getCountryTags().forEach(tag => {
+    const trait = COUNTRY_TRAIT_DEFS[tag]
+    if (!trait?.actionBonuses) return
+
+    if (trait.actionBonuses.treasury) bonus.treasury += trait.actionBonuses.treasury
+    if (trait.actionBonuses.military) bonus.military += trait.actionBonuses.military
+    if (trait.actionBonuses.aid) bonus.aid += trait.actionBonuses.aid
+    if (trait.actionBonuses.usChange) bonus.usChange += trait.actionBonuses.usChange
+    if (trait.actionBonuses.suChange) bonus.suChange += trait.actionBonuses.suChange
+  })
+
+  return bonus[action] || 0
+}
+
+function applyCountryTraitMonthlyEffects({ quiet = false } = {}) {
+  if (gameState.scenario?.mode === 'hero') return
+
+  const tags = getCountryTags()
+  const notes = []
+
+  tags.forEach(tag => {
+    const trait = COUNTRY_TRAIT_DEFS[tag]
+    if (!trait) return
+
+    if (trait.monthlyEffects) {
+      Object.entries(trait.monthlyEffects).forEach(([key, value]) => adjustCountryStat(key, value))
+    }
+
+    if (trait.summary) {
+      notes.push(trait.summary)
+    }
+  })
+
+  if (!quiet && notes.length > 0) {
+    const preview = [...new Set(notes)].slice(0, 2).join('；')
+    addLog(`🗺️ 国家特质：${preview}${notes.length > 2 ? '…' : ''}`)
+  }
+}
+
+function mergePolicyEffects(target, effects, multiplier = 1) {
+  if (!effects) return
+
+  Object.entries(effects).forEach(([key, value]) => {
+    if (typeof value !== 'number') return
+    const scaledValue = Math.round(value * multiplier)
+    if (scaledValue === 0) return
+    target[key] = (target[key] || 0) + scaledValue
+  })
+}
+
+function getCabinetPositionName(position) {
+  const names = {
+    defense: '国防部长',
+    economy: '经济部长',
+    foreign: '外交部长'
+  }
+  return names[position] || position
+}
+
+function buildPolicyMonthlyEffects(policy) {
+  const combinedEffects = {}
+  const synergyNotes = []
+
+  mergePolicyEffects(combinedEffects, policy.monthly_effects)
+
+  Object.entries(policy.minister_synergy || {}).forEach(([position, config]) => {
+    const minister = gameState.cabinet[position]
+    if (!minister || !config) return
+    if (config.min_ability && minister.ability < config.min_ability) return
+    if (config.min_loyalty && minister.loyalty < config.min_loyalty) return
+
+    mergePolicyEffects(combinedEffects, config.base_effects)
+    mergePolicyEffects(combinedEffects, config.effects_per_ability, minister.ability)
+    mergePolicyEffects(combinedEffects, config.effects_per_loyalty, minister.loyalty)
+
+    if (config.note) {
+      synergyNotes.push(`${getCabinetPositionName(position)}${minister.name}${config.note}`)
+    }
+  })
+
+  return { combinedEffects, synergyNotes }
+}
+
 // 收税
 export function collectTaxes() {
   if (gameState.ap < 1) return false
   gameState.ap--
-  gameState.treasury += 200
+  gameState.treasury += 200 + getCountryActionBonus('treasury')
   gameState.civilianAnger = Math.min(100, gameState.civilianAnger + 15)
   gameState.eliteSupport = Math.max(0, gameState.eliteSupport - 5)
   addLog('你下令横征暴敛，国库充盈了，但百姓苦不堪言。')
@@ -557,7 +1888,7 @@ export function rewardMilitary() {
   if (gameState.ap < 1) return false
   gameState.ap--
   gameState.treasury -= 150
-  gameState.militaryLoyalty = Math.min(100, gameState.militaryLoyalty + 20)
+  gameState.militaryLoyalty = Math.min(100, gameState.militaryLoyalty + 20 + getCountryActionBonus('military'))
   addLog('你给军队发放了双倍津贴，士兵们高呼总统万岁。')
   return true
 }
@@ -578,6 +1909,9 @@ export function begForAid() {
   let baseAmount = 100
   let usChange = 10
   let suChange = -10
+  baseAmount += getCountryActionBonus('aid')
+  usChange += getCountryActionBonus('usChange')
+  suChange += getCountryActionBonus('suChange')
 
   // 外交部长加成
   if (foreign) {
@@ -617,58 +1951,68 @@ export function begForAid() {
 
 // ==================== 内阁系统 ====================
 
-// 部长姓名库
-const ministerNames = [
-  '阿明', '博卡萨', '马西埃', '卡扎菲', '蒙博托',
-  '杜瓦利埃', '特鲁希略', '诺列加', '伊迪', '萨文比',
-  '泰勒', '科布拉', '巴雷', '西亚德', '恩克鲁玛',
-  '桑卡拉', '卢蒙巴', '恩德培', '穆加贝', '比亚'
-]
+function getMinisterTemplates() {
+  return gameState.ministerTemplates || []
+}
 
-// 生成随机部长
-function generateMinister() {
-  const name = ministerNames[Math.floor(Math.random() * ministerNames.length)]
-  // 能力、忠诚、抽象度都在 1-10 之间
-  const ability = Math.floor(Math.random() * 10) + 1
-  const loyalty = Math.floor(Math.random() * 10) + 1
-  const abstractness = Math.floor(Math.random() * 10) + 1
+function getUsedMinisterNames() {
+  const used = new Set()
+  ;(gameState.ministersPool || []).forEach(minister => used.add(minister.name))
+  Object.values(gameState.cabinet || {}).forEach(minister => {
+    if (minister?.name) used.add(minister.name)
+  })
+  return used
+}
 
-  return {
-    id: Date.now() + Math.random(),
-    name,
-    ability,
-    loyalty,
-    abstractness,
-    // 计算综合评分
-    get overall() {
-      return Math.round((ability + loyalty) / 2)
-    },
-    // 描述
-    get description() {
-      if (ability >= 8 && loyalty >= 8) return '国之栋梁'
-      if (ability >= 8 && loyalty <= 3) return '硬核狠人'
-      if (ability <= 3 && loyalty >= 8) return '忠诚废物'
-      if (ability <= 3 && loyalty <= 3) return '又菜又反'
-      if (abstractness >= 8) return '极度抽象'
-      return '中庸之辈'
-    }
+function generateMinisterFromTemplates() {
+  const templates = getMinisterTemplates()
+  if (templates.length === 0 || !gameState.scenario) return null
+
+  const sequence = gameState.ministerGenerationCount || 0
+  const template = templates[sequence % templates.length]
+  const minister = createMinisterFromTemplate(template, gameState.scenario, sequence, getUsedMinisterNames())
+  gameState.ministerGenerationCount = sequence + 1
+  return minister
+}
+
+function trimMinistersPoolToTarget() {
+  const target = gameState.ministerPoolTarget || 5
+  if ((gameState.ministersPool || []).length <= target) return
+  gameState.ministersPool = gameState.ministersPool.slice(0, target)
+}
+
+function replenishMinistersPool(log = true) {
+  const target = gameState.ministerPoolTarget || 5
+  let added = 0
+
+  while ((gameState.ministersPool || []).length < target) {
+    const minister = generateMinisterFromTemplates()
+    if (!minister) break
+    gameState.ministersPool.push(minister)
+    added++
   }
+
+  if (log && added > 0) {
+    addLog(`🧾 本月有 ${added} 名新人物进入人才池。`)
+  }
+
+  return added
 }
 
 // 初始化人才池
 export function initMinistersPool() {
-  const pool = gameState.scenario.ministers_pool || []
-  // 复制一份可用人才
-  gameState.ministersPool = [...pool]
+  const templates = gameState.scenario?.ministers_pool || []
+  gameState.ministerTemplates = [...templates]
+  gameState.ministerPoolTarget = getMinisterPoolTarget(templates)
+  gameState.ministerGenerationCount = 0
+  gameState.ministersPool = []
+  replenishMinistersPool(false)
 }
 
 // 刷新人才池（从名臣池中随机补充）
 export function refreshMinistersPool() {
-  const pool = gameState.scenario.ministers_pool || []
-  // 随机选择3-5个可用人才
-  const available = pool.filter(m => !isMinisterAppointed(m.id))
-  const count = Math.min(available.length, 5)
-  gameState.ministersPool = available.sort(() => Math.random() - 0.5).slice(0, count)
+  gameState.ministersPool = []
+  replenishMinistersPool(false)
   addLog('新的人才进入了你的视野...')
 }
 
@@ -707,6 +2051,7 @@ export function appointMinister(position, minister) {
   }
 
   addLog(`你任命了 ${minister.name} 担任${positionNames[position]}（能力:${minister.ability} 忠诚:${minister.loyalty}）`)
+  trimMinistersPoolToTarget()
   return true
 }
 
@@ -727,6 +2072,7 @@ export function dismissMinister(position) {
   const minister = gameState.cabinet[position]
   gameState.cabinet[position] = null
   gameState.ministersPool.push(minister)
+  trimMinistersPoolToTarget()
 
   const positionNames = {
     defense: '国防部长',
@@ -744,6 +2090,9 @@ export function processCabinetMonthly() {
 
   // 国防部长结算
   if (defense) {
+    if (defense.monthly_effects) {
+      updateStats(defense.monthly_effects)
+    }
     // 能力影响军队忠诚：每月变动 = (ability - 5)
     const loyaltyChange = defense.ability - 5
     if (loyaltyChange !== 0) {
@@ -779,6 +2128,9 @@ export function processCabinetMonthly() {
 
   // 经济部长结算
   if (economy) {
+    if (economy.monthly_effects) {
+      updateStats(economy.monthly_effects)
+    }
     // 能力影响国库：每月自动增加 = ability * 20
     let income = economy.ability * 20
 
@@ -811,6 +2163,9 @@ export function processCabinetMonthly() {
 
   // 外交部长结算（影响化缘成功率，在 begForAid 中处理）
   if (foreign) {
+    if (foreign.monthly_effects) {
+      updateStats(foreign.monthly_effects)
+    }
     if (foreign.loyalty < 3) {
       addLog(`⚠️ 外交部长 ${foreign.name} 似乎在与外国势力暗中勾结...`)
     }
@@ -841,19 +2196,13 @@ export function processActivePolicies() {
     const policy = allPolicies.find(p => p.id === policyId)
     if (!policy) return
 
-    // 应用月度效果（支持 monthly_effects 复数形式 - Phase 21）
-    const monthlyEffects = policy.monthly_effects || policy.monthly_effect
-    if (monthlyEffects) {
-      Object.entries(monthlyEffects).forEach(([key, value]) => {
-        if (gameState[key] !== undefined) {
-          gameState[key] += value
-          // 限制范围
-          if (['militaryLoyalty', 'eliteSupport', 'civilianAnger', 'usRelation', 'suRelation'].includes(key)) {
-            gameState[key] = Math.max(0, Math.min(100, gameState[key]))
-          }
-        }
-      })
-      addLog(`📜 政策【${policy.name}】生效: ${formatPolicyEffect(monthlyEffects)}`)
+    const { combinedEffects, synergyNotes } = buildPolicyMonthlyEffects(policy)
+    if (Object.keys(combinedEffects).length > 0) {
+      updateStats(combinedEffects)
+      const synergySuffix = synergyNotes.length > 0
+        ? `；${synergyNotes[0]}${synergyNotes.length > 1 ? '等联动生效' : ''}`
+        : ''
+      addLog(`📜 政策【${policy.name}】生效: ${formatPolicyEffect(combinedEffects)}${synergySuffix}`)
     }
 
     // 处理特殊效果（Phase 21：全面倒向凡士通的美关系下限）
@@ -867,21 +2216,14 @@ export function processActivePolicies() {
   })
 }
 
-// 格式化政策效果显示
+// 格式化政策效果显示（Phase 30：支持动态属性名称）
 function formatPolicyEffect(effects) {
   const effectTexts = []
   Object.entries(effects).forEach(([key, value]) => {
     const sign = value > 0 ? '+' : ''
-    const nameMap = {
-      treasury: '国库',
-      civilianAnger: '怨气',
-      militaryLoyalty: '军队忠诚',
-      eliteSupport: '权贵支持',
-      usRelation: '美关系',
-      suRelation: '苏关系',
-      abstractness: '抽象度'
-    }
-    effectTexts.push(`${nameMap[key] || key}${sign}${value}`)
+    // Phase 30: 使用动态属性名称
+    const name = getStatDisplayName(key)
+    effectTexts.push(`${name}${sign}${value}`)
   })
   return effectTexts.join(', ')
 }
@@ -910,6 +2252,10 @@ function processPendingEvents() {
 
   // 触发事件
   triggeredEvents.forEach(pending => {
+    if (pending.activateFlag) {
+      setFlag(pending.activateFlag, true)
+    }
+
     // 查找事件定义
     const event = gameState.scenario.random_events?.find(e => e.id === pending.eventId)
     if (event) {
@@ -984,7 +2330,8 @@ export function enactPolicy(policyId) {
         eventId: policy.triggers.event,
         triggerMonth: targetMonth,
         triggerYear: targetYear,
-        source: policy.name
+        source: policy.name,
+        activateFlag: policy.triggers.activate_flag || null
       })
     } else {
       addLog(`⚠️ 【${policy.name}】触发了连锁事件！`)
@@ -1085,6 +2432,17 @@ export function usePresidentSkill(skillId) {
     return { success: false, message: '技能不存在' }
   }
 
+  // Phase 37: 检查技能是否已解锁
+  if (!isSkillUnlocked(skillId) && !checkSkillUnlockCondition(skill)) {
+    addLog(`【${skill.name}】尚未觉醒！${skill.lock_desc || '需要满足特定条件才能解锁。'}`)
+    return { success: false, message: '技能尚未觉醒' }
+  }
+
+  if (skill.require && !checkSkillCondition(skill.require)) {
+    addLog(`【${skill.name}】当前条件不满足，无法使用！`)
+    return { success: false, message: '技能条件不满足' }
+  }
+
   // 检查冷却
   if (isSkillOnCooldown(skillId)) {
     const remaining = getSkillCooldown(skillId)
@@ -1092,27 +2450,34 @@ export function usePresidentSkill(skillId) {
     return { success: false, message: `技能冷却中，还剩 ${remaining} 回合` }
   }
 
-  // 检查AP
-  if (gameState.ap < skill.cost_ap) {
-    addLog(`行动力不足！需要 ${skill.cost_ap} AP，当前只有 ${gameState.ap} AP。`)
-    return { success: false, message: '行动力不足' }
-  }
-
-  // 检查条件
-  if (skill.require) {
-    const conditionMet = checkSkillCondition(skill.require)
-    if (!conditionMet) {
-      addLog(`条件不满足！${skill.require}`)
-      return { success: false, message: `条件不满足: ${skill.require}` }
+  // Phase 42: 在狠人模式下，消耗体力而非AP
+  const mode = getGameMode()
+  if (mode === 'hero') {
+    const staminaCost = getHeroSkillStaminaCost(skill)
+    if (gameState.stamina < staminaCost) {
+      addLog(`体力不足！需要 ${staminaCost} 点体力，当前只有 ${gameState.stamina} 点。`)
+      return { success: false, message: '体力不足' }
     }
+    // 消耗体力
+    gameState.stamina -= staminaCost
+    addLog(`💪 消耗 ${staminaCost} 点体力 (剩余: ${gameState.stamina})`)
+  } else {
+    // 国家模式：使用传统AP
+    if (gameState.ap < skill.cost_ap) {
+      addLog(`行动力不足！需要 ${skill.cost_ap} AP，当前只有 ${gameState.ap} AP。`)
+      return { success: false, message: '行动力不足' }
+    }
+    gameState.ap -= skill.cost_ap
   }
-
-  // 消耗AP
-  gameState.ap -= skill.cost_ap
 
   // 应用效果
   if (skill.effects) {
     updateStats(skill.effects)
+  }
+
+  // Phase 35: 处理执念进度增加（独立于 effects 的 obsession 处理）
+  if (skill.obsession_gain && gameState.obsession) {
+    applyObsessionDelta(skill.obsession_gain)
   }
 
   // 设置冷却
@@ -1276,3 +2641,327 @@ export function executeEscape() {
   }
 }
 
+// ==================== Phase 33: 行囊与随从系统 (Hero Mode) ====================
+
+function resolveCompanionTemplate(companionRef) {
+  if (!companionRef) return null
+  if (typeof companionRef === 'object' && companionRef.id) return companionRef
+
+  const companionId = typeof companionRef === 'string' ? companionRef : companionRef?.id
+  const scenarioCompanion = gameState.scenario?.companions?.find(companion => companion.id === companionId)
+  if (scenarioCompanion) return scenarioCompanion
+
+  const poolCompanion = gameState.scenario?.ministers_pool?.find(companion => companion.id === companionId)
+  return poolCompanion || null
+}
+
+export function hasCompanion(companionId) {
+  return gameState.companions.some(companion => companion.id === companionId)
+}
+
+export function addCompanion(companionRef) {
+  const companion = resolveCompanionTemplate(companionRef)
+  if (!companion?.id) {
+    return { success: false, message: '无效的羁绊对象' }
+  }
+
+  if (hasCompanion(companion.id)) {
+    return { success: false, message: '羁绊已存在' }
+  }
+
+  const companionData = {
+    ...cloneStructuredData(companion),
+    joinedAt: {
+      year: gameState.year,
+      month: gameState.month
+    }
+  }
+
+  gameState.companions.push(companionData)
+  addLog(`👥 【结识羁绊】${companionData.name}：${companionData.desc || '此人决定与你同行。'}`)
+  return { success: true, companion: companionData }
+}
+
+export function removeCompanion(companionRef) {
+  const companionId = typeof companionRef === 'string' ? companionRef : companionRef?.id
+  const index = gameState.companions.findIndex(companion => companion.id === companionId)
+  if (index === -1) {
+    return { success: false, message: '羁绊不存在' }
+  }
+
+  const [removed] = gameState.companions.splice(index, 1)
+  addLog(`💔 【羁绊断裂】${removed.name} 离开了你。`)
+  return { success: true, companion: removed }
+}
+
+/**
+ * 添加物品到行囊
+ * @param {Object} item - 物品数据 { id, name, icon, type, passive?, desc }
+ */
+export function addItemToInventory(item) {
+  if (!item || !item.id) {
+    console.error('Invalid item:', item)
+    return { success: false, message: '无效的物品' }
+  }
+
+  // 检查是否已存在相同物品
+  const existingIndex = gameState.inventory.findIndex(i => i.id === item.id)
+  if (existingIndex !== -1) {
+    addLog(`🎒 【行囊】你获得了另一个 ${item.name}！`)
+    return { success: false, message: '物品已存在' }
+  }
+
+  // 添加到行囊
+  const inventoryItem = {
+    ...item,
+    acquiredAt: {
+      year: gameState.year,
+      month: gameState.month
+    }
+  }
+  gameState.inventory.push(inventoryItem)
+
+  addLog(`🎒 【获得物品】${item.icon} ${item.name}：${item.desc}`)
+
+  return { success: true, item: inventoryItem }
+}
+
+/**
+ * 从行囊中移除物品
+ * @param {string} itemId - 物品ID
+ */
+export function removeItemFromInventory(itemId) {
+  const index = gameState.inventory.findIndex(i => i.id === itemId)
+  if (index === -1) {
+    return { success: false, message: '物品不在行囊中' }
+  }
+
+  const item = gameState.inventory[index]
+  gameState.inventory.splice(index, 1)
+
+  addLog(`🗑️ 【失去物品】你失去了 ${item.icon} ${item.name}`)
+  return { success: true, item }
+}
+
+/**
+ * 获取行囊中所有物品
+ * @returns {Array}
+ */
+export function getInventory() {
+  return gameState.inventory || []
+}
+
+/**
+ * 处理行囊物品的被动效果（每月结算）
+ * Phase 33: 像政策一样每月自动生效
+ */
+export function processInventoryPassiveEffects() {
+  if (!gameState.inventory || gameState.inventory.length === 0) return
+
+  const mode = getGameMode()
+  if (mode !== 'hero') return // 只有英雄模式使用行囊系统
+
+  gameState.inventory.forEach(item => {
+    if (!item.passive) return
+
+    // 应用被动效果
+    Object.entries(item.passive).forEach(([key, value]) => {
+      if (gameState[key] !== undefined && typeof gameState[key] === 'number') {
+        const oldValue = gameState[key]
+        gameState[key] += value
+
+        // 限制范围
+        if (['militaryLoyalty', 'eliteSupport', 'civilianAnger', 'usRelation', 'suRelation'].includes(key)) {
+          gameState[key] = Math.max(0, Math.min(100, gameState[key]))
+        }
+
+        // 只有变化较大时才显示日志
+        if (Math.abs(value) >= 2) {
+          const statName = getStatDisplayName(key)
+          const sign = value > 0 ? '+' : ''
+          addLog(`🎒 【${item.name}】效果：${statName}${sign}${value}`)
+        }
+      }
+    })
+  })
+}
+
+/**
+ * 使用行囊中的物品（主动效果）
+ * @param {string} itemId - 物品ID
+ */
+export function useInventoryItem(itemId) {
+  const item = gameState.inventory.find(i => i.id === itemId)
+  if (!item) {
+    return { success: false, message: '物品不存在' }
+  }
+
+  // 检查是否有主动使用效果
+  if (!item.active_effect) {
+    return { success: false, message: '该物品没有主动使用效果' }
+  }
+
+  // 检查冷却
+  if (item.cooldown_remaining && item.cooldown_remaining > 0) {
+    return { success: false, message: `物品冷却中，还剩 ${item.cooldown_remaining} 回合` }
+  }
+
+  // 应用主动效果
+  if (item.active_effect.effects) {
+    updateStats(item.active_effect.effects)
+  }
+
+  // 设置冷却
+  if (item.active_effect.cooldown) {
+    item.cooldown_remaining = item.active_effect.cooldown
+  }
+
+  addLog(`🎒 【使用物品】${item.icon} ${item.name}：${item.active_effect.log || '物品效果已生效'}`)
+
+  // 如果是消耗品，使用后移除
+  if (item.consumable) {
+    removeItemFromInventory(itemId)
+  }
+
+  return { success: true, item }
+}
+
+/**
+ * 减少行囊物品的冷却时间（每回合调用）
+ */
+export function reduceInventoryCooldowns() {
+  if (!gameState.inventory) return
+
+  gameState.inventory.forEach(item => {
+    if (item.cooldown_remaining && item.cooldown_remaining > 0) {
+      item.cooldown_remaining--
+    }
+  })
+}
+
+// ==================== Phase 34: 死神轮盘与危机系统 ====================
+
+/**
+ * 执行轮盘判定（生死一瞬间）
+ * @param {Object} rouletteConfig - { death_chance, survive_log, death_log, effects? }
+ * @returns {Object} { survived: boolean, log: string }
+ */
+export function executeRoulette(rouletteConfig) {
+  const { death_chance, survive_log, death_log, effects = {} } = rouletteConfig
+
+  // 随机数判定
+  const roll = Math.random()
+  const survived = roll > death_chance
+
+  if (survived) {
+    // 存活
+    addLog(`🎲 【生死轮盘】你活下来了！（掷出 ${(roll * 100).toFixed(1)}%，需要 >${(death_chance * 100).toFixed(1)}%）`)
+    if (survive_log) {
+      addLog(`✅ ${survive_log}`)
+    }
+    // 应用存活效果
+    if (effects.survive) {
+      updateStats(effects.survive)
+    }
+    return { survived: true, log: survive_log }
+  } else {
+    // 死亡
+    addLog(`🎲 【生死轮盘】命运之轮停在了死亡！（掷出 ${(roll * 100).toFixed(1)}%）`)
+    if (death_log) {
+      addLog(`💀 ${death_log}`)
+    }
+    return { survived: false, log: death_log }
+  }
+}
+
+/**
+ * 检查是否拥有指定物品
+ * @param {string} itemId - 物品ID
+ * @returns {boolean}
+ */
+export function hasInventoryItem(itemId) {
+  return gameState.inventory.some(item => item.id === itemId)
+}
+
+/**
+ * 获取危险等级颜色
+ * @returns {string} CSS颜色类
+ */
+export function getDangerLevelColor() {
+  const danger = gameState.dangerLevel || 0
+  if (danger >= 80) return 'text-red-600'
+  if (danger >= 60) return 'text-orange-500'
+  if (danger >= 40) return 'text-yellow-500'
+  return 'text-green-500'
+}
+
+/**
+ * 检查危险等级警告状态
+ * @returns {boolean}
+ */
+export function isDangerWarning() {
+  return (gameState.dangerLevel || 0) >= 80
+}
+
+/**
+ * 处理危机事件选择
+ * @param {Object} choice - 玩家选择
+ * @returns {Object} 处理结果
+ */
+export function processCrisisChoice(choice) {
+  if (!choice) return { success: false }
+
+  // Phase 34: 检查物品需求
+  if (choice.require_item) {
+    if (!hasInventoryItem(choice.require_item)) {
+      return {
+        success: false,
+        message: `需要物品: ${choice.require_item}`,
+        blocked: true
+      }
+    }
+  }
+
+  const result = { success: true, survived: true }
+
+  // Phase 34: 处理轮盘判定
+  if (choice.effects?.trigger_roulette) {
+    const roulette = choice.effects.trigger_roulette
+    const rouletteResult = executeRoulette(roulette)
+    result.roulette = rouletteResult
+
+    if (!rouletteResult.survived) {
+      result.survived = false
+      result.gameOver = true
+      result.reason = roulette.death_log || '壮志未酬身先死'
+      return result
+    }
+  }
+
+  // Phase 34: 处理移除物品
+  if (choice.effects?.remove_item) {
+    const itemId = choice.effects.remove_item
+    const item = gameState.inventory.find(i => i.id === itemId)
+    if (item) {
+      removeItemFromInventory(itemId)
+      result.removedItem = item
+    }
+  }
+
+  // 应用其他效果
+  const effects = { ...choice.effects }
+  delete effects.trigger_roulette
+  delete effects.remove_item
+
+  if (Object.keys(effects).length > 0) {
+    updateStats(effects)
+    result.effects = effects
+  }
+
+  // 添加日志
+  if (choice.log) {
+    addLog(choice.log)
+  }
+
+  return result
+}

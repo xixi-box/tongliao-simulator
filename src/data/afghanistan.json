@@ -1,0 +1,465 @@
+{
+  "scenario_id": "afghanistan_graveyard_of_empires",
+  "country_name": "阿富汗",
+  "title": "帝国坟场",
+  "description": "从达乌德共和国到亲苏政权、内战、塔利班，再到外援共和国，阿富汗不断被重建，也不断被重炸。",
+  "start_year": 1973,
+  "start_month": 7,
+  "tags": ["帝国坟场", "部族拼盘", "外援续命", "山口国家", "圣战残响"],
+  "map_area_name": "Afghanistan",
+  "map_coords": [67.7099, 33.9391],
+  "iso_code": "af",
+  "initial_stats": {
+    "treasury": 900,
+    "swissBank": 80,
+    "militaryLoyalty": 50,
+    "eliteSupport": 35,
+    "civilianAnger": 45,
+    "usRelation": 25,
+    "suRelation": 25,
+    "abstractness": 18
+  },
+  "presidents": [
+    {
+      "id": "daoud",
+      "name": "穆罕默德·达乌德·汗",
+      "title": "共和国亲王",
+      "buff_desc": "【王国改共和国】你想把阿富汗拉进现代国家轨道，但首都命令很难翻过每一道山。",
+      "theme_color": "#6a4a2f",
+      "next_president_id": "karmal",
+      "on_take_office": {
+        "effects": { "treasury": 900, "militaryLoyalty": 50, "eliteSupport": 35, "civilianAnger": 45 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "达乌德推翻王室，阿富汗成为共和国。问题是，喀布尔从来都不是全国的全部。"
+      },
+      "active_skills": [
+        {
+          "id": "modernization_decree",
+          "name": "现代化敕令",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "从首都向地方硬推现代化。",
+          "effects": { "eliteSupport": 8, "civilianAnger": 8, "abstractness": 6 },
+          "log": "喀布尔又下命令了，山里的长老们又开始皱眉。"
+        },
+        {
+          "id": "play_moscow_and_delhi",
+          "name": "大国平衡术",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "同时向周边与超级大国要资源。",
+          "effects": { "treasury": 180, "usRelation": 5, "suRelation": 5, "abstractness": 4 },
+          "log": "阿富汗外交最擅长的不是选边，而是让每边都觉得自己还有机会。"
+        }
+      ]
+    },
+    {
+      "id": "karmal",
+      "name": "巴布拉克·卡尔迈勒",
+      "title": "喀布尔亲苏看守",
+      "buff_desc": "【装甲共和国】你可以在坦克与顾问保护下控制首都，但越多外部支撑，越少本土合法性。",
+      "theme_color": "#7b1f1f",
+      "next_president_id": "najibullah",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 60, "eliteSupport": 40, "civilianAnger": 55, "suRelation": 65, "abstractness": 22 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "苏军进来了，喀布尔政权也重组了。现在，阿富汗首都看起来像国家，国境线外看起来像战场。"
+      },
+      "active_skills": [
+        {
+          "id": "urban_security_grid",
+          "name": "首都警备网",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "优先保住喀布尔与主要城市。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 6, "treasury": -60 },
+          "log": "你的国家能力是有半径的，通常止于装甲车能开到的地方。"
+        },
+        {
+          "id": "soviet_airlift",
+          "name": "苏联空运",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "用外部补给继续维持首都共和国。",
+          "effects": { "treasury": 220, "suRelation": 10, "abstractness": 6 },
+          "log": "阿富汗国家机器再次靠外部输血发出轰鸣。"
+        }
+      ]
+    },
+    {
+      "id": "najibullah",
+      "name": "纳吉布拉",
+      "title": "民族和解推销员",
+      "buff_desc": "【晚期支撑】你知道纯靠坦克不够，所以试图把部族、军阀和国家一起缝回去，但时间未必够。",
+      "theme_color": "#204f6d",
+      "next_president_id": "taliban",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 58, "eliteSupport": 42, "civilianAnger": 48, "suRelation": 55, "abstractness": 18 },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "纳吉布拉试图把亲苏政权改造成一个能自己活下去的阿富汗国家，但苏联自己的寿命都开始见底。"
+      },
+      "active_skills": [
+        {
+          "id": "national_reconciliation",
+          "name": "民族和解",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "和地方势力谈条件，试着把内战烈度降一点。",
+          "effects": { "civilianAnger": -10, "eliteSupport": 6, "treasury": -50 },
+          "log": "阿富汗式和解，从来不是理念，是一次又一次地方性停火。"
+        },
+        {
+          "id": "khad_pressure",
+          "name": "情报局施压",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "靠情报系统硬维持国家边界。",
+          "effects": { "militaryLoyalty": 12, "civilianAnger": 10, "abstractness": 6 },
+          "log": "情报局让首都看起来还像首都，但不会让山谷自动听话。"
+        }
+      ]
+    },
+    {
+      "id": "taliban",
+      "name": "塔利班舒拉",
+      "title": "神学院酋长政权",
+      "buff_desc": "【神学秩序】你能快速压出表面稳定，但几乎会把全部国际空间一起锁死。",
+      "theme_color": "#3f3a1f",
+      "next_president_id": "karzai",
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 70, "eliteSupport": 40, "civilianAnger": 38, "usRelation": 10, "suRelation": 5, "abstractness": 25 },
+        "clear_policies": true,
+        "clear_cabinet": true,
+        "message": "塔利班进入喀布尔。阿富汗获得了一种更整齐的秩序，也失去了更多和世界接触的门。"
+      },
+      "active_skills": [
+        {
+          "id": "religious_policing",
+          "name": "宗教警备",
+          "cost_ap": 1,
+          "cooldown": 2,
+          "description": "以宗教规范取代杂乱的地方秩序。",
+          "effects": { "militaryLoyalty": 10, "civilianAnger": 8, "abstractness": 8 },
+          "log": "阿富汗再次被压进一种看起来简单、实际上代价很高的秩序里。"
+        },
+        {
+          "id": "smuggling_toll",
+          "name": "边境过路税",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "从山口、卡车和跨境贸易里抽税。",
+          "effects": { "treasury": 180, "usRelation": -6, "abstractness": 6 },
+          "log": "阿富汗真正稳定的关税系统，往往长在边境和山口。"
+        }
+      ]
+    },
+    {
+      "id": "karzai",
+      "name": "哈米德·卡尔扎伊",
+      "title": "外援共和国总代表",
+      "buff_desc": "【美元喀布尔】你能把外援、选举与军阀缝成一个共和国壳子，但壳子离开美军和美元就会很轻。",
+      "theme_color": "#1d6b5a",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": { "militaryLoyalty": 45, "eliteSupport": 50, "civilianAnger": 35, "usRelation": 70, "abstractness": 20, "treasury": 1400 },
+        "clear_policies": true,
+        "clear_cabinet": false,
+        "message": "塔利班政权倒了，外援共和国诞生了。现在，喀布尔有选举、有美元，也有一张越来越重的依赖账单。"
+      },
+      "active_skills": [
+        {
+          "id": "donor_conference",
+          "name": "捐助国会议",
+          "cost_ap": 2,
+          "cooldown": 4,
+          "description": "把阿富汗包装成值得继续投资的战后共和国。",
+          "effects": { "treasury": 260, "usRelation": 10, "eliteSupport": 5 },
+          "log": "阿富汗最现代化的财政时刻，往往发生在酒店会议厅里。"
+        },
+        {
+          "id": "warlord_bargain",
+          "name": "军阀分账",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "description": "给地方强人位置和预算，换一段表面合作。",
+          "effects": { "eliteSupport": 10, "militaryLoyalty": 5, "treasury": -100, "abstractness": 5 },
+          "log": "外援共和国真正的治理秘诀，是把每个麻烦都雇成盟友。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    { "id": "af_defense", "name": "阿卜杜勒·拉希德", "title": "北方军头", "type": "defense", "ability": 8, "loyalty": 4, "abstractness": 5, "desc": "会打仗，也会要价。" },
+    { "id": "af_economy", "name": "扎希尔·法鲁基", "title": "海关总管", "type": "economy", "ability": 6, "loyalty": 5, "abstractness": 4, "desc": "擅长从边境、卡车与援助项目里挤出财政。" },
+    { "id": "af_foreign", "name": "哈米达·萨菲", "title": "多边说客", "type": "foreign", "ability": 8, "loyalty": 6, "abstractness": 5, "desc": "懂得如何把阿富汗讲成所有人都不能放手的地方。" }
+  ],
+  "fixed_events": [
+    {
+      "id": "republic_1973",
+      "trigger_date": "1973-7",
+      "title": "王国落幕，共和国登场",
+      "is_historical": true,
+      "description": "达乌德废黜国王，阿富汗成为共和国。",
+      "choices": [
+        {
+          "text": "让喀布尔重新写宪法。",
+          "effects": { "eliteSupport": 8, "militaryLoyalty": 5, "abstractness": 4 },
+          "log": "阿富汗再次试图从首都出发发明全国。"
+        }
+      ]
+    },
+    {
+      "id": "saur_revolution",
+      "trigger_date": "1978-4",
+      "title": "四月革命",
+      "is_historical": true,
+      "description": "人民民主党推翻达乌德政权，阿富汗突然进入极端激进的国家改造期。",
+      "choices": [
+        {
+          "text": "革命先落在喀布尔，再落到全国头上。",
+          "effects": { "militaryLoyalty": 8, "civilianAnger": 12, "suRelation": 10, "abstractness": 8 },
+          "log": "阿富汗的革命总带着一个问题：谁来执行，谁来承受。"
+        }
+      ]
+    },
+    {
+      "id": "soviet_intervention",
+      "trigger_date": "1979-12",
+      "title": "苏军入场",
+      "is_historical": true,
+      "description": "苏联直接介入，喀布尔政权重组为更明确的亲苏体制。",
+      "choices": [
+        {
+          "text": "让装甲车把共和国顶起来。",
+          "effects": { "trigger_exit": "coup", "next_president": "karmal", "suRelation": 15, "militaryLoyalty": 8, "civilianAnger": 10 },
+          "log": "国家继续存在，但越来越像外部力量的延伸。"
+        }
+      ]
+    },
+    {
+      "id": "najibullah_1986",
+      "trigger_date": "1986-5",
+      "title": "纳吉布拉试图续命",
+      "is_historical": true,
+      "description": "喀布尔政权试着从纯粹亲苏转向‘民族和解’，希望多活几年。",
+      "choices": [
+        {
+          "text": "让看起来更像阿富汗的人来收拾残局。",
+          "effects": { "trigger_exit": "resignation", "next_president": "najibullah", "civilianAnger": -5, "suRelation": -5, "eliteSupport": 6 },
+          "log": "政权终于意识到，单靠坦克不够。"
+        }
+      ]
+    },
+    {
+      "id": "taliban_take_kabul",
+      "trigger_date": "1996-9",
+      "title": "塔利班进城",
+      "is_historical": true,
+      "description": "喀布尔再次换旗，阿富汗进入塔利班统治时代。",
+      "choices": [
+        {
+          "text": "让神学院秩序接管首都。",
+          "effects": { "trigger_exit": "coup", "next_president": "taliban", "militaryLoyalty": 12, "civilianAnger": -4, "abstractness": 10 },
+          "log": "一切变得更整齐，也更窄。"
+        }
+      ]
+    },
+    {
+      "id": "us_intervention_2001",
+      "trigger_date": "2001-12",
+      "title": "外援共和国上线",
+      "is_historical": true,
+      "description": "9·11之后，塔利班政权垮台，卡尔扎伊成为新秩序代表。",
+      "choices": [
+        {
+          "text": "让美元和选举重新进喀布尔。",
+          "effects": { "trigger_exit": "coup", "next_president": "karzai", "treasury": 300, "usRelation": 20, "militaryLoyalty": -12 },
+          "log": "阿富汗再次被重建，也再次把命运押在外援和外军上。"
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "mountain_smuggling_route",
+      "title": "山口税",
+      "description": "卡车、燃料和货物继续穿过山口。国家不一定能控制边境，但总想从边境挣钱。",
+      "conditions": "treasury < 1200",
+      "choices": [
+        {
+          "text": "让地头蛇帮你代收。",
+          "effects": { "treasury": 170, "eliteSupport": 5, "abstractness": 6 },
+          "log": "阿富汗的征税系统，常常是非正式但高效的。"
+        }
+      ]
+    },
+    {
+      "id": "tribal_jirga",
+      "title": "部族大吉尔吉",
+      "description": "长老们又要求用地方习惯法解决中央解决不了的问题。",
+      "conditions": "civilianAnger > 35",
+      "choices": [
+        {
+          "text": "先让地方把火压下去。",
+          "effects": { "civilianAnger": -8, "eliteSupport": 6, "treasury": -60 },
+          "log": "阿富汗并不是没有政治制度，只是很多制度不在首都。"
+        }
+      ]
+    },
+    {
+      "id": "aid_fatigue",
+      "title": "援助疲劳",
+      "description": "捐助国开始怀疑这台阿富汗机器到底有没有修好的那一天。",
+      "conditions": "year >= 2005 && usRelation > 40",
+      "choices": [
+        {
+          "text": "先做一轮新承诺。",
+          "effects": { "treasury": 140, "usRelation": -4, "abstractness": 5 },
+          "log": "援助国不是不想继续给钱，他们只是想先听一个新的理由。"
+        }
+      ]
+    },
+    {
+      "id": "mujahideen_cash_pipeline",
+      "title": "圣战现金管道",
+      "description": "钱、武器和志愿者一起涌入边境。短期看，这是反抗力量；长期看，这也会变成地方武装的独立财政。",
+      "conditions": "year >= 1980 && year < 1990 && !flags.afghan_proxy_chain",
+      "choices": [
+        {
+          "text": "先让枪和钱进山。",
+          "effects": { "civilianAnger": -4, "militaryLoyalty": -6, "abstractness": 8, "set_flag": "afghan_proxy_chain", "next_event": "afghan_warlord_fragmentation" },
+          "log": "阿富汗的外部援助再次证明：武器一旦进入山谷，就不再只属于最初的赞助者。"
+        }
+      ]
+    },
+    {
+      "id": "afghan_warlord_fragmentation",
+      "title": "枪多了，旗也多了",
+      "description": "等共同敌人变弱之后，每个山谷、每条补给线和每个指挥官都开始像一个小共和国。",
+      "conditions": "flags.afghan_proxy_chain == true",
+      "choices": [
+        {
+          "text": "接受碎片化现实。",
+          "effects": { "eliteSupport": 8, "civilianAnger": 10, "militaryLoyalty": -10, "abstractness": 10 },
+          "log": "阿富汗并没有迎来统一胜利，而是迎来一堆各自赢了一半的地方胜利者。"
+        }
+      ]
+    },
+    {
+      "id": "ring_road_contracts",
+      "title": "环路合同盛宴",
+      "description": "新共和国把公路、军营和学校都打包成合同，喀布尔看起来终于像一个有预算的现代国家。",
+      "conditions": "year >= 2003 && treasury > 1100 && !flags.afghan_contract_chain",
+      "choices": [
+        {
+          "text": "让合同先把国家撑起来。",
+          "effects": { "treasury": 120, "eliteSupport": 8, "set_flag": "afghan_contract_chain", "next_event": "ghost_soldiers_rollcall" },
+          "log": "外援共和国最像现代国家的时候，往往也是合同与中间人最多的时候。"
+        }
+      ]
+    },
+    {
+      "id": "ghost_soldiers_rollcall",
+      "title": "点名册上的幽灵士兵",
+      "description": "审计开始发现部队人数、工资单和实际拿枪的人根本对不上，国家安全预算长出了自己的幽灵人口。",
+      "conditions": "flags.afghan_contract_chain == true",
+      "choices": [
+        {
+          "text": "继续报假账，先保住面子。",
+          "effects": { "treasury": -170, "militaryLoyalty": -6, "eliteSupport": 4, "abstractness": 8 },
+          "log": "阿富汗军队最整齐的一刻，常常只存在于Excel和PPT里。"
+        }
+      ]
+    },
+    {
+      "id": "afghan_aid_freeze",
+      "title": "援助账户冻结",
+      "description": "捐助方开始怀疑资金流向、改革诚意和执行能力。阿富汗最脆弱的地方不是战线，而是账户。",
+      "conditions": "flags.afghan_aid_freeze_due == true && !flags.afghan_aid_freeze_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "eliteSupport >= 45",
+      "failure_effect": { "treasury": -260, "usRelation": -12, "civilianAnger": 8, "set_flag": "afghan_aid_freeze_done" },
+      "failure_log": "钱突然慢下来了。外援共和国第一次感到，自己最大的前线原来在捐助方财政部和审计室里。",
+      "choices": [
+        {
+          "text": "临时换一批门面人物，保住拨款。",
+          "effects": { "eliteSupport": -6, "treasury": -90, "usRelation": 4, "set_flag": "afghan_aid_freeze_done" },
+          "log": "你牺牲了几张熟面孔，换来资金继续入账。共和国又多活了一季。"
+        }
+      ]
+    },
+    {
+      "id": "afghan_border_blowback",
+      "title": "边境反噬",
+      "description": "你把太多财政和秩序押在检查站上，结果武装、走私和邻国代理人也开始围着这些路口做文章。",
+      "conditions": "flags.afghan_border_blowback_due == true && !flags.afghan_border_blowback_done",
+      "is_ultimatum": true,
+      "deadline": 2,
+      "requirement": "militaryLoyalty >= 55",
+      "failure_effect": { "militaryLoyalty": -10, "civilianAnger": 10, "treasury": -100, "set_flag": "afghan_border_blowback_done" },
+      "failure_log": "你靠路卡养起来的秩序，被更熟悉山路的人反向利用了。阿富汗的边境再次证明，谁都不能完全拥有它。",
+      "choices": [
+        {
+          "text": "增兵护路，保住这点税。",
+          "effects": { "treasury": -80, "militaryLoyalty": 4, "abstractness": 4, "set_flag": "afghan_border_blowback_done" },
+          "log": "你勉强把山口重新拢住了，但付出的代价足够再养一支不太可靠的部队。"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "foreign_aid_state",
+      "name": "外援国家",
+      "description": "默认国家财政的大头来自别人，而不是自己。",
+      "cost_ap": 1,
+      "monthly_effects": { "treasury": 95, "usRelation": 5, "abstractness": 4 },
+      "triggers": { "event": "afghan_aid_freeze", "delay": 4, "activate_flag": "afghan_aid_freeze_due" },
+      "minister_synergy": {
+        "foreign": {
+          "effects_per_ability": { "treasury": 10, "usRelation": 1 },
+          "note": "把喀布尔继续讲成了值得投资的项目。"
+        },
+        "economy": {
+          "effects_per_ability": { "treasury": 6 },
+          "note": "勉强把援助项目写进了预算。"
+        }
+      },
+      "require_tag": "外援续命",
+      "icon": "💼",
+      "exclusive": true
+    },
+    {
+      "id": "tribal_balancing_af",
+      "name": "山地分赃平衡",
+      "description": "靠地方妥协、任命与预算缝住一个本来就很松的国家。",
+      "cost_ap": 2,
+      "monthly_effects": { "eliteSupport": 6, "civilianAnger": -2, "treasury": -70 },
+      "require_tag": "部族拼盘",
+      "icon": "🏔️",
+      "exclusive": true
+    },
+    {
+      "id": "checkpoint_state",
+      "name": "山口检查站国家",
+      "description": "把道路、山口和边境税收当成国家最稳定的财政来源。",
+      "cost_ap": 2,
+      "monthly_effects": { "treasury": 80, "militaryLoyalty": 3, "abstractness": 4 },
+      "triggers": { "event": "afghan_border_blowback", "delay": 3, "activate_flag": "afghan_border_blowback_due" },
+      "minister_synergy": {
+        "defense": {
+          "effects_per_ability": { "militaryLoyalty": 1, "treasury": 4 },
+          "note": "把检查站和护路队压得更紧。"
+        }
+      },
+      "require_tag": "山口国家",
+      "icon": "🚧",
+      "exclusive": true
+    }
+  ],
+  "active_policies": []
+}

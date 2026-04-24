@@ -1,0 +1,359 @@
+{
+  "scenario_id": "ivory_coast_cocoa_republic",
+  "country_name": "科特迪瓦共和国",
+  "title": "可可、国籍和分裂线",
+  "description": "西非最会种可可的国家，也曾是法语非洲最会做增长样板的地方。问题在于增长不是认同，国籍问题迟早会把经济奇迹切开。",
+  "start_year": 1960,
+  "start_month": 8,
+  "tags": [
+    "可可经济",
+    "法语非洲样板",
+    "认同政治",
+    "内战分裂",
+    "法军回场"
+  ],
+  "map_area_name": "Ivory Coast",
+  "map_coords": [
+    -5.5471,
+    7.54
+  ],
+  "iso_code": "ci",
+  "initial_stats": {
+    "treasury": 1250,
+    "swissBank": 170,
+    "militaryLoyalty": 57,
+    "eliteSupport": 71,
+    "civilianAnger": 24,
+    "usRelation": 52,
+    "suRelation": 18,
+    "abstractness": 12
+  },
+  "presidents": [
+    {
+      "id": "houphouet_boigny",
+      "name": "乌弗埃-博瓦尼",
+      "title": "可可繁荣总设计师",
+      "buff_desc": "【法非样板】经济增长和精英整合都很稳，但把矛盾压下去不等于解决。",
+      "theme_color": "#4e6b2f",
+      "next_president_id": "gbagbo",
+      "on_take_office": {
+        "effects": {
+          "treasury": 1250,
+          "eliteSupport": 71,
+          "civilianAnger": 24,
+          "usRelation": 52
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "可可出口、法资、基建和大建筑一起上。你看起来像西非稳定模板。"
+      },
+      "active_skills": [
+        {
+          "id": "cocoa_boom",
+          "name": "可可大年",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "treasury": 180,
+            "eliteSupport": 5,
+            "civilianAnger": 2
+          },
+          "result_text": "世界继续为巧克力掏钱。你顺手把繁荣叙事再讲一年。"
+        }
+      ]
+    },
+    {
+      "id": "gbagbo",
+      "name": "洛朗·巴博",
+      "title": "认同政治操盘手",
+      "buff_desc": "【我是谁问题】动员很强，撕裂也很强。每次强调国民身份，北南裂缝都会再深一点。",
+      "theme_color": "#8b2f2f",
+      "next_president_id": "ouattara",
+      "on_take_office": {
+        "effects": {
+          "treasury": 980,
+          "militaryLoyalty": 60,
+          "eliteSupport": 60,
+          "civilianAnger": 38,
+          "abstractness": 18
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "增长神话退潮后，认同政治上场。现在的问题不是可可长不长，而是谁算真正的国民。"
+      },
+      "active_skills": [
+        {
+          "id": "ivoirite_campaign",
+          "name": "科特迪瓦性宣传",
+          "cost_ap": 1,
+          "cooldown": 4,
+          "effects": {
+            "eliteSupport": 8,
+            "civilianAnger": 7,
+            "abstractness": 3
+          },
+          "result_text": "身份口号能快速聚拢一批人，也会同时把另一批人推远。"
+        }
+      ]
+    },
+    {
+      "id": "ouattara",
+      "name": "阿拉萨内·瓦塔拉",
+      "title": "重建与法郎秩序经理人",
+      "buff_desc": "【重启增长】国际关系和财政会回暖，但旧裂痕不会自动消失。",
+      "theme_color": "#1f4a6d",
+      "next_president_id": null,
+      "on_take_office": {
+        "effects": {
+          "treasury": 1150,
+          "usRelation": 62,
+          "eliteSupport": 66,
+          "civilianAnger": 26
+        },
+        "clear_policies": false,
+        "clear_cabinet": false,
+        "message": "战后重建开始了。桥、路、港口可以修，彼此的记忆修得慢。"
+      },
+      "active_skills": [
+        {
+          "id": "reconstruction_drive",
+          "name": "重建冲刺",
+          "cost_ap": 1,
+          "cooldown": 3,
+          "effects": {
+            "treasury": -120,
+            "eliteSupport": 6,
+            "usRelation": 6,
+            "civilianAnger": -3
+          },
+          "result_text": "你把更多钱砸进桥梁、公路和港口，外界给好评，财政在喘粗气。"
+        }
+      ]
+    }
+  ],
+  "ministers_pool": [
+    {
+      "id": "cocoa_board_head",
+      "name": "可可营销委员会主任",
+      "title": "世界糖瘾的西非供应商",
+      "loyalty": 68,
+      "monthly_effects": {
+        "treasury": 70,
+        "eliteSupport": 1
+      }
+    },
+    {
+      "id": "northern_mediator",
+      "name": "北部斡旋部长",
+      "title": "负责把国籍争议讲成技术问题",
+      "loyalty": 60,
+      "monthly_effects": {
+        "civilianAnger": -2,
+        "usRelation": 1
+      }
+    },
+    {
+      "id": "french_liaison",
+      "name": "巴黎联络特使",
+      "title": "法军和法郎区熟面孔",
+      "loyalty": 64,
+      "monthly_effects": {
+        "usRelation": 2,
+        "treasury": 30
+      }
+    },
+    {
+      "id": "plantation_baron",
+      "name": "种植园寡头代表",
+      "title": "出口路线和地方武装都认识他",
+      "loyalty": 72,
+      "monthly_effects": {
+        "treasury": 45,
+        "civilianAnger": 1
+      }
+    }
+  ],
+  "fixed_events": [
+    {
+      "id": "independence_ci",
+      "title": "独立与稳定样板",
+      "trigger_date": "1960-8",
+      "description": "法国离得不远，但旗子已经换了。你开始经营西非增长神话。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": 8,
+            "treasury": 130
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "houphouet_death",
+      "title": "国父去世",
+      "trigger_date": "1993-12",
+      "description": "把很多人压在同一张桌上的那个人不在了。桌子开始晃。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "eliteSupport": -8,
+            "civilianAnger": 6,
+            "abstractness": 4
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "civil_war_split",
+      "title": "国家南北裂开",
+      "trigger_date": "2002-9",
+      "description": "政变未遂引出内战，北部和南部开始像两套平行行政区。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "militaryLoyalty": -6,
+            "civilianAnger": 12,
+            "treasury": -170,
+            "abstractness": 7
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "post_election_crisis",
+      "title": "选举后危机",
+      "trigger_date": "2010-11",
+      "description": "票箱没能结束内战的逻辑，反而把它换了个入口重新打开。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 10,
+            "usRelation": -8,
+            "militaryLoyalty": -4
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "cocoa_prices_up",
+      "title": "可可价格上涨",
+      "weight": 8,
+      "description": "世界市场给你送温暖，农户和财政都能喘口气。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 120,
+            "eliteSupport": 3
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "identity_riot",
+      "title": "身份争议骚乱",
+      "weight": 7,
+      "description": "又有人被怀疑不够科特迪瓦。国籍问题重新点着街道。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "civilianAnger": 7,
+            "eliteSupport": -2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "french_intervention_whisper",
+      "title": "巴黎又在开会",
+      "weight": 5,
+      "description": "法方表态永远像关切，地方政治永远听成干预。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "usRelation": 3,
+            "abstractness": 2
+          },
+          "log": ""
+        }
+      ]
+    },
+    {
+      "id": "abidjan_rebound",
+      "title": "阿比让恢复营业",
+      "weight": 6,
+      "description": "港口和工地重新忙起来，看起来像和平真的回来了一部分。",
+      "choices": [
+        {
+          "text": "继续",
+          "effects": {
+            "treasury": 80,
+            "civilianAnger": -2
+          },
+          "log": ""
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "cocoa_board",
+      "name": "可可出口统筹",
+      "tags": [
+        "出口财政",
+        "可可共和国"
+      ],
+      "description": "集中管理可可和咖啡出口，把农业财政化。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 75,
+        "eliteSupport": 2
+      }
+    },
+    {
+      "id": "national_reconciliation",
+      "name": "民族和解工程",
+      "tags": [
+        "战后修补",
+        "北南缝合"
+      ],
+      "description": "砸钱、开会、做地方妥协，让国家少裂一点。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "civilianAnger": -4,
+        "usRelation": 2,
+        "treasury": -35
+      }
+    },
+    {
+      "id": "francophone_growth",
+      "name": "法语区增长模板",
+      "tags": [
+        "法资",
+        "样板国家"
+      ],
+      "description": "继续把基建、外资和法郎秩序绑在一起运转。",
+      "cost_ap": 2,
+      "monthly_effects": {
+        "treasury": 55,
+        "usRelation": 3,
+        "abstractness": 1
+      }
+    }
+  ],
+  "active_policies": []
+}
